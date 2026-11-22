@@ -1,0 +1,83 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+# Plan (see OSRATOUNA PROJECT CONTEXT.md §17):
+# - analyze-test: every push/PR (active)
+# - android-build + ios-build: planned dual-platform jobs; enable at end of M1
+#   (addendum v2). Kept here so the plan is in the workflow, not only in docs.
+
+jobs:
+  analyze-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Pub get
+        run: flutter pub get
+
+      - name: Analyze
+        run: flutter analyze --fatal-infos
+
+      - name: Test
+        run: flutter test
+
+  android-build:
+    name: Android build (planned — enable at M1)
+    needs: analyze-test
+    # Enable when M1 lands (AudioManager + pack loader). Until then this job is skipped.
+    if: ${{ false }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Pub get
+        run: flutter pub get
+
+      - name: Assemble debug APK
+        run: flutter build apk --debug
+
+  ios-build:
+    name: iOS no-codesign build (planned — enable at M1)
+    needs: analyze-test
+    # Enable when M1 lands. Until then this job is skipped.
+    if: ${{ false }}
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Pub get
+        run: flutter pub get
+
+      - name: Build iOS (no codesign)
+        run: flutter build ios --no-codesign --debug

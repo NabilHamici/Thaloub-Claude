@@ -1,0 +1,55 @@
+name: osratouna_fatha
+description: Osratouna Al-Fatha — children's Arabic reading game (MVP shell).
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # Flutter 3.50+ moved Material widgets out of package:flutter/material.dart
+  # (deprecated) into package:material_ui. Required for a clean analyze.
+  material_ui: 1.11.1
+  # Pinned exact versions for M0 (resolved against Flutter 3.50.1 / Dart 3.14.0).
+  flame: 1.38.2
+  rive: 0.14.11
+  flutter_riverpod: 3.5.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: 6.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/packs/fatha_1_0_0/audio/
+    - assets/packs/fatha_1_0_0/audio/extra/
+    - assets/packs/fatha_1_0_0/art/thaloob/
+    - assets/fonts/
+
+  fonts:
+    - family: Cairo
+      fonts:
+        - asset: assets/fonts/Cairo.ttf
+    - family: ReemKufi
+      fonts:
+        - asset: assets/fonts/ReemKufi.ttf
+    - family: BalooBhaijaan2
+      fonts:
+        - asset: assets/fonts/BalooBhaijaan2.ttf
+    - family: Tajawal
+      fonts:
+        - asset: assets/fonts/Tajawal.ttf
+    - family: ReadexPro
+      fonts:
+        - asset: assets/fonts/ReadexPro.ttf
+    - family: NotoKufiArabic
+      fonts:
+        - asset: assets/fonts/NotoKufiArabic.ttf
+    - family: NotoNaskhArabic
+      fonts:
+        - asset: assets/fonts/NotoNaskhArabic.ttf
