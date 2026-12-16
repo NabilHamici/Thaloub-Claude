@@ -28,7 +28,7 @@ class _DesignGalleryScreenState extends State<DesignGalleryScreen> {
               Text(
                 'M0.2 Design Gallery (temporary — not product)',
                 textDirection: TextDirection.ltr,
-                style: AppTypography.title.copyWith(color: AppColors.ink),
+                style: AppTypography.title.copyWith(color: AppColors.paper),
               ),
               const SizedBox(height: AppSpacing.xs),
               Wrap(
@@ -63,7 +63,7 @@ class _DesignGalleryScreenState extends State<DesignGalleryScreen> {
               _section(
                 'PrimaryButton',
                 PrimaryButton(
-                  label: 'هَيّا نُكْمِل',
+                  label: 'هَيَّا نُكْمِل',
                   pulse: true,
                   reduceMotion: _reduceMotion,
                   onPressed: () => setState(() => _buttonPressedDemo = !_buttonPressedDemo),

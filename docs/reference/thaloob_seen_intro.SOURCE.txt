@@ -1,0 +1,12 @@
+M3-A Letter س HTML preview — source of truth
+============================================
+The complete Claude HTML was supplied in the M3-A task brief (not previously in the repo).
+Native port: lib/engines/seen_clip/*
+Canonical copy for offline QA: assets/games/thaloob_seen_intro.html (same preview).
+
+Timeline END=15.5
+PUL=[1.3,5.4,6.2,7.0]
+Compact foxSVG rig (not Fox_parts.svg)
+Elements: letter س stroke, fatha, rings, tokens سَ, fish, water, splash, word سمكة,
+title حَرْفُ السِّين, your-turn/success captions, mic UI (visual only), confetti, dust, BG shapes.
+Audio in the HTML (tone/say/chime) is intentionally NOT ported in M3-A.

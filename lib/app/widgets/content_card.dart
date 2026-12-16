@@ -2,15 +2,16 @@ import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_theme.dart';
 
-/// Big rounded picture card with soft shadow, inner highlight, white label tab.
+/// Big rounded picture card (HTML `.card`) with cream fill + purple shelf.
 class ContentCard extends StatelessWidget {
   const ContentCard({
     super.key,
     required this.label,
     this.child,
-    this.width = 220,
-    this.height = 160,
+    this.width = 232,
+    this.height = 296,
     this.onTap,
+    this.tilt = 0,
   });
 
   final String label;
@@ -18,64 +19,59 @@ class ContentCard extends StatelessWidget {
   final double width;
   final double height;
   final VoidCallback? onTap;
+  final double tilt;
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: SizedBox(
-        width: width,
-        height: height,
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            color: AppColors.paper,
-            borderRadius: AppRadii.cardRadius,
-            boxShadow: AppShadows.card,
-            border: Border.all(
-              color: AppColors.white.withValues(alpha: 0.7),
-              width: 2,
-            ),
-          ),
-          child: ClipRRect(
-            borderRadius: AppRadii.cardRadius,
-            child: Stack(
-              fit: StackFit.expand,
-              children: <Widget>[
-                // Soft inner highlight
-                const DecoratedBox(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.center,
-                      colors: <Color>[
-                        Color(0x66FFFFFF),
-                        Color(0x00FFFFFF),
-                      ],
-                    ),
-                  ),
-                ),
-                if (child != null) Positioned.fill(child: child!),
-                Align(
-                  alignment: Alignment.bottomCenter,
-                  child: Container(
-                    width: double.infinity,
-                    margin: const EdgeInsets.all(AppSpacing.sm),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppSpacing.md,
-                      vertical: AppSpacing.xs,
-                    ),
-                    decoration: const BoxDecoration(
-                      color: AppColors.white,
-                      borderRadius: AppRadii.smRadius,
-                    ),
-                    child: Text(
-                      label,
-                      textAlign: TextAlign.center,
-                      style: AppTypography.cardTab,
-                    ),
-                  ),
+    return Transform.rotate(
+      angle: tilt * 3.14159 / 180,
+      child: GestureDetector(
+        onTap: onTap,
+        child: SizedBox(
+          width: width,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: AppColors.chipFill,
+              borderRadius: BorderRadius.circular(36),
+              boxShadow: const <BoxShadow>[
+                BoxShadow(color: AppColors.shelfPurple, offset: Offset(0, 12)),
+                BoxShadow(
+                  color: Color(0x800A0428),
+                  blurRadius: 44,
+                  offset: Offset(0, 34),
                 ),
               ],
+            ),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  SizedBox(
+                    height: height - 74,
+                    width: double.infinity,
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(26),
+                      child: child ??
+                          const ColoredBox(color: AppColors.paperWarm),
+                    ),
+                  ),
+                  SizedBox(
+                    height: 62,
+                    child: Center(
+                      child: Text(
+                        label,
+                        textAlign: TextAlign.center,
+                        style: AppTypography.cardTab.copyWith(
+                          fontSize: 22,
+                          fontWeight: FontWeight.w900,
+                          height: 1.8,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

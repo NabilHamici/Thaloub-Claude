@@ -15,17 +15,19 @@ void main() {
   }
 
   group('PrimaryButton', () {
-    testWidgets('renders, presses, callback, min height 72', (WidgetTester tester) async {
+    testWidgets('renders, presses, callback, min height 72', (
+      WidgetTester tester,
+    ) async {
       var tapped = 0;
       await tester.pumpWidget(
         wrap(
           PrimaryButton(
-            label: 'هَيّا نُكْمِل',
+            label: 'هَيَّا نُكْمِل',
             onPressed: () => tapped++,
           ),
         ),
       );
-      expect(find.text('هَيّا نُكْمِل'), findsOneWidget);
+      expect(find.text('هَيَّا نُكْمِل'), findsOneWidget);
       final Size size = tester.getSize(find.byType(PrimaryButton));
       expect(size.height, greaterThanOrEqualTo(AppSpacing.touchPrimary));
       await tester.tap(find.byType(PrimaryButton));
@@ -42,6 +44,7 @@ void main() {
           GlassIconButton(
             icon: Icons.volume_up_rounded,
             onPressed: () => tapped++,
+            useBlur: false,
           ),
         ),
       );
@@ -54,10 +57,12 @@ void main() {
     });
   });
 
-  group('StarChip BadgePill ContentCard PathTrail', () {
+  group('StarChip GlassCard GemLetter PathTrail', () {
     testWidgets('StarChip shows count', (WidgetTester tester) async {
-      await tester.pumpWidget(wrap(const StarChip(count: 7)));
-      expect(find.text('7'), findsOneWidget);
+      await tester.pumpWidget(
+        wrap(const StarChip(count: 7, useBlur: false)),
+      );
+      expect(find.text('٧'), findsOneWidget);
       expect(find.byIcon(Icons.star_rounded), findsOneWidget);
     });
 
@@ -66,21 +71,58 @@ void main() {
       expect(find.text('جديد'), findsOneWidget);
     });
 
-    testWidgets('ContentCard shows label tab', (WidgetTester tester) async {
-      await tester.pumpWidget(wrap(const ContentCard(label: 'رَسَمَ')));
-      expect(find.text('رَسَمَ'), findsOneWidget);
+    testWidgets('GlassCard hosts child', (WidgetTester tester) async {
+      await tester.pumpWidget(
+        wrap(
+          const GlassCard(
+            useBlur: false,
+            child: Text('كَلِمَةُ اليَوْم'),
+          ),
+        ),
+      );
+      expect(find.text('كَلِمَةُ اليَوْم'), findsOneWidget);
     });
 
-    testWidgets('PathTrail has 9 stops', (WidgetTester tester) async {
+    testWidgets('GemLetter shows letter', (WidgetTester tester) async {
+      await tester.pumpWidget(
+        wrap(
+          const GemLetter(
+            letter: 'ر',
+            color: AppColors.letterRa,
+            reduceMotion: true,
+          ),
+        ),
+      );
+      expect(find.text('ر'), findsOneWidget);
+    });
+
+    testWidgets('PathTrail has 9 stops + captions', (WidgetTester tester) async {
       final List<PathStopData> stops = PathTrail.rasamaStarter();
       await tester.pumpWidget(
-        wrap(PathTrail(stops: stops, reduceMotion: true)),
+        wrap(
+          SizedBox(
+            width: 1040,
+            child: PathTrail(stops: stops, reduceMotion: true, useBlur: false),
+          ),
+        ),
       );
       final PathTrail trail = tester.widget(find.byType(PathTrail));
       expect(trail.stops.length, 9);
-      expect(stops.where((PathStopData s) => s.kind == PathStopKind.clip).length, 3);
-      expect(stops.where((PathStopData s) => s.kind == PathStopKind.game).length, 6);
+      expect(
+        stops.where((PathStopData s) => s.kind == PathStopKind.clip).length,
+        3,
+      );
+      expect(
+        stops.where((PathStopData s) => s.kind == PathStopKind.game).length,
+        3,
+      );
+      expect(
+        stops.where((PathStopData s) => s.kind == PathStopKind.mix).length,
+        3,
+      );
       expect(stops.first.state, PathStopState.current);
+      expect(find.text('مقطع'), findsWidgets);
+      expect(find.text('لعبة'), findsWidgets);
     });
   });
 }

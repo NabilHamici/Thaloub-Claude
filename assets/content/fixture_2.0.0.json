@@ -1,0 +1,202 @@
+{
+  "format": 1,
+  "id": "fixture",
+  "contentVersion": "fixture_2.0.0",
+  "adventureId": "FTH-FIX",
+  "assets": [
+    {
+      "path": "assets/GamePlay1/LetterRA.m4a",
+      "sha256": "de864ead348b64a642d8a5710c4d41ae5ae106810f404957a72cfca93acb5713"
+    },
+    {
+      "path": "assets/GamePlay2/LetterSA.m4a",
+      "sha256": "edd9d2ab3ad575cc697e7bdcce35b1167c292759a8c7486549bc1365188d2eeb"
+    },
+    {
+      "path": "assets/GamePlay4/MaIntro04_Ma_1.m4a",
+      "sha256": "4508ca1ac5a40211b7bd292866953698c2e6c8d588c37c3de657c43dfa647f5e"
+    }
+  ],
+  "activities": [
+    {
+      "id": "sa_balloons",
+      "engineId": "pop_catch",
+      "skin": "lantern_rooftops_alt",
+      "mode": "count_targets",
+      "rounds": [
+        {
+          "target": "seen",
+          "count": 2
+        },
+        {
+          "target": "seen",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "ma_factory",
+      "engineId": "pop_catch",
+      "skin": "letter_factory_alt",
+      "mode": "decoy_stages",
+      "rounds": [
+        {
+          "target": "maCube",
+          "count": 3,
+          "decoys": [
+            "saCube",
+            "raCube"
+          ]
+        },
+        {
+          "target": "banana",
+          "count": 3,
+          "decoys": [
+            "cupcake",
+            "carrot",
+            "apple"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paint",
+      "engineId": "pop_catch",
+      "skin": "sound_paint_alt",
+      "mode": "choice_rounds",
+      "rounds": [
+        {
+          "target": "ma",
+          "choices": [
+            "ma",
+            "sa"
+          ]
+        },
+        {
+          "target": "sa",
+          "choices": [
+            "sa",
+            "ra"
+          ]
+        },
+        {
+          "target": "ra",
+          "choices": [
+            "ra",
+            "sa",
+            "ma"
+          ]
+        },
+        {
+          "target": "ma",
+          "choices": [
+            "ma",
+            "ra",
+            "sa"
+          ]
+        },
+        {
+          "target": "sa",
+          "choices": [
+            "sa",
+            "ra",
+            "ma"
+          ]
+        },
+        {
+          "target": "ra",
+          "choices": [
+            "ra",
+            "ma",
+            "sa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ra_run",
+      "engineId": "thaloob_run",
+      "skin": "notebook_run_alt",
+      "letter": "sa",
+      "quota": 3
+    },
+    {
+      "id": "join",
+      "engineId": "wasl_magic",
+      "skin": "reading_bridge_alt",
+      "rounds": [
+        {
+          "letters": [
+            "ma",
+            "sa"
+          ],
+          "prompt": "connect"
+        },
+        {
+          "letters": [
+            "sa",
+            "ma"
+          ],
+          "prompt": "connect"
+        },
+        {
+          "letters": [
+            "sa",
+            "ra"
+          ],
+          "prompt": "tryIt"
+        },
+        {
+          "letters": [
+            "sa",
+            "ma",
+            "ra"
+          ],
+          "prompt": "choose"
+        },
+        {
+          "letters": [
+            "ma",
+            "sa",
+            "ra"
+          ],
+          "prompt": "word"
+        }
+      ]
+    },
+    {
+      "id": "trail",
+      "engineId": "sound_trail",
+      "skin": "colour_valley_alt",
+      "itemId": "marsa",
+      "word": [
+        "ma",
+        "ra",
+        "sa"
+      ],
+      "cards": [
+        [
+          "ma",
+          "ra",
+          "sa"
+        ],
+        [
+          "ra",
+          "sa",
+          "ma"
+        ],
+        [
+          "sa",
+          "ma",
+          "ra"
+        ]
+      ],
+      "audio": {
+        "ra": "assets/GamePlay1/LetterRA.m4a",
+        "sa": "assets/GamePlay2/LetterSA.m4a",
+        "ma": "assets/GamePlay4/MaIntro04_Ma_1.m4a"
+      }
+    }
+  ],
+  "checksum": "9fd9e89bd7c717e9c3265449a2b75a15770c160a65fe62c2696ad444b0838ebb"
+}

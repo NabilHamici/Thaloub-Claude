@@ -57,3 +57,9 @@ app.*.map.json
 # Do NOT ignore: assets/**/*.m4a, assets/**/*.wav, assets/**/*.svg, assets/**/*.png, assets/**/*.riv
 !assets/
 !assets/**
+
+# Large local reference recordings (>100 MB, GitHub limit) — kept on disk only
+assets/Screen Recording 2026-12-09 at 4.42.46*PM.mov
+
+# macOS metadata (re-ignore after the !assets/** rule)
+**/.DS_Store

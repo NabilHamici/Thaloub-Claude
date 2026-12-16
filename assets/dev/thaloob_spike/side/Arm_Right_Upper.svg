@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 142.05399068196616 151.92301038106282">
+<g id="Arm_Right_Upper" data-name="Arm_Right_Upper" inkscape:groupmode="layer" inkscape:label="Arm_Right_Upper">
+    <metadata id="CorelCorpID_17Corel-Layer" />
+    <path id="Arm_Right_Upper_Outline_Outer" data-name="Arm_Right_Upper_Outline_Outer" d="M82.7071 50.0445L73.8458 67.6558" fill="none" fill-rule="evenodd" stroke="#d23834" stroke-width="0.8470000264207523" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="2.6131" />
+    <path id="Arm_Right_Upper_Outline_Inner" data-name="Arm_Right_Upper_Outline_Inner" d="M86.8531 53.553L78.3276 69.948" fill="none" fill-rule="evenodd" stroke="#d23834" stroke-width="0.8470000264207523" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="2.6131" />
+    <path id="Arm_Right_Upper_Fill" data-name="Arm_Right_Upper_Fill" d="M82.7071 50.0445C82.7071 50.0445 88.1127 50.3131 86.8531 53.553L78.3276 69.948L73.8458 67.6558L82.7071 50.0445Z" fill="#ff6844" fill-rule="evenodd" stroke="none" />
+  </g>
+</svg>

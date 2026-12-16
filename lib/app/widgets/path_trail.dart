@@ -1,55 +1,79 @@
-import 'dart:math' as math;
+import 'dart:ui';
 
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_theme.dart';
 
-enum PathStopKind { clip, game }
+enum PathStopKind { clip, game, mix }
 
 enum PathStopState { done, current, locked }
+
+enum PathStopGlyph { letter, play, number }
 
 class PathStopData {
   const PathStopData({
     required this.id,
     required this.kind,
     required this.state,
-    required this.letter,
+    required this.letterGroup,
+    required this.caption,
+    this.label,
+    this.glyph = PathStopGlyph.letter,
   });
 
   final int id;
   final PathStopKind kind;
   final PathStopState state;
-  final String letter; // ر / س / م
+  /// ر / س / م / magic
+  final String letterGroup;
+  /// UI caption under the node (مقطع / لعبة / …).
+  final String caption;
+  final String? label;
+  final PathStopGlyph glyph;
 }
 
-/// Visual-only 9-stop winding trail. No game logic.
+/// Glass 9-step path bar — RTL, step 1 on the right (HTML `#path`).
 class PathTrail extends StatefulWidget {
   const PathTrail({
     super.key,
     required this.stops,
     this.reduceMotion = false,
-    this.height = 88,
+    this.width,
+    this.height = 128,
+    this.useBlur = true,
   }) : assert(stops.length == 9);
 
   final List<PathStopData> stops;
   final bool reduceMotion;
+  final double? width;
   final double height;
+  final bool useBlur;
 
-  /// Default رَسَمَ path: clips at 1,3,5; games at 2,4,6,7,8,9.
+  /// رَسَمَ path matching Home HTML `P` array.
   static List<PathStopData> rasamaStarter({int currentIndex = 0}) {
-    const List<String> letters = <String>[
-      'ر', 'ر', 'ر', 'س', 'س', 'س', 'م', 'م', 'م',
-    ];
-    const List<PathStopKind> kinds = <PathStopKind>[
-      PathStopKind.clip,
-      PathStopKind.game,
-      PathStopKind.clip,
-      PathStopKind.game,
-      PathStopKind.clip,
-      PathStopKind.game,
-      PathStopKind.game,
-      PathStopKind.game,
-      PathStopKind.game,
+    const List<
+        ({
+          PathStopKind kind,
+          String g,
+          String? label,
+          PathStopGlyph glyph,
+          String caption
+        })> steps = <({
+      PathStopKind kind,
+      String g,
+      String? label,
+      PathStopGlyph glyph,
+      String caption
+    })>[
+      (kind: PathStopKind.clip, g: 'ر', label: null, glyph: PathStopGlyph.play, caption: 'مقطع'),
+      (kind: PathStopKind.game, g: 'ر', label: 'رَ', glyph: PathStopGlyph.letter, caption: 'لعبة'),
+      (kind: PathStopKind.clip, g: 'س', label: null, glyph: PathStopGlyph.play, caption: 'مقطع'),
+      (kind: PathStopKind.game, g: 'س', label: 'سَ', glyph: PathStopGlyph.letter, caption: 'لعبة'),
+      (kind: PathStopKind.clip, g: 'م', label: null, glyph: PathStopGlyph.play, caption: 'مقطع'),
+      (kind: PathStopKind.game, g: 'م', label: 'مَ', glyph: PathStopGlyph.letter, caption: 'لعبة'),
+      (kind: PathStopKind.mix, g: 'ر', label: '٧', glyph: PathStopGlyph.number, caption: 'تمييز'),
+      (kind: PathStopKind.mix, g: 'س', label: '٨', glyph: PathStopGlyph.number, caption: 'وصل'),
+      (kind: PathStopKind.mix, g: 'م', label: '٩', glyph: PathStopGlyph.number, caption: 'قراءة'),
     ];
     return List<PathStopData>.generate(9, (int i) {
       final PathStopState state;
@@ -60,11 +84,15 @@ class PathTrail extends StatefulWidget {
       } else {
         state = PathStopState.locked;
       }
+      final step = steps[i];
       return PathStopData(
         id: i + 1,
-        kind: kinds[i],
+        kind: step.kind,
         state: state,
-        letter: letters[i],
+        letterGroup: step.g,
+        caption: step.caption,
+        label: step.label,
+        glyph: step.glyph,
       );
     });
   }
@@ -82,7 +110,7 @@ class _PathTrailState extends State<PathTrail>
     super.initState();
     _pulse = AnimationController(vsync: this, duration: AppMotion.pulse);
     if (!widget.reduceMotion) {
-      _pulse.repeat(reverse: true);
+      _pulse.repeat();
     }
   }
 
@@ -94,7 +122,7 @@ class _PathTrailState extends State<PathTrail>
         ..stop()
         ..value = 0;
     } else if (!_pulse.isAnimating) {
-      _pulse.repeat(reverse: true);
+      _pulse.repeat();
     }
   }
 
@@ -104,126 +132,242 @@ class _PathTrailState extends State<PathTrail>
     super.dispose();
   }
 
+  Color _fill(PathStopData s) {
+    switch (s.letterGroup) {
+      case 'ر':
+        return AppColors.letterRa;
+      case 'س':
+        return AppColors.letterSin;
+      case 'م':
+        return AppColors.letterMim;
+      default:
+        return AppColors.letterMagic;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: widget.height,
-      width: double.infinity,
+    Widget panel = DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(44),
+        gradient: AppColors.glassFill,
+        border: Border.all(color: AppColors.glassBorder, width: 1.5),
+        boxShadow: AppShadows.glassDeep,
+      ),
       child: AnimatedBuilder(
         animation: _pulse,
         builder: (BuildContext context, Widget? child) {
-          return CustomPaint(
-            painter: _PathTrailPainter(
-              stops: widget.stops,
-              pulse: widget.reduceMotion ? 0 : _pulse.value,
+          return Padding(
+            padding: const EdgeInsets.fromLTRB(34, 0, 34, 0),
+            child: Stack(
+              children: <Widget>[
+                // Rail
+                Positioned(
+                  left: 28,
+                  right: 28,
+                  top: 44,
+                  child: Container(
+                    height: 6,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(9),
+                      color: AppColors.white.withValues(alpha: 0.14),
+                    ),
+                  ),
+                ),
+                // Nodes — RTL: first stop on the right via row Directionality
+                Positioned.fill(
+                  child: Row(
+                    textDirection: TextDirection.rtl,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      for (int i = 0; i < widget.stops.length; i++)
+                        _Node(
+                          stop: widget.stops[i],
+                          color: _fill(widget.stops[i]),
+                          pulse: widget.reduceMotion ? 0 : _pulse.value,
+                        ),
+                    ],
+                  ),
+                ),
+              ],
             ),
-            child: child,
           );
         },
-        child: const SizedBox.expand(),
       ),
+    );
+
+    if (widget.useBlur) {
+      panel = ClipRRect(
+        borderRadius: BorderRadius.circular(44),
+        child: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
+          child: panel,
+        ),
+      );
+    }
+
+    return SizedBox(
+      width: widget.width ?? double.infinity,
+      height: widget.height,
+      child: panel,
     );
   }
 }
 
-class _PathTrailPainter extends CustomPainter {
-  _PathTrailPainter({required this.stops, required this.pulse});
+class _Node extends StatelessWidget {
+  const _Node({
+    required this.stop,
+    required this.color,
+    required this.pulse,
+  });
 
-  final List<PathStopData> stops;
+  final PathStopData stop;
+  final Color color;
   final double pulse;
 
   @override
-  void paint(Canvas canvas, Size size) {
-    final double yMid = size.height * 0.55;
-    final List<Offset> centers = <Offset>[];
-    for (int i = 0; i < 9; i++) {
-      final double t = i / 8;
-      final double x = size.width * (0.06 + t * 0.88);
-      final double wave = math.sin(t * math.pi * 2) * (size.height * 0.18);
-      centers.add(Offset(x, yMid + wave));
-    }
+  Widget build(BuildContext context) {
+    final bool current = stop.state == PathStopState.current;
+    final bool locked = stop.state == PathStopState.locked;
+    final double scale = current ? 1.28 : 1.0;
+    final double ring = current ? (0.8 + pulse * 0.7) : 0;
 
-    final Paint pathPaint = Paint()
-      ..color = AppColors.white.withValues(alpha: 0.55)
-      ..strokeWidth = 8
-      ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.round;
-
-    final Path path = Path()..moveTo(centers.first.dx, centers.first.dy);
-    for (int i = 1; i < centers.length; i++) {
-      final Offset a = centers[i - 1];
-      final Offset b = centers[i];
-      final Offset mid = Offset((a.dx + b.dx) / 2, (a.dy + b.dy) / 2);
-      path.quadraticBezierTo(a.dx, a.dy, mid.dx, mid.dy);
-    }
-    path.lineTo(centers.last.dx, centers.last.dy);
-    canvas.drawPath(path, pathPaint);
-
-    for (int i = 0; i < stops.length; i++) {
-      final PathStopData stop = stops[i];
-      final Offset c = centers[i];
-      final Color letterColor = AppColors.letterFor(stop.letter);
-      final bool isClip = stop.kind == PathStopKind.clip;
-
-      Color fill;
-      double scale = 1;
-      switch (stop.state) {
-        case PathStopState.done:
-          fill = letterColor;
-        case PathStopState.current:
-          fill = letterColor;
-          scale = 1 + pulse * 0.18;
-          final Paint glow = Paint()
-            ..color = letterColor.withValues(alpha: 0.35)
-            ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 10);
-          canvas.drawCircle(c, 22 * scale, glow);
-        case PathStopState.locked:
-          fill = AppColors.trailLocked.withValues(alpha: 0.85);
-      }
-
-      final double r = (isClip ? 16.0 : 14.0) * scale;
-      final Paint fillPaint = Paint()..color = fill;
-      if (isClip) {
-        // Soft diamond for clip stops
-        final Path diamond = Path()
-          ..moveTo(c.dx, c.dy - r)
-          ..lineTo(c.dx + r, c.dy)
-          ..lineTo(c.dx, c.dy + r)
-          ..lineTo(c.dx - r, c.dy)
-          ..close();
-        canvas.drawPath(diamond, fillPaint);
-        canvas.drawPath(
-          diamond,
-          Paint()
-            ..color = AppColors.white.withValues(alpha: 0.45)
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = 2,
-        );
-      } else {
-        canvas.drawCircle(c, r, fillPaint);
-        canvas.drawCircle(
-          c,
-          r,
-          Paint()
-            ..color = AppColors.white.withValues(alpha: 0.45)
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = 2,
-        );
-      }
-
-      // Friendly lock hint (not scary): tiny ink dot when locked
-      if (stop.state == PathStopState.locked) {
-        canvas.drawCircle(
-          c,
-          3,
-          Paint()..color = AppColors.inkMuted.withValues(alpha: 0.55),
-        );
-      }
-    }
+    return SizedBox(
+      width: 76,
+      child: Column(
+        children: <Widget>[
+          const SizedBox(height: 19),
+          SizedBox(
+            width: 62,
+            height: 62,
+            child: Stack(
+              clipBehavior: Clip.none,
+              alignment: Alignment.center,
+              children: <Widget>[
+                if (current)
+                  Transform.scale(
+                    scale: ring,
+                    child: Container(
+                      width: 86,
+                      height: 86,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                          color: color.withValues(alpha: 1 - pulse),
+                          width: 3,
+                        ),
+                      ),
+                    ),
+                  ),
+                Transform.scale(
+                  scale: scale,
+                  child: Container(
+                    width: 62,
+                    height: 62,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      gradient: RadialGradient(
+                        center: const Alignment(-0.35, -0.5),
+                        colors: <Color>[
+                          AppColors.white.withValues(alpha: 0.55),
+                          color,
+                          Color.lerp(color, AppColors.ink, 0.5)!,
+                        ],
+                        stops: const <double>[0, 0.45, 1],
+                      ),
+                      boxShadow: <BoxShadow>[
+                        if (current)
+                          BoxShadow(
+                            color: color.withValues(alpha: 0.85),
+                            blurRadius: 30,
+                            spreadRadius: 4,
+                          ),
+                        if (current)
+                          BoxShadow(
+                            color: AppColors.white.withValues(alpha: 0.9),
+                            blurRadius: 0,
+                            spreadRadius: 5,
+                          ),
+                        BoxShadow(
+                          color: AppColors.ink.withValues(alpha: 0.3),
+                          blurRadius: 16,
+                          offset: const Offset(0, 8),
+                        ),
+                      ],
+                    ),
+                    child: Opacity(
+                      opacity: locked ? 0.7 : 1,
+                      child: locked
+                          ? ColorFiltered(
+                              colorFilter: const ColorFilter.matrix(<double>[
+                                0.35, 0.35, 0.35, 0, 0,
+                                0.35, 0.35, 0.35, 0, 0,
+                                0.35, 0.35, 0.35, 0, 0,
+                                0, 0, 0, 1, 0,
+                              ]),
+                              child: _glyph(stop),
+                            )
+                          : _glyph(stop),
+                    ),
+                  ),
+                ),
+                if (locked)
+                  Positioned(
+                    right: -2,
+                    bottom: -2,
+                    child: Container(
+                      width: 20,
+                      height: 20,
+                      decoration: BoxDecoration(
+                        color: AppColors.lockBadge,
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                          color: AppColors.white.withValues(alpha: 0.3),
+                          width: 1.5,
+                        ),
+                      ),
+                      child: const Icon(
+                        Icons.lock_rounded,
+                        size: 11,
+                        color: AppColors.white,
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            stop.caption,
+            style: AppTypography.label.copyWith(
+              fontSize: 15,
+              fontWeight: FontWeight.w700,
+              color: current ? AppColors.white : AppColors.inkMuted,
+            ),
+          ),
+        ],
+      ),
+    );
   }
 
-  @override
-  bool shouldRepaint(covariant _PathTrailPainter oldDelegate) {
-    return oldDelegate.pulse != pulse || oldDelegate.stops != stops;
+  Widget _glyph(PathStopData stop) {
+    if (stop.glyph == PathStopGlyph.play) {
+      return const Icon(
+        Icons.play_arrow_rounded,
+        color: AppColors.white,
+        size: 30,
+      );
+    }
+    return Text(
+      stop.label ?? '',
+      style: AppTypography.displayLg.copyWith(
+        fontSize: 28,
+        fontWeight: FontWeight.w900,
+        color: AppColors.white,
+        height: 1.1,
+      ),
+    );
   }
 }

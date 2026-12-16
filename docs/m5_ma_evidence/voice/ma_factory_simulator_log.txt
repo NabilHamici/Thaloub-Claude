@@ -1,0 +1,249 @@
+21:00:09.943 [AudioManager] adventure open → assets/AdventureScreen/Adventure.m4a
+21:00:09.954 [AudioManager] play UiSfx.uiGo → assets/audio/ui/placeholder_ui_go.wav
+21:00:09.955 [AudioManager] play UiSfx.uiPop → assets/audio/ui/placeholder_ui_pop.wav
+21:00:10.106 [MaFactory] line MaFactoryVoice.welcome
+21:00:10.108 [AudioManager] runner music → assets/GamePlay1/BackGroundMusic.m4a
+21:00:10.267 [MaFactorySfx] loop start ma_amb_factory_room vol 0.00
+21:00:10.267 [MaFactorySfx] loop start ma_amb_gears vol 0.00
+21:00:10.267 [MaFactorySfx] loop start ma_amb_conveyor vol 0.00
+21:00:10.268 [MaFactorySfx] loop start ma_amb_hum vol 0.00
+21:00:10.647 [AudioManager] voice assets/GamePlay4/MaFactory01_Welcome.m4a started 540 ms late
+21:00:12.873 [AudioManager] voice assets/GamePlay4/MaFactory01_Welcome.m4a finished after 2224 ms
+21:00:13.507 [MaFactory] line MaFactoryVoice.findCubes
+21:00:13.673 [AudioManager] voice assets/GamePlay4/MaFactory02_FindCubes.m4a started 165 ms late
+21:00:18.038 [AudioManager] voice assets/GamePlay4/MaFactory02_FindCubes.m4a finished after 4364 ms
+21:00:18.043 [MaFactory] line MaFactoryVoice.howToPush
+21:00:18.294 [AudioManager] voice assets/GamePlay4/MaFactory03_HowToPush.m4a started 251 ms late
+21:00:21.374 [AudioManager] voice assets/GamePlay4/MaFactory03_HowToPush.m4a finished after 3078 ms
+21:00:21.410 [MaFactorySfx] sfx ma_item_drop vol 0.31 t 9.27
+21:00:21.411 [MaFactory] sfx cue: itemDrop
+21:00:21.411 [MaFactory] sfx cue: targetAppear
+21:00:21.523 [MaFactorySfx] sfx ma_target_appear vol 0.32 t 9.41
+21:00:23.941 [MaFactorySfx] sfx ma_item_drop vol 0.30 t 11.81
+21:00:23.941 [MaFactory] sfx cue: itemDrop
+21:00:24.790 [MaFactorySfx] sfx ma_steam_hiss vol 0.16 t 12.66
+21:00:26.841 [MaFactorySfx] sfx ma_miss_land vol 0.33 t 14.71
+21:00:26.841 [MaFactory] sfx cue: missed
+21:00:26.857 [MaFactorySfx] sfx ma_item_drop vol 0.27 t 14.72
+21:00:26.857 [MaFactory] sfx cue: itemDrop
+21:00:26.857 [MaFactory] sfx cue: targetAppear
+21:00:26.973 [MaFactorySfx] sfx ma_target_appear vol 0.32 t 14.86
+21:00:29.373 [MaFactorySfx] sfx ma_miss_land vol 0.33 t 17.24
+21:00:29.373 [MaFactory] sfx cue: missed
+21:00:29.406 [MaFactory] line MaFactoryVoice.hintCube
+21:00:29.407 [MaFactory] autoplay press LEFT (gap -515)
+21:00:29.773 [MaFactorySfx] sfx ma_item_drop vol 0.19 t 17.64
+21:00:29.773 [MaFactory] sfx cue: itemDrop
+21:00:29.773 [MaFactory] sfx cue: targetAppear
+21:00:29.890 [MaFactorySfx] sfx ma_target_appear vol 0.19 t 17.77
+21:00:30.873 [MaFactory] autoplay release (gap 712)
+21:00:31.123 [MaFactory] autoplay press RIGHT (gap 740)
+21:00:31.673 [MaFactorySfx] loop start ma_loop_cart_roll vol 0.00
+21:00:32.290 [MaFactorySfx] sfx ma_miss_land vol 0.15 t 20.16
+21:00:32.290 [MaFactory] sfx cue: missed
+21:00:32.873 [MaFactorySfx] sfx ma_item_drop vol 0.17 t 20.74
+21:00:32.873 [MaFactory] sfx cue: itemDrop
+21:00:33.395 [AudioManager] voice assets/GamePlay4/MaFactory08_HintCube.m4a finished after 3955 ms
+21:00:33.773 [MaFactory] autoplay release
+21:00:35.206 [MaFactorySfx] sfx ma_miss_land vol 0.32 t 23.07
+21:00:35.206 [MaFactory] sfx cue: missed
+21:00:35.540 [MaFactorySfx] sfx ma_item_drop vol 0.32 t 23.41
+21:00:35.540 [MaFactory] sfx cue: itemDrop
+21:00:35.540 [MaFactory] sfx cue: targetAppear
+21:00:35.540 [MaFactory] autoplay press LEFT (gap -322)
+21:00:35.656 [MaFactorySfx] sfx ma_target_appear vol 0.32 t 23.54
+21:00:36.690 [MaFactorySfx] sfx ma_press_stamp vol 0.17 t 24.56
+21:00:37.206 [MaFactory] autoplay release (gap -54)
+21:00:37.906 [MaFactorySfx] sfx ma_item_drop vol 0.28 t 25.77
+21:00:37.906 [MaFactory] sfx cue: itemDrop
+21:00:37.906 [MaFactory] sfx cue: targetAppear
+21:00:38.023 [MaFactorySfx] sfx ma_target_appear vol 0.32 t 25.91
+21:00:38.306 [MaFactorySfx] sfx ma_miss_land vol 0.32 t 26.17
+21:00:38.306 [MaFactory] sfx cue: missed
+21:00:39.556 [MaFactory] autoplay press RIGHT (gap 470)
+21:00:39.857 [MaFactorySfx] sfx ma_catch_cube vol 0.55 t 27.72
+21:00:39.857 [MaFactory] sfx cue: catchRight
+21:00:39.857 [MaFactory] sfx cue: counterFill
+21:00:39.857 [MaFactory] line MaFactoryVoice.catchCube1
+21:00:39.873 [MaFactory] autoplay release
+21:00:40.123 [MaFactorySfx] sfx ma_counter_fill vol 0.24 t 28.01
+21:00:40.240 [MaFactorySfx] sfx ma_item_drop vol 0.19 t 28.11
+21:00:40.240 [MaFactory] sfx cue: itemDrop
+21:00:40.240 [MaFactory] sfx cue: targetAppear
+21:00:40.356 [MaFactorySfx] sfx ma_target_appear vol 0.19 t 28.24
+21:00:41.580 [AudioManager] voice assets/GamePlay4/MaFactory04_CatchCube_1.m4a finished after 1677 ms
+21:00:42.890 [MaFactorySfx] sfx ma_item_drop vol 0.28 t 30.76
+21:00:42.890 [MaFactory] sfx cue: itemDrop
+21:00:42.890 [MaFactory] autoplay press LEFT (gap -300)
+21:00:43.340 [MaFactorySfx] sfx ma_miss_land vol 0.31 t 31.21
+21:00:43.340 [MaFactory] sfx cue: missed
+21:00:44.489 [MaFactory] autoplay release (gap -55)
+21:00:45.423 [MaFactorySfx] sfx ma_item_drop vol 0.30 t 33.29
+21:00:45.423 [MaFactory] sfx cue: itemDrop
+21:00:45.423 [MaFactory] sfx cue: targetAppear
+21:00:45.540 [MaFactorySfx] sfx ma_target_appear vol 0.32 t 33.42
+21:00:45.673 [MaFactorySfx] sfx ma_miss_land vol 0.28 t 33.54
+21:00:45.673 [MaFactory] sfx cue: missed
+21:00:47.006 [MaFactorySfx] sfx ma_press_stamp vol 0.17 t 34.87
+21:00:47.206 [MaFactorySfx] sfx ma_wrong_cube vol 0.45 t 35.07
+21:00:47.206 [MaFactory] sfx cue: catchWrong
+21:00:47.207 [MaFactory] line MaFactoryVoice.wrongCube
+21:00:47.223 [MaFactory] autoplay press LEFT (gap -571)
+21:00:48.240 [MaFactorySfx] sfx ma_item_drop vol 0.17 t 36.11
+21:00:48.240 [MaFactory] sfx cue: itemDrop
+21:00:49.256 [MaFactory] autoplay release (gap -55)
+21:00:49.362 [AudioManager] voice assets/GamePlay4/MaFactory07_WrongCube.m4a finished after 2115 ms
+21:00:49.740 [MaFactorySfx] sfx ma_catch_cube vol 0.55 t 37.61
+21:00:49.740 [MaFactory] sfx cue: catchRight
+21:00:49.740 [MaFactory] sfx cue: counterFill
+21:00:49.740 [MaFactory] line MaFactoryVoice.catchCube2
+21:00:50.006 [MaFactorySfx] sfx ma_counter_fill vol 0.24 t 37.89
+21:00:50.956 [MaFactorySfx] sfx ma_item_drop vol 0.19 t 38.82
+21:00:50.956 [MaFactory] sfx cue: itemDrop
+21:00:50.956 [MaFactory] sfx cue: targetAppear
+21:00:50.956 [MaFactory] autoplay press RIGHT (gap 495)
+21:00:51.073 [MaFactorySfx] sfx ma_target_appear vol 0.19 t 38.96
+21:00:51.472 [AudioManager] voice assets/GamePlay4/MaFactory05_CatchCube_2.m4a finished after 1692 ms
+21:00:53.373 [MaFactory] autoplay release (gap 57)
+21:00:53.623 [MaFactorySfx] sfx ma_item_drop vol 0.29 t 41.49
+21:00:53.623 [MaFactory] sfx cue: itemDrop
+21:00:53.673 [MaFactorySfx] sfx ma_miss_land vol 0.31 t 41.54
+21:00:53.673 [MaFactory] sfx cue: missed
+21:00:55.273 [MaFactorySfx] sfx ma_catch_cube vol 0.55 t 43.14
+21:00:55.273 [MaFactory] sfx cue: catchRight
+21:00:55.273 [MaFactory] sfx cue: counterFill
+21:00:55.273 [MaFactory] line MaFactoryVoice.catchCube3 (not recorded yet: silent 1600 ms)
+21:00:55.273 [MaFactory] sfx cue: stageDone
+21:00:55.540 [MaFactorySfx] sfx ma_counter_fill vol 0.40 t 43.42
+21:00:55.723 [MaFactorySfx] sfx ma_celebrate_fanfare vol 0.40 t 43.61
+21:00:56.877 [MaFactory] line MaFactoryVoice.stage1Done
+21:00:59.016 [AudioManager] voice assets/GamePlay4/MaFactory09_Stage1Done.m4a finished after 2116 ms
+21:00:59.423 [MaFactory] line MaFactoryVoice.toNextRoom
+21:01:01.040 [MaFactorySfx] sfx ma_gear_gate vol 0.30 t 48.91
+21:01:01.040 [MaFactorySfx] sfx ma_steam_burst vol 0.13 t 48.91
+21:01:01.040 [MaFactory] sfx cue: gate
+21:01:01.288 [AudioManager] voice assets/GamePlay4/MaFactory10_NextRoom.m4a finished after 1839 ms
+21:01:01.740 [MaFactorySfx] sfx ma_room_whoosh vol 0.45 t 49.61
+21:01:01.740 [MaFactory] sfx cue: roomChange
+21:01:02.439 [MaFactory] line MaFactoryVoice.findBananas
+21:01:06.120 [AudioManager] voice assets/GamePlay4/MaFactory11_FindBananas.m4a finished after 3620 ms
+21:01:06.139 [MaFactorySfx] sfx ma_item_drop vol 0.29 t 54.01
+21:01:06.139 [MaFactory] sfx cue: itemDrop
+21:01:06.140 [MaFactory] sfx cue: targetAppear
+21:01:06.256 [MaFactorySfx] sfx ma_target_appear vol 0.32 t 54.14
+21:01:07.806 [MaFactorySfx] sfx ma_steam_burst vol 0.17 t 55.67
+21:01:08.106 [MaFactorySfx] sfx ma_press_stamp vol 0.17 t 55.97
+21:01:08.523 [MaFactorySfx] sfx ma_item_drop vol 0.28 t 56.39
+21:01:08.523 [MaFactory] sfx cue: itemDrop
+21:01:11.573 [MaFactorySfx] sfx ma_miss_land vol 0.26 t 59.44
+21:01:11.573 [MaFactory] sfx cue: missed
+21:01:11.606 [MaFactorySfx] sfx ma_item_drop vol 0.28 t 59.47
+21:01:11.606 [MaFactory] sfx cue: itemDrop
+21:01:11.606 [MaFactory] sfx cue: targetAppear
+21:01:11.723 [MaFactorySfx] sfx ma_target_appear vol 0.32 t 59.61
+21:01:13.956 [MaFactorySfx] sfx ma_miss_land vol 0.32 t 61.82
+21:01:13.956 [MaFactory] sfx cue: missed
+21:01:14.123 [MaFactory] line MaFactoryVoice.hintBanana
+21:01:14.123 [MaFactory] autoplay press RIGHT (gap 558)
+21:01:14.540 [MaFactorySfx] sfx ma_item_drop vol 0.20 t 62.41
+21:01:14.540 [MaFactory] sfx cue: itemDrop
+21:01:14.540 [MaFactory] sfx cue: targetAppear
+21:01:14.540 [MaFactory] autoplay release (gap -273)
+21:01:14.656 [MaFactorySfx] sfx ma_target_appear vol 0.19 t 62.54
+21:01:14.789 [MaFactory] autoplay press LEFT (gap -302)
+21:01:16.390 [MaFactory] autoplay release (gap -54)
+21:01:16.520 [AudioManager] voice assets/GamePlay4/MaFactory16_HintBanana.m4a finished after 2370 ms
+21:01:17.040 [MaFactorySfx] sfx ma_miss_land vol 0.26 t 64.91
+21:01:17.040 [MaFactory] sfx cue: missed
+21:01:17.406 [MaFactorySfx] sfx ma_item_drop vol 0.31 t 65.27
+21:01:17.406 [MaFactory] sfx cue: itemDrop
+21:01:17.406 [MaFactory] sfx cue: targetAppear
+21:01:17.523 [MaFactorySfx] sfx ma_target_appear vol 0.32 t 65.41
+21:01:18.223 [MaFactorySfx] sfx ma_steam_hiss vol 0.15 t 66.09
+21:01:18.539 [MaFactory] autoplay press LEFT (gap -295)
+21:01:18.573 [MaFactorySfx] sfx ma_press_stamp vol 0.17 t 66.44
+21:01:18.856 [MaFactorySfx] sfx ma_catch_banana vol 0.55 t 66.72
+21:01:18.856 [MaFactory] sfx cue: catchRight
+21:01:18.856 [MaFactory] sfx cue: counterFill
+21:01:18.856 [MaFactory] line MaFactoryVoice.catchBanana1
+21:01:18.873 [MaFactory] autoplay release
+21:01:19.123 [MaFactorySfx] sfx ma_counter_fill vol 0.24 t 67.01
+21:01:19.856 [MaFactorySfx] sfx ma_item_drop vol 0.19 t 67.72
+21:01:19.856 [MaFactory] sfx cue: itemDrop
+21:01:19.856 [MaFactory] sfx cue: targetAppear
+21:01:19.973 [MaFactorySfx] sfx ma_target_appear vol 0.19 t 67.86
+21:01:19.996 [AudioManager] voice assets/GamePlay4/MaFactory12_CatchBanana_1.m4a finished after 1098 ms
+21:01:22.540 [MaFactorySfx] sfx ma_item_drop vol 0.33 t 70.41
+21:01:22.540 [MaFactory] sfx cue: itemDrop
+21:01:22.540 [MaFactory] sfx cue: targetAppear
+21:01:22.656 [MaFactorySfx] sfx ma_target_appear vol 0.32 t 70.54
+21:01:22.840 [MaFactorySfx] sfx ma_miss_land vol 0.33 t 70.71
+21:01:22.840 [MaFactory] sfx cue: missed
+21:01:24.990 [MaFactorySfx] sfx ma_item_drop vol 0.32 t 72.86
+21:01:24.990 [MaFactory] sfx cue: itemDrop
+21:01:24.990 [MaFactory] autoplay press LEFT (gap -236)
+21:01:25.290 [MaFactorySfx] sfx ma_miss_land vol 0.30 t 73.16
+21:01:25.290 [MaFactory] sfx cue: missed
+21:01:25.839 [MaFactory] autoplay release (gap -55)
+21:01:26.423 [MaFactorySfx] sfx ma_press_stamp vol 0.17 t 74.29
+21:01:27.490 [MaFactorySfx] sfx ma_item_drop vol 0.30 t 75.36
+21:01:27.490 [MaFactory] sfx cue: itemDrop
+21:01:27.490 [MaFactory] sfx cue: targetAppear
+21:01:27.573 [MaFactorySfx] sfx ma_steam_burst vol 0.12 t 75.44
+21:01:27.606 [MaFactorySfx] sfx ma_target_appear vol 0.32 t 75.49
+21:01:27.739 [MaFactory] line MaFactoryVoice.hintBanana
+21:01:27.973 [MaFactorySfx] sfx ma_miss_land vol 0.19 t 75.84
+21:01:27.973 [MaFactory] sfx cue: missed
+21:01:29.306 [MaFactorySfx] sfx ma_wrong_fruit vol 0.27 t 77.17
+21:01:29.306 [MaFactory] sfx cue: catchWrong
+21:01:29.323 [MaFactory] autoplay press LEFT (gap -561)
+21:01:30.145 [AudioManager] voice assets/GamePlay4/MaFactory16_HintBanana.m4a finished after 2381 ms
+21:01:30.506 [MaFactorySfx] sfx ma_item_drop vol 0.31 t 78.37
+21:01:30.506 [MaFactory] sfx cue: itemDrop
+21:01:31.323 [MaFactory] autoplay release (gap -55)
+21:01:31.806 [MaFactorySfx] sfx ma_catch_banana vol 0.55 t 79.67
+21:01:31.806 [MaFactory] sfx cue: catchRight
+21:01:31.807 [MaFactory] sfx cue: counterFill
+21:01:31.807 [MaFactory] line MaFactoryVoice.catchBanana2
+21:01:32.073 [MaFactorySfx] sfx ma_counter_fill vol 0.24 t 79.96
+21:01:32.840 [MaFactorySfx] sfx ma_item_drop vol 0.18 t 80.71
+21:01:32.840 [MaFactory] sfx cue: itemDrop
+21:01:32.840 [MaFactory] sfx cue: targetAppear
+21:01:32.840 [MaFactory] autoplay press RIGHT (gap 236)
+21:01:32.956 [MaFactorySfx] sfx ma_target_appear vol 0.19 t 80.84
+21:01:33.228 [AudioManager] voice assets/GamePlay4/MaFactory13_CatchBanana_2.m4a finished after 1381 ms
+21:01:34.206 [MaFactory] autoplay release (gap 58)
+21:01:35.156 [MaFactorySfx] sfx ma_steam_hiss vol 0.13 t 83.02
+21:01:35.240 [MaFactorySfx] sfx ma_item_drop vol 0.32 t 83.11
+21:01:35.240 [MaFactory] sfx cue: itemDrop
+21:01:35.240 [MaFactory] sfx cue: targetAppear
+21:01:35.356 [MaFactorySfx] sfx ma_target_appear vol 0.32 t 83.24
+21:01:35.939 [MaFactorySfx] sfx ma_miss_land vol 0.31 t 83.81
+21:01:35.940 [MaFactory] sfx cue: missed
+21:01:36.856 [MaFactory] autoplay press RIGHT (gap 305)
+21:01:36.906 [MaFactorySfx] sfx ma_press_stamp vol 0.17 t 84.77
+21:01:37.156 [MaFactorySfx] sfx ma_catch_banana vol 0.55 t 85.02
+21:01:37.156 [MaFactory] sfx cue: catchRight
+21:01:37.156 [MaFactory] sfx cue: counterFill
+21:01:37.156 [MaFactory] line MaFactoryVoice.catchBanana3
+21:01:37.157 [MaFactory] sfx cue: stageDone
+21:01:37.423 [MaFactorySfx] sfx ma_counter_fill vol 0.24 t 85.31
+21:01:37.606 [MaFactorySfx] sfx ma_celebrate_fanfare vol 0.24 t 85.49
+21:01:39.178 [AudioManager] voice assets/GamePlay4/MaFactory14_CatchBanana_3.m4a finished after 1982 ms
+21:01:41.323 [MaFactory] line MaFactoryVoice.sayIt
+21:01:42.802 [AudioManager] voice assets/GamePlay4/MaFactory17_SayIt.m4a finished after 1451 ms
+21:01:46.023 [MaFactorySfx] sfx ma_celebrate_fanfare vol 0.50 t 93.89
+21:01:46.023 [MaFactory] sfx cue: celebrate
+21:01:46.023 [MaFactory] line MaFactoryVoice.goodbye
+21:01:46.440 [MaFactorySfx] sfx ma_cork_pop vol 0.27 t 94.31
+21:01:46.440 [MaFactory] sfx cue: confetti
+21:01:46.606 [MaFactorySfx] sfx ma_confetti_horn vol 0.21 t 94.49
+21:01:49.095 [AudioManager] voice assets/GamePlay4/MaFactory18_Goodbye.m4a finished after 3033 ms
+21:01:49.523 [MaFactorySfx] loop fade-out ambRoom
+21:01:49.523 [MaFactorySfx] loop fade-out ambGears
+21:01:49.523 [MaFactorySfx] loop fade-out ambConveyor
+21:01:49.523 [MaFactorySfx] loop fade-out ambHum
+21:01:49.523 [MaFactorySfx] loop fade-out cartRoll
+21:01:49.523 [MaFactory] sfx cue: complete
+21:01:50.132 [AudioManager] play UiSfx.uiPop → assets/audio/ui/placeholder_ui_pop.wav
+21:01:50.132 [AudioManager] play UiSfx.uiGo → assets/audio/ui/placeholder_ui_go.wav

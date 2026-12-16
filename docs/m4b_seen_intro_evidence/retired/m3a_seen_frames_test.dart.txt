@@ -1,0 +1,70 @@
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:flutter/painting.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:osratouna_fatha/character/thaloob/thaloob_assets.dart';
+import 'package:osratouna_fatha/engines/seen_clip/seen_clip_game.dart';
+import 'package:osratouna_fatha/engines/seen_clip/seen_math.dart';
+import 'package:osratouna_fatha/engines/seen_clip/seen_paint.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  test('paints Seen intro frames with production Thaloub', () async {
+    final FontLoader loader = FontLoader('Cairo')
+      ..addFont(rootBundle.load('assets/fonts/Cairo.ttf'));
+    await loader.load();
+    await ThaloobAssets.preloadAll();
+
+    final Directory out = Directory('docs/m3a_frames');
+    if (!out.existsSync()) {
+      out.createSync(recursive: true);
+    }
+
+    final SeenClipGame g = SeenClipGame(reduceMotion: true);
+    await g.onLoad();
+    await g.thaloob.ensureReady();
+
+    const List<(String, double)> shots = <(String, double)>[
+      ('01_t0_5_letter_draw.png', 0.5),
+      ('02_t2_2_fox_run_in.png', 2.2),
+      ('03_t4_0_wave.png', 4.0),
+      ('04_t6_0_listen_pulses.png', 6.0),
+      ('05_t8_8_fish.png', 8.8),
+      ('06_t9_8_word.png', 9.8),
+      ('07_t12_4_leap.png', 12.4),
+      ('08_t13_2_your_turn.png', 13.2),
+      ('09_t14_6_success.png', 14.6),
+    ];
+
+    for (final (String name, double t) in shots) {
+      expect(t, lessThanOrEqualTo(SeenMath.end));
+      g.debugSeek(t);
+      if (t >= 1.6) {
+        expect(g.thaloob.scene.visible, isTrue, reason: name);
+        expect(g.thaloob.parts, isNotEmpty, reason: name);
+      }
+
+      final ui.PictureRecorder rec = ui.PictureRecorder();
+      final Canvas canvas = Canvas(rec);
+      const Size size = Size(1280, 720);
+      SeenScenePaint.paintBackground(canvas, size);
+      SeenScenePaint.paintFrame(canvas, t: t, originX: 0);
+      // Production SVG Thaloub (same rig as Letter ر).
+      g.thaloob.render(canvas);
+
+      final ui.Picture pic = rec.endRecording();
+      final ui.Image img = await pic.toImage(1280, 720);
+      final ByteData? bytes =
+          await img.toByteData(format: ui.ImageByteFormat.png);
+      expect(bytes, isNotNull);
+      final File file = File('${out.path}/$name');
+      await file.writeAsBytes(bytes!.buffer.asUint8List());
+      expect(file.lengthSync(), greaterThan(5000), reason: name);
+      img.dispose();
+      pic.dispose();
+    }
+  });
+}

@@ -1,0 +1,114 @@
+20:57:13.944 [AudioManager] adventure open → assets/AdventureScreen/Adventure.m4a
+20:57:13.956 [AudioManager] play UiSfx.uiGo → assets/audio/ui/placeholder_ui_go.wav
+20:57:13.956 [AudioManager] play UiSfx.uiPop → assets/audio/ui/placeholder_ui_pop.wav
+20:57:14.270 [MaIntroSfx] loop start ma_amb_factory_room vol 0.00
+20:57:14.270 [MaIntroSfx] loop start ma_amb_hum vol 0.00
+20:57:14.270 [MaIntroSfx] loop start ma_loop_snore vol 0.01
+20:57:14.643 [MaIntroSfx] sfx ma_tiptoe_tap vol 0.18 t 0.38
+20:57:15.090 [MaIntroSfx] sfx ma_tiptoe_tap vol 0.22 t 0.84
+20:57:15.540 [MaIntroSfx] sfx ma_tiptoe_tap vol 0.18 t 1.29
+20:57:16.007 [MaIntroSfx] sfx ma_tiptoe_tap vol 0.22 t 1.76
+20:57:16.474 [MaIntroSfx] sfx ma_tiptoe_tap vol 0.18 t 2.23
+20:57:16.924 [MaIntroSfx] sfx ma_tiptoe_tap vol 0.22 t 2.68
+20:57:17.389 [MaIntroSfx] sfx ma_tiptoe_tap vol 0.18 t 3.14
+20:57:17.856 [MaIntroSfx] sfx ma_tiptoe_tap vol 0.22 t 3.61
+20:57:18.406 [MaIntroSfx] sfx ma_tiptoe_tap vol 0.18 t 4.06
+20:57:18.945 [MaIntroSfx] sfx ma_tiptoe_tap vol 0.22 t 4.53
+20:57:19.710 [MaIntroSfx] sfx ma_tiptoe_tap vol 0.18 t 5.01
+20:57:20.421 [MaIntroSfx] sfx ma_tiptoe_tap vol 0.22 t 5.46
+20:57:20.908 [MaIntroSfx] sfx ma_tiptoe_tap vol 0.18 t 5.92
+20:57:21.357 [MaIntroSfx] sfx ma_tiptoe_tap vol 0.22 t 6.37
+20:57:21.824 [MaIntroSfx] sfx ma_tiptoe_tap vol 0.18 t 6.84
+20:57:22.290 [MaIntroSfx] sfx ma_tiptoe_tap vol 0.22 t 7.31
+20:57:22.746 [MaIntroSfx] sfx ma_tiptoe_tap vol 0.18 t 7.76
+20:57:23.265 [MaIntroSfx] sfx ma_tiptoe_tap vol 0.22 t 8.23
+20:57:23.740 [MaIntroSfx] sfx ma_tiptoe_tap vol 0.18 t 8.68
+20:57:24.224 [MaIntroSfx] sfx ma_tiptoe_tap vol 0.22 t 9.16
+20:57:24.640 [MaIntroSfx] sfx ma_tiptoe_tap vol 0.18 t 9.58
+20:57:24.959 [MaIntroSfx] sfx ma_tiptoe_tap vol 0.22 t 9.88
+20:57:24.989 [MaIntro] line MaIntroVoice.discover
+20:57:25.378 [AudioManager] voice assets/GamePlay4/MaIntro01_Discover.m4a started 387 ms late
+20:57:28.652 [AudioManager] voice assets/GamePlay4/MaIntro01_Discover.m4a finished after 3273 ms
+20:57:29.123 [MaIntroSfx] sfx ma_tiptoe_tap vol 0.18 t 14.04
+20:57:29.474 [MaIntroSfx] sfx ma_tiptoe_tap vol 0.22 t 14.39
+20:57:29.823 [MaIntroSfx] sfx ma_tiptoe_tap vol 0.18 t 14.74
+20:57:30.158 [MaIntroSfx] sfx ma_tiptoe_tap vol 0.22 t 15.08
+20:57:30.508 [MaIntroSfx] sfx ma_tiptoe_tap vol 0.18 t 15.43
+20:57:30.893 [MaIntroSfx] sfx ma_tiptoe_tap vol 0.22 t 15.77
+20:57:31.257 [MaIntroSfx] sfx ma_tiptoe_tap vol 0.18 t 16.16
+20:57:31.624 [MaIntroSfx] sfx ma_tiptoe_tap vol 0.22 t 16.49
+20:57:31.974 [MaIntroSfx] sfx ma_tiptoe_tap vol 0.18 t 16.81
+20:57:32.346 [MaIntroSfx] sfx ma_tiptoe_tap vol 0.22 t 17.16
+20:57:32.707 [MaIntroSfx] sfx ma_tiptoe_tap vol 0.18 t 17.52
+20:57:33.240 [MaIntroSfx] sfx ma_tiptoe_tap vol 0.22 t 18.05
+20:57:33.557 [MaIntroSfx] sfx ma_tiptoe_tap vol 0.18 t 18.37
+20:57:33.744 [MaIntroSfx] sfx ma_knock_metal vol 0.57 t 18.55
+20:57:34.174 [MaIntroSfx] sfx ma_knock_metal vol 0.56 t 18.99
+20:57:34.607 [MaIntroSfx] sfx ma_knock_metal vol 0.65 t 19.42
+20:57:35.475 [MaIntroSfx] loop fade-out snore
+20:57:35.475 [MaIntroSfx] sfx ma_metal_clang vol 0.32 t 20.27
+20:57:35.476 [MaIntroSfx] sfx ma_machine_wake vol 0.42 t 20.27
+20:57:36.223 [MaIntroSfx] sfx ma_tiptoe_tap vol 0.18 t 21.04
+20:57:36.946 [MaIntro] line MaIntroVoice.pressButton
+20:57:40.481 [AudioManager] voice assets/GamePlay4/MaIntro02_PressButton.m4a finished after 3425 ms
+20:57:41.107 [MaIntroSfx] sfx ma_button_click vol 0.55 t 25.92
+20:57:41.107 [MaIntroSfx] sfx ma_crate_slide vol 0.28 t 25.92
+20:57:41.124 [MaIntroSfx] loop start ma_amb_conveyor vol 0.01
+20:57:41.125 [MaIntroSfx] loop start ma_amb_gears vol 0.00
+20:57:42.507 [MaIntroSfx] sfx ma_crate_open vol 0.45 t 27.30
+20:57:42.957 [MaIntroSfx] sfx ma_letter_rise vol 0.42 t 27.75
+20:57:43.856 [MaIntroSfx] sfx ma_steam_burst vol 0.28 t 28.65
+20:57:43.856 [MaIntroSfx] sfx ma_fatha_whoosh vol 0.45 t 28.65
+20:57:43.973 [MaIntroSfx] sfx ma_steam_hiss vol 0.14 t 28.77
+20:57:44.956 [MaIntroSfx] sfx ma_fatha_land vol 0.50 t 29.75
+20:57:44.957 [MaIntro] line MaIntroVoice.thisIsMa
+20:57:46.385 [AudioManager] voice assets/GamePlay4/MaIntro03_ThisIsMa.m4a finished after 1389 ms
+20:57:46.775 [MaIntroSfx] sfx ma_lever_pull vol 0.50 t 31.59
+20:57:47.207 [MaIntroSfx] sfx ma_press_stamp vol 0.39 t 32.00
+20:57:47.207 [MaIntro] line MaIntroVoice.ma1
+20:57:48.418 [AudioManager] voice assets/GamePlay4/MaIntro04_Ma_1.m4a finished after 1133 ms
+20:57:48.774 [MaIntroSfx] sfx ma_lever_pull vol 0.50 t 33.59
+20:57:49.207 [MaIntroSfx] sfx ma_press_stamp vol 0.41 t 34.00
+20:57:49.207 [MaIntro] line MaIntroVoice.ma2
+20:57:50.378 [AudioManager] voice assets/GamePlay4/MaIntro05_Ma_2.m4a finished after 1112 ms
+20:57:50.740 [MaIntroSfx] sfx ma_lever_pull vol 0.50 t 35.55
+20:57:51.173 [MaIntroSfx] sfx ma_press_stamp vol 0.44 t 35.97
+20:57:51.173 [MaIntro] line MaIntroVoice.ma3
+20:57:52.700 [AudioManager] voice assets/GamePlay4/MaIntro06_Ma_3.m4a finished after 1476 ms
+20:57:52.706 [MaIntroSfx] sfx ma_cork_pop vol 0.27 t 37.50
+20:57:52.706 [MaIntroSfx] sfx ma_steam_hiss vol 0.17 t 37.50
+20:57:53.956 [MaIntroSfx] sfx ma_catch_banana vol 0.39 t 38.75
+20:57:53.957 [MaIntro] line MaIntroVoice.mawza
+20:57:56.348 [AudioManager] voice assets/GamePlay4/MaIntro07_Mawza.m4a finished after 2348 ms
+20:57:56.356 [MaIntro] line MaIntroVoice.sayIt
+20:57:58.382 [AudioManager] voice assets/GamePlay4/MaIntro08_SayIt.m4a finished after 1996 ms
+20:58:01.606 [MaIntro] line MaIntroVoice.toFactory
+20:58:01.607 [MaIntroSfx] sfx ma_gear_gate vol 0.50 t 46.39
+20:58:03.505 [AudioManager] voice assets/GamePlay4/MaIntro09_ToFactory.m4a finished after 1840 ms
+20:58:03.523 [MaIntroSfx] sfx ma_tiptoe_tap vol 0.18 t 48.32
+20:58:03.874 [MaIntroSfx] sfx ma_tiptoe_tap vol 0.22 t 48.67
+20:58:04.223 [MaIntroSfx] sfx ma_tiptoe_tap vol 0.18 t 49.02
+20:58:04.591 [MaIntroSfx] sfx ma_tiptoe_tap vol 0.22 t 49.37
+20:58:04.957 [MaIntroSfx] sfx ma_tiptoe_tap vol 0.18 t 49.74
+20:58:05.306 [MaIntroSfx] sfx ma_tiptoe_tap vol 0.22 t 50.09
+20:58:05.406 [MaIntroSfx] sfx ma_steam_burst vol 0.14 t 50.17
+20:58:05.657 [MaIntroSfx] sfx ma_tiptoe_tap vol 0.18 t 50.44
+20:58:06.006 [MaIntroSfx] sfx ma_tiptoe_tap vol 0.22 t 50.79
+20:58:06.356 [MaIntroSfx] sfx ma_tiptoe_tap vol 0.18 t 51.14
+20:58:06.723 [MaIntroSfx] sfx ma_tiptoe_tap vol 0.22 t 51.50
+20:58:07.156 [MaIntroSfx] sfx ma_tiptoe_tap vol 0.18 t 51.94
+20:58:07.706 [MaIntroSfx] sfx ma_tiptoe_tap vol 0.22 t 52.49
+20:58:08.006 [MaIntroSfx] sfx ma_tiptoe_tap vol 0.18 t 52.79
+20:58:08.023 [MaIntroSfx] loop fade-out ambRoom
+20:58:08.023 [MaIntroSfx] loop fade-out ambHum
+20:58:08.023 [MaIntroSfx] loop fade-out ambConveyor
+20:58:08.023 [MaIntroSfx] loop fade-out ambGears
+20:58:09.122 [AudioManager] play UiSfx.uiPop → assets/audio/ui/placeholder_ui_pop.wav
+20:58:11.846 [AudioManager] play UiSfx.uiGo → assets/audio/ui/placeholder_ui_go.wav
+20:58:11.846 [AudioManager] play UiSfx.uiPop → assets/audio/ui/placeholder_ui_pop.wav
+20:58:11.882 [AudioManager] runner music → assets/GamePlay1/BackGroundMusic.m4a
+20:58:12.076 [AudioManager] voice assets/GamePlay4/MaFactory01_Welcome.m4a started 193 ms late
+20:58:14.297 [AudioManager] voice assets/GamePlay4/MaFactory01_Welcome.m4a finished after 2220 ms
+20:58:19.534 [AudioManager] voice assets/GamePlay4/MaFactory02_FindCubes.m4a finished after 4364 ms
+20:58:22.707 [AudioManager] voice assets/GamePlay4/MaFactory03_HowToPush.m4a finished after 3039 ms
+20:58:26.048 [AudioManager] voice assets/GamePlay4/MaFactory04_CatchCube_1.m4a finished after 1660 ms

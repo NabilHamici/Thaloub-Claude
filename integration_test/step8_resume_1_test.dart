@@ -1,0 +1,23 @@
+import 'package:flame/game.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:integration_test/integration_test.dart';
+import 'package:osratouna_fatha/data/repositories/progress_repository.dart';
+import 'package:osratouna_fatha/engines/join/join_game.dart';
+
+import 'resume_harness.dart';
+
+/// Step 8 device check, run 1 of 2 (SAVE-01): play into round 4 (three
+/// stones), then the process ends.
+void main() {
+  IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+
+  testWidgets('step 8 run 1: play until a round-4 checkpoint, then end the process', (WidgetTester tester) async {
+    final ResumeHarness h = ResumeHarness(7);
+    final ProgressRepository repo = await h.setUpRun1();
+    await h.launchStep(tester, repo);
+    final JoinGame g = tester.widget<GameWidget<JoinGame>>(find.byType(GameWidget<JoinGame>)).game!;
+    g.autoPlay = true; // plays through the same input paths as a child
+    await h.waitForCheckpoint(tester, repo, 3, const Duration(minutes: 4));
+    await h.endRun1(tester);
+  }, timeout: const Timeout(Duration(minutes: 6)));
+}

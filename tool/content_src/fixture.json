@@ -1,0 +1,307 @@
+{
+  "format": 2,
+  "id": "fixture",
+  "contentVersion": "fixture_2.1.0",
+  "adventureId": "FTH-FIX",
+  "word": {
+    "itemId": "rasama",
+    "text": "رَسَمَ",
+    "letters": [
+      "ra",
+      "sa",
+      "ma"
+    ]
+  },
+  "letters": [
+    {
+      "id": "ra",
+      "glyph": "رَ",
+      "color": "#9A6BFF",
+      "deep": "#4B1FA8",
+      "audio": "assets/GamePlay1/LetterRA.m4a",
+      "audioMs": 1046
+    },
+    {
+      "id": "sa",
+      "glyph": "سَ",
+      "color": "#22D3A0",
+      "deep": "#0A6B4B",
+      "audio": "assets/GamePlay2/LetterSA.m4a",
+      "audioMs": 1046
+    },
+    {
+      "id": "ma",
+      "glyph": "مَ",
+      "color": "#FFA33F",
+      "deep": "#B4560A",
+      "audio": "assets/GamePlay4/MaIntro04_Ma_1.m4a",
+      "audioMs": 1046
+    },
+    {
+      "id": "kaf",
+      "glyph": "كَ",
+      "color": "#3FA7FF",
+      "deep": "#0B4F8A",
+      "audio": "assets/audio/ui/placeholder_ui_pop.wav",
+      "audioMs": 400
+    },
+    {
+      "id": "sheen",
+      "glyph": "شَ",
+      "color": "#FF5FA2",
+      "deep": "#8A0B4A",
+      "audio": "assets/audio/ui/placeholder_ui_pop.wav",
+      "audioMs": 400
+    },
+    {
+      "id": "dal",
+      "glyph": "دَ",
+      "color": "#8BD346",
+      "deep": "#3B6B0A",
+      "audio": "assets/audio/ui/placeholder_ui_pop.wav",
+      "audioMs": 400
+    }
+  ],
+  "skins": [
+    {
+      "id": "lantern_rooftops_alt",
+      "tint": "#2E7DFF"
+    },
+    {
+      "id": "letter_factory_alt",
+      "tint": "#18B47A"
+    },
+    {
+      "id": "sound_paint_alt",
+      "tint": "#FF8A00"
+    },
+    {
+      "id": "notebook_run_alt",
+      "tint": "#B04CFF"
+    },
+    {
+      "id": "reading_bridge_alt",
+      "tint": "#FF3D6E"
+    },
+    {
+      "id": "colour_valley_alt",
+      "tint": "#00B8D9"
+    }
+  ],
+  "assets": [
+    {
+      "path": "assets/GamePlay1/LetterRA.m4a"
+    },
+    {
+      "path": "assets/GamePlay2/LetterSA.m4a"
+    },
+    {
+      "path": "assets/GamePlay4/MaIntro04_Ma_1.m4a"
+    },
+    {
+      "path": "assets/audio/ui/placeholder_ui_pop.wav"
+    }
+  ],
+  "activities": [
+    {
+      "id": "sa_balloons",
+      "engineId": "pop_catch",
+      "skin": "lantern_rooftops_alt",
+      "mode": "count_targets",
+      "introduced": [
+        "kaf",
+        "dal",
+        "sa"
+      ],
+      "rounds": [
+        {
+          "target": "seen",
+          "count": 2,
+          "decoys": [
+            "kaf"
+          ]
+        },
+        {
+          "target": "seen",
+          "count": 2,
+          "decoys": [
+            "dal",
+            "kaf"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ma_factory",
+      "engineId": "pop_catch",
+      "skin": "letter_factory_alt",
+      "mode": "decoy_stages",
+      "introduced": [
+        "sa",
+        "ma"
+      ],
+      "rounds": [
+        {
+          "target": "maCube",
+          "count": 3,
+          "decoys": [
+            "saCube"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paint",
+      "engineId": "pop_catch",
+      "skin": "sound_paint_alt",
+      "mode": "choice_rounds",
+      "introduced": [
+        "kaf",
+        "ma",
+        "sheen"
+      ],
+      "rounds": [
+        {
+          "target": "kaf",
+          "choices": [
+            "kaf",
+            "ma"
+          ]
+        },
+        {
+          "target": "sheen",
+          "choices": [
+            "sheen",
+            "kaf"
+          ]
+        },
+        {
+          "target": "ma",
+          "choices": [
+            "kaf",
+            "sheen",
+            "ma"
+          ]
+        },
+        {
+          "target": "kaf",
+          "choices": [
+            "kaf",
+            "sheen",
+            "ma"
+          ]
+        },
+        {
+          "target": "sheen",
+          "choices": [
+            "ma",
+            "sheen",
+            "kaf"
+          ]
+        },
+        {
+          "target": "ma",
+          "choices": [
+            "sheen",
+            "ma",
+            "kaf"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ra_run",
+      "engineId": "thaloob_run",
+      "skin": "notebook_run_alt",
+      "letter": "kaf",
+      "quota": 2,
+      "introduced": [
+        "kaf",
+        "sheen",
+        "ma"
+      ],
+      "distractors": [
+        "sheen",
+        "ma"
+      ]
+    },
+    {
+      "id": "join",
+      "engineId": "wasl_magic",
+      "skin": "reading_bridge_alt",
+      "rounds": [
+        {
+          "letters": [
+            "kaf",
+            "sheen"
+          ],
+          "prompt": "connect"
+        },
+        {
+          "letters": [
+            "sheen",
+            "ma"
+          ],
+          "prompt": "connect"
+        },
+        {
+          "letters": [
+            "ra",
+            "dal"
+          ],
+          "prompt": "tryIt"
+        },
+        {
+          "letters": [
+            "dal",
+            "kaf",
+            "ma"
+          ],
+          "prompt": "choose"
+        },
+        {
+          "letters": [
+            "ra",
+            "sa",
+            "ma"
+          ],
+          "prompt": "word"
+        }
+      ]
+    },
+    {
+      "id": "trail",
+      "engineId": "sound_trail",
+      "skin": "colour_valley_alt",
+      "itemId": "rasama",
+      "word": [
+        "ra",
+        "sa",
+        "ma"
+      ],
+      "cards": [
+        [
+          "ma",
+          "sa",
+          "ra"
+        ],
+        [
+          "ra",
+          "sa",
+          "ma"
+        ],
+        [
+          "sa",
+          "ra",
+          "ma"
+        ]
+      ],
+      "audio": {
+        "ra": "assets/GamePlay1/LetterRA.m4a",
+        "sa": "assets/GamePlay2/LetterSA.m4a",
+        "ma": "assets/GamePlay4/MaIntro04_Ma_1.m4a"
+      }
+    }
+  ],
+  "transferWords": []
+}

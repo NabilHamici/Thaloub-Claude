@@ -1,0 +1,280 @@
+{
+  "format": 2,
+  "id": "fatha",
+  "contentVersion": "fatha_2.1.0",
+  "adventureId": "FTH-01",
+  "word": {
+    "itemId": "rasama",
+    "text": "رَسَمَ",
+    "letters": [
+      "ra",
+      "sa",
+      "ma"
+    ]
+  },
+  "letters": [
+    {
+      "id": "ra",
+      "glyph": "رَ",
+      "color": "#9A6BFF",
+      "deep": "#4B1FA8",
+      "audio": "assets/GamePlay1/LetterRA.m4a",
+      "audioMs": 1046,
+      "onsetMs": 269,
+      "offsetMs": 610
+    },
+    {
+      "id": "sa",
+      "glyph": "سَ",
+      "color": "#22D3A0",
+      "deep": "#0A6B4B",
+      "audio": "assets/GamePlay2/LetterSA.m4a",
+      "audioMs": 1046,
+      "onsetMs": 115,
+      "offsetMs": 640
+    },
+    {
+      "id": "ma",
+      "glyph": "مَ",
+      "color": "#FFA33F",
+      "deep": "#B4560A",
+      "audio": "assets/GamePlay4/MaIntro04_Ma_1.m4a",
+      "audioMs": 1046,
+      "onsetMs": 272,
+      "offsetMs": 527
+    }
+  ],
+  "skins": [
+    {
+      "id": "lantern_rooftops",
+      "tint": null
+    },
+    {
+      "id": "letter_factory",
+      "tint": null
+    },
+    {
+      "id": "sound_paint",
+      "tint": null
+    },
+    {
+      "id": "notebook_run",
+      "tint": null
+    },
+    {
+      "id": "reading_bridge",
+      "tint": null
+    },
+    {
+      "id": "colour_valley",
+      "tint": null
+    }
+  ],
+  "assets": [
+    {
+      "path": "assets/GamePlay1/LetterRA.m4a",
+      "sha256": "de864ead348b64a642d8a5710c4d41ae5ae106810f404957a72cfca93acb5713"
+    },
+    {
+      "path": "assets/GamePlay2/LetterSA.m4a",
+      "sha256": "edd9d2ab3ad575cc697e7bdcce35b1167c292759a8c7486549bc1365188d2eeb"
+    },
+    {
+      "path": "assets/GamePlay4/MaIntro04_Ma_1.m4a",
+      "sha256": "4508ca1ac5a40211b7bd292866953698c2e6c8d588c37c3de657c43dfa647f5e"
+    }
+  ],
+  "activities": [
+    {
+      "id": "sa_balloons",
+      "engineId": "pop_catch",
+      "skin": "lantern_rooftops",
+      "mode": "count_targets",
+      "introduced": [
+        "ra",
+        "sa"
+      ],
+      "rounds": [
+        {
+          "target": "seen",
+          "count": 3,
+          "decoys": []
+        }
+      ]
+    },
+    {
+      "id": "ma_factory",
+      "engineId": "pop_catch",
+      "skin": "letter_factory",
+      "mode": "decoy_stages",
+      "introduced": [
+        "ra",
+        "sa",
+        "ma"
+      ],
+      "rounds": [
+        {
+          "target": "maCube",
+          "count": 3,
+          "decoys": [
+            "raCube",
+            "saCube"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paint",
+      "engineId": "pop_catch",
+      "skin": "sound_paint",
+      "mode": "choice_rounds",
+      "introduced": [
+        "ra",
+        "sa",
+        "ma"
+      ],
+      "rounds": [
+        {
+          "target": "sa",
+          "choices": [
+            "sa",
+            "ra"
+          ]
+        },
+        {
+          "target": "ra",
+          "choices": [
+            "ra",
+            "ma"
+          ]
+        },
+        {
+          "target": "ma",
+          "choices": [
+            "ra",
+            "sa",
+            "ma"
+          ]
+        },
+        {
+          "target": "sa",
+          "choices": [
+            "ra",
+            "sa",
+            "ma"
+          ]
+        },
+        {
+          "target": "ra",
+          "choices": [
+            "ra",
+            "sa",
+            "ma"
+          ]
+        },
+        {
+          "target": "ma",
+          "choices": [
+            "ra",
+            "sa",
+            "ma"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ra_run",
+      "engineId": "thaloob_run",
+      "skin": "notebook_run",
+      "letter": "ra",
+      "quota": 3,
+      "introduced": [
+        "ra"
+      ],
+      "distractors": []
+    },
+    {
+      "id": "join",
+      "engineId": "wasl_magic",
+      "skin": "reading_bridge",
+      "rounds": [
+        {
+          "letters": [
+            "sa",
+            "ma"
+          ],
+          "prompt": "connect"
+        },
+        {
+          "letters": [
+            "ma",
+            "sa"
+          ],
+          "prompt": "connect"
+        },
+        {
+          "letters": [
+            "ra",
+            "sa"
+          ],
+          "prompt": "tryIt"
+        },
+        {
+          "letters": [
+            "ma",
+            "ra",
+            "sa"
+          ],
+          "prompt": "choose"
+        },
+        {
+          "letters": [
+            "ra",
+            "sa",
+            "ma"
+          ],
+          "prompt": "word"
+        }
+      ]
+    },
+    {
+      "id": "trail",
+      "engineId": "sound_trail",
+      "skin": "colour_valley",
+      "itemId": "rasama",
+      "word": [
+        "ra",
+        "sa",
+        "ma"
+      ],
+      "cards": [
+        [
+          "ra",
+          "sa",
+          "ma"
+        ],
+        [
+          "sa",
+          "ma",
+          "ra"
+        ],
+        [
+          "ma",
+          "ra",
+          "sa"
+        ]
+      ],
+      "audio": {
+        "ra": "assets/GamePlay1/LetterRA.m4a",
+        "sa": "assets/GamePlay2/LetterSA.m4a",
+        "ma": "assets/GamePlay4/MaIntro04_Ma_1.m4a"
+      }
+    }
+  ],
+  "transferWords": [],
+  "assetManifest": {
+    "path": "assets/content/asset_manifest.json",
+    "sha256": "fbb3607964c7410b521a3bc50ccdaec8e87d82d67345a78433bfdd6d14206ace"
+  },
+  "checksum": "7cbd1ac857b2fbe98d1e50ca394b1c980236db837254f416821cdaa609c5fb1b"
+}

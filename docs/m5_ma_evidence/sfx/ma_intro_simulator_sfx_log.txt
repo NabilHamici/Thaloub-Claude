@@ -1,0 +1,91 @@
+[MaIntroSfx] loop start ma_amb_factory_room vol 0.00
+[MaIntroSfx] loop start ma_amb_hum vol 0.00
+[MaIntroSfx] loop start ma_loop_snore vol 0.01
+[MaIntroSfx] sfx ma_tiptoe_tap vol 0.18 t 0.39
+[MaIntroSfx] sfx ma_tiptoe_tap vol 0.22 t 0.87
+[MaIntroSfx] sfx ma_tiptoe_tap vol 0.18 t 1.30
+[MaIntroSfx] sfx ma_tiptoe_tap vol 0.22 t 1.77
+[MaIntroSfx] sfx ma_tiptoe_tap vol 0.18 t 2.23
+[MaIntroSfx] sfx ma_tiptoe_tap vol 0.22 t 2.68
+[MaIntroSfx] sfx ma_tiptoe_tap vol 0.18 t 3.15
+[MaIntroSfx] sfx ma_tiptoe_tap vol 0.22 t 3.62
+[MaIntroSfx] sfx ma_tiptoe_tap vol 0.18 t 4.07
+[MaIntroSfx] sfx ma_tiptoe_tap vol 0.22 t 4.53
+[MaIntroSfx] sfx ma_tiptoe_tap vol 0.18 t 5.03
+[MaIntroSfx] sfx ma_tiptoe_tap vol 0.22 t 5.46
+[MaIntroSfx] sfx ma_tiptoe_tap vol 0.18 t 5.91
+[MaIntroSfx] sfx ma_tiptoe_tap vol 0.22 t 6.38
+[MaIntroSfx] sfx ma_tiptoe_tap vol 0.18 t 6.84
+[MaIntroSfx] sfx ma_tiptoe_tap vol 0.22 t 7.29
+[MaIntroSfx] sfx ma_tiptoe_tap vol 0.18 t 7.76
+[MaIntroSfx] sfx ma_tiptoe_tap vol 0.22 t 8.23
+[MaIntroSfx] sfx ma_tiptoe_tap vol 0.18 t 8.68
+[MaIntroSfx] sfx ma_tiptoe_tap vol 0.22 t 9.16
+[MaIntroSfx] sfx ma_tiptoe_tap vol 0.18 t 9.58
+[MaIntroSfx] sfx ma_tiptoe_tap vol 0.22 t 9.88
+[MaIntro] line MaIntroVoice.discover (not recorded yet: silent 3000 ms)
+[MaIntroSfx] sfx ma_tiptoe_tap vol 0.18 t 13.38
+[MaIntroSfx] sfx ma_tiptoe_tap vol 0.22 t 13.71
+[MaIntroSfx] sfx ma_tiptoe_tap vol 0.18 t 14.04
+[MaIntroSfx] sfx ma_tiptoe_tap vol 0.22 t 14.39
+[MaIntroSfx] sfx ma_tiptoe_tap vol 0.18 t 14.74
+[MaIntroSfx] sfx ma_tiptoe_tap vol 0.22 t 15.11
+[MaIntroSfx] sfx ma_tiptoe_tap vol 0.18 t 15.45
+[MaIntroSfx] sfx ma_tiptoe_tap vol 0.22 t 15.77
+[MaIntroSfx] sfx ma_tiptoe_tap vol 0.18 t 16.12
+[MaIntroSfx] sfx ma_tiptoe_tap vol 0.22 t 16.51
+[MaIntroSfx] sfx ma_tiptoe_tap vol 0.18 t 16.84
+[MaIntroSfx] sfx ma_tiptoe_tap vol 0.22 t 17.37
+[MaIntroSfx] sfx ma_tiptoe_tap vol 0.18 t 17.69
+[MaIntroSfx] sfx ma_knock_metal vol 0.57 t 17.87
+[MaIntroSfx] sfx ma_knock_metal vol 0.56 t 18.31
+[MaIntroSfx] sfx ma_knock_metal vol 0.65 t 18.74
+[MaIntroSfx] loop fade-out snore
+[MaIntroSfx] sfx ma_metal_clang vol 0.32 t 19.55
+[MaIntroSfx] sfx ma_machine_wake vol 0.42 t 19.55
+[MaIntroSfx] sfx ma_tiptoe_tap vol 0.18 t 20.32
+[MaIntro] line MaIntroVoice.pressButton (not recorded yet: silent 2200 ms)
+[MaIntroSfx] sfx ma_button_click vol 0.55 t 23.85
+[MaIntroSfx] sfx ma_crate_slide vol 0.28 t 23.85
+[MaIntroSfx] loop start ma_amb_conveyor vol 0.01
+[MaIntroSfx] loop start ma_amb_gears vol 0.00
+[MaIntroSfx] sfx ma_crate_open vol 0.45 t 25.23
+[MaIntroSfx] sfx ma_letter_rise vol 0.42 t 25.68
+[MaIntroSfx] sfx ma_steam_burst vol 0.28 t 26.58
+[MaIntroSfx] sfx ma_fatha_whoosh vol 0.45 t 26.58
+[MaIntroSfx] sfx ma_fatha_land vol 0.50 t 27.68
+[MaIntro] line MaIntroVoice.thisIsMa (not recorded yet: silent 2200 ms)
+[MaIntroSfx] sfx ma_lever_pull vol 0.50 t 30.26
+[MaIntroSfx] sfx ma_press_stamp vol 0.50 t 30.68
+[MaIntro] line MaIntroVoice.ma1 (not recorded yet: silent 1100 ms)
+[MaIntroSfx] sfx ma_lever_pull vol 0.50 t 32.16
+[MaIntroSfx] sfx ma_press_stamp vol 0.52 t 32.56
+[MaIntro] line MaIntroVoice.ma2 (not recorded yet: silent 1100 ms)
+[MaIntroSfx] sfx ma_lever_pull vol 0.50 t 34.08
+[MaIntroSfx] sfx ma_press_stamp vol 0.55 t 34.49
+[MaIntro] line MaIntroVoice.ma3 (not recorded yet: silent 1300 ms)
+[MaIntroSfx] sfx ma_cork_pop vol 0.45 t 35.81
+[MaIntroSfx] sfx ma_steam_hiss vol 0.28 t 35.81
+[MaIntroSfx] sfx ma_catch_banana vol 0.39 t 37.06
+[MaIntro] line MaIntroVoice.mawza (not recorded yet: silent 3000 ms)
+[MaIntro] line MaIntroVoice.sayIt (not recorded yet: silent 1800 ms)
+[MaIntro] line MaIntroVoice.toFactory (not recorded yet: silent 2600 ms)
+[MaIntroSfx] sfx ma_gear_gate vol 0.50 t 45.11
+[MaIntroSfx] sfx ma_tiptoe_tap vol 0.18 t 47.04
+[MaIntroSfx] sfx ma_tiptoe_tap vol 0.22 t 47.39
+[MaIntroSfx] sfx ma_tiptoe_tap vol 0.18 t 47.78
+[MaIntroSfx] sfx ma_tiptoe_tap vol 0.22 t 48.11
+[MaIntroSfx] sfx ma_tiptoe_tap vol 0.18 t 48.46
+[MaIntroSfx] sfx ma_tiptoe_tap vol 0.22 t 48.81
+[MaIntroSfx] sfx ma_tiptoe_tap vol 0.18 t 49.16
+[MaIntroSfx] sfx ma_tiptoe_tap vol 0.22 t 49.51
+[MaIntroSfx] sfx ma_tiptoe_tap vol 0.18 t 49.86
+[MaIntroSfx] sfx ma_steam_hiss vol 0.14 t 50.16
+[MaIntroSfx] sfx ma_tiptoe_tap vol 0.22 t 50.23
+[MaIntroSfx] sfx ma_tiptoe_tap vol 0.18 t 50.66
+[MaIntroSfx] sfx ma_tiptoe_tap vol 0.22 t 51.21
+[MaIntroSfx] sfx ma_tiptoe_tap vol 0.18 t 51.51
+[MaIntroSfx] loop fade-out ambRoom
+[MaIntroSfx] loop fade-out ambHum
+[MaIntroSfx] loop fade-out ambConveyor
+[MaIntroSfx] loop fade-out ambGears

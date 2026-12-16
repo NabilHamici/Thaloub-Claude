@@ -1,0 +1,48 @@
+<title>Thaloub Run</title>
+<style>
+/* VOICE: a bright kids' meadow, calm enough to study motion
+   IDEA: a side-scrolling level; the camera follows Thaloub
+   PICTURE: the running fox, parallax hills and trees, logs to clear
+   COLOUR and TYPE: sky blue, meadow greens, warm earth; Cairo
+   LAYOUT: full-screen scene, one thin control bar at the bottom */
+:root{color-scheme:light;--ink:#173a2b;--bar:#ffffffe0;--chip:#eaf6ee;--hi:#ff7a45;--f:'Cairo',system-ui,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
+html,body{height:100%;margin:0}
+body{background:#9fdcff;color:var(--ink);font:600 14px/1.4 var(--f);overflow:hidden}
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:manipulation;user-select:none}
+#hud{position:fixed;left:max(14px,env(safe-area-inset-left,0px));top:max(12px,env(safe-area-inset-top,0px));padding:6px 12px;border-radius:12px;background:#ffffffc0;font:12.5px/1.45 ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;white-space:pre;pointer-events:none}
+#bar{position:fixed;left:0;right:0;margin:0 auto;width:fit-content;bottom:max(12px,env(safe-area-inset-bottom,0px));display:flex;flex-wrap:nowrap;overflow-x:auto;justify-content:center;gap:6px;padding:8px;border-radius:18px;background:var(--bar);box-shadow:0 6px 24px #0b3a2a33;max-width:calc(100vw - 20px)}
+.grp{display:flex;gap:4px;align-items:center;flex:none}#bar>button{flex:none}
+.sep{width:1px;align-self:stretch;background:#173a2b22;margin:0 2px}
+button{font:700 13.5px/1.1 var(--f);color:var(--ink);background:var(--chip);border:1px solid #173a2b1a;border-radius:11px;padding:9px 12px;min-height:40px;cursor:pointer}
+button:hover{background:#d8efe0}
+button[aria-pressed="true"]{background:var(--hi);color:#2a0d02;border-color:transparent}
+button:focus-visible{outline:3px solid #2f7cff;outline-offset:2px}
+#jump{background:#173a2b;color:#fff;padding-inline:18px}
+#help{position:fixed;right:max(14px,env(safe-area-inset-right,0px));top:max(12px,env(safe-area-inset-top,0px));padding:6px 12px;border-radius:12px;background:#ffffffc0;font-size:12.5px;max-width:300px;pointer-events:none}
+@media (max-width:700px){#help{display:none}button{padding:8px 9px;font-size:12.5px}#hud{font-size:11px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<svg id="scene" viewBox="0 130 2000 1150" aria-label="Thaloub running through a meadow. Tap to jump.">
+ <defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6cc4ff"/><stop offset=".7" stop-color="#c8ecff"/><stop offset="1" stop-color="#e9f8ff"/></linearGradient>
+  <linearGradient id="dirt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98c52"/><stop offset="1" stop-color="#9d6436"/></linearGradient>
+ </defs>
+ <rect x="-500" y="-3000" width="4000" height="6000" fill="url(#sky)"/>
+ <circle cx="1640" cy="190" r="86" fill="#fff6c4"/><circle cx="1640" cy="190" r="130" fill="#fff6c4" opacity=".25"/>
+ <g id="layers"></g>
+ <g id="world"><g id="marks"></g><g id="props"></g><ellipse id="shadow" rx="112" ry="15" fill="#1c4a2a" opacity=".3"/><g id="actorG"></g><g id="fx"></g></g>
+ <g id="front"></g>
+</svg>
+<div id="hud" aria-hidden="true"></div>
+<div id="help">Arrow keys or A / D to steer (hold Shift to run), Space or tap the meadow to jump.</div>
+<div id="bar" role="toolbar" aria-label="Scene controls">
+ <div class="grp" role="group" aria-label="Gait"><button type="button" data-g="run" aria-pressed="true">Run</button><button type="button" data-g="walk" aria-pressed="false">Walk</button><button type="button" data-g="stop" aria-pressed="false">Stop</button><button type="button" id="turn">Turn</button></div>
+ <span class="sep"></span>
+ <button type="button" id="jump">Jump</button>
+ <button type="button" id="auto" aria-pressed="true">Auto-jump logs</button>
+ <span class="sep"></span>
+ <div class="grp" role="group" aria-label="Speed"><button type="button" data-r="0.25" aria-pressed="false">¼×</button><button type="button" data-r="0.5" aria-pressed="false">½×</button><button type="button" data-r="1" aria-pressed="true">1×</button></div>
+ <button type="button" id="pause">Pause</button><button type="button" id="step">Step</button>
+ <button type="button" id="prints" aria-pressed="true">Footprints</button>
+</div>

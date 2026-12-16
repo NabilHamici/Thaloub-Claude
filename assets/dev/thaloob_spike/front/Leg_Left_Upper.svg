@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="0 0 143.76499735514324 150.0950050354004">
+
+<g id="Leg_Left_Upper" data-name="Leg_Left_Upper" inkscape:groupmode="layer" inkscape:label="Leg_Left_Upper">
+    <metadata id="CorelCorpID_9Corel-Layer" />
+    <path id="Leg_Left_Upper_Outline_Right" data-name="Leg_Left_Upper_Outline_Right" d="M101.0382 105.695C101.1263 108.0744 101.4535 116.9143 101.782 125.795" fill="none" fill-rule="evenodd" stroke="#d23834" stroke-width="0.8459999859005207" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="2.6131" />
+    <path id="Leg_Left_Upper_Outline_Left" data-name="Leg_Left_Upper_Outline_Left" d="M96.717 125.795C96.613 117.2726 96.4662 108.7055 96.2789 106.145" fill="none" fill-rule="evenodd" stroke="#d23834" stroke-width="0.8459999859005207" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="2.6131" />
+    <path id="Leg_Left_Upper_Fill" data-name="Leg_Left_Upper_Fill" d="M96.2492 105.7933C95.8217 101.5186 100.7851 103.1704 101.0151 105.0732C101.0151 105.0732 101.0232 105.2909 101.0382 105.695C101.1263 108.0744 101.4535 116.9143 101.782 125.795L96.717 125.795C96.613 117.2726 96.4662 108.7055 96.2789 106.145C96.2691 106.0111 96.2592 105.8935 96.2492 105.7933Z" fill="#ff6844" fill-rule="evenodd" stroke="none" />
+  </g>
+</svg>

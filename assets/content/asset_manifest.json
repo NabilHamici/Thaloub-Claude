@@ -1,0 +1,2797 @@
+{
+  "format": 1,
+  "assets": [
+    {
+      "assetId": "packs.fatha_1_0_0.audio.FTH-01-CLIP-MA-PHRASE",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/packs/fatha_1_0_0/audio/FTH-01-CLIP-MA-PHRASE.m4a",
+      "sha256": "809f8da5cfa3a551ffc0d931070385660fc50ecc9622aba07571680b2266f818",
+      "durationMs": 3862,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 58,
+      "voiceOffsetMs": 3862
+    },
+    {
+      "assetId": "packs.fatha_1_0_0.audio.FTH-01-CLIP-RA-PHRASE",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/packs/fatha_1_0_0/audio/FTH-01-CLIP-RA-PHRASE.m4a",
+      "sha256": "823e80b594781cee69364f881c17bb1f68e6b28f509ab4ce098807b8212245fb",
+      "durationMs": 2539,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 303,
+      "voiceOffsetMs": 2470
+    },
+    {
+      "assetId": "packs.fatha_1_0_0.audio.FTH-01-CLIP-SA-PHRASE",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/packs/fatha_1_0_0/audio/FTH-01-CLIP-SA-PHRASE.m4a",
+      "sha256": "583556628668dba61741b52723e93dfcc9aaeda6755614e6b828ff320434ff3d",
+      "durationMs": 4971,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 141,
+      "voiceOffsetMs": 4838
+    },
+    {
+      "assetId": "packs.fatha_1_0_0.audio.FTH-01-INTRO-VO",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/packs/fatha_1_0_0/audio/FTH-01-INTRO-VO.m4a",
+      "sha256": "bac1bf778103b3cce305186e738e5319667a5c72d8dd2885322adc8a38da9729",
+      "durationMs": 5398,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 162,
+      "voiceOffsetMs": 5125
+    },
+    {
+      "assetId": "packs.fatha_1_0_0.audio.FTH-01-LTR-MA",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/packs/fatha_1_0_0/audio/FTH-01-LTR-MA.m4a",
+      "sha256": "563c60ea05ccda80ec9d150eb28f0cff2076dd98700d3012ea2e0d098f3b43c2",
+      "durationMs": 1046,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 144,
+      "voiceOffsetMs": 733
+    },
+    {
+      "assetId": "packs.fatha_1_0_0.audio.FTH-01-LTR-RA",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/packs/fatha_1_0_0/audio/FTH-01-LTR-RA.m4a",
+      "sha256": "b93a9b727f7d9b2e606f875d540333faf562d811c2d193fb2ff925e616f202a8",
+      "durationMs": 1046,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 214,
+      "voiceOffsetMs": 914
+    },
+    {
+      "assetId": "packs.fatha_1_0_0.audio.FTH-01-LTR-SA",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/packs/fatha_1_0_0/audio/FTH-01-LTR-SA.m4a",
+      "sha256": "7e41497830598fc2ff98ef9eb8c1d30013d4730db81643418d9d04600bd53d5e",
+      "durationMs": 1046,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 131,
+      "voiceOffsetMs": 667
+    },
+    {
+      "assetId": "packs.fatha_1_0_0.audio.FTH-01-RETRY",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/packs/fatha_1_0_0/audio/FTH-01-RETRY.m4a",
+      "sha256": "638eb34dddcdd6e28ffa62f099641b884ffa25feb2e57dbc5e81a8387a55e6db",
+      "durationMs": 2091,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 212,
+      "voiceOffsetMs": 2039
+    },
+    {
+      "assetId": "packs.fatha_1_0_0.audio.FTH-01-SUCCESS-SHORT",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/packs/fatha_1_0_0/audio/FTH-01-SUCCESS-SHORT.m4a",
+      "sha256": "20854274a0605670ed4fc47cbee4ebacbd5a774cadfd578ceb666b189d64a02c",
+      "durationMs": 3094,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 134,
+      "voiceOffsetMs": 3094
+    },
+    {
+      "assetId": "packs.fatha_1_0_0.audio.FTH-01-SUCCESS",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/packs/fatha_1_0_0/audio/FTH-01-SUCCESS.m4a",
+      "sha256": "e52a3fb9632e2193393c2e6a200effe607e2296f1d68eb5ba2f65bd7fc0117c9",
+      "durationMs": 1216,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 139,
+      "voiceOffsetMs": 1132
+    },
+    {
+      "assetId": "packs.fatha_1_0_0.audio.FTH-01-TURN",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/packs/fatha_1_0_0/audio/FTH-01-TURN.m4a",
+      "sha256": "9d8df9e41a824a08fad1805e2476ed9491f8db872c0d24d32a86664c16971803",
+      "durationMs": 4310,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 154,
+      "voiceOffsetMs": 4257
+    },
+    {
+      "assetId": "packs.fatha_1_0_0.audio.FTH-01-WORD-RASAMA",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/packs/fatha_1_0_0/audio/FTH-01-WORD-RASAMA.m4a",
+      "sha256": "6480166feaaa0f6c7afe959a84a8bf3eb770fe32a2d07bdc8f9f51ad97fe995d",
+      "durationMs": 1046,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 182,
+      "voiceOffsetMs": 935
+    },
+    {
+      "assetId": "packs.fatha_1_0_0.audio.extra.FTH-01-ENCOURAGE",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/packs/fatha_1_0_0/audio/extra/FTH-01-ENCOURAGE.m4a",
+      "sha256": "86ef30ca525b79ebc7c55c7745ffef2425fb230bbc04d6e9d21e1e3b73ed3e73",
+      "durationMs": 4459,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 97,
+      "voiceOffsetMs": 4368
+    },
+    {
+      "assetId": "packs.fatha_1_0_0.audio.extra.FTH-01-LETS-START",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/packs/fatha_1_0_0/audio/extra/FTH-01-LETS-START.m4a",
+      "sha256": "269ded94939d4908dac5d1f8cffcd333cf96d8d5037378fe11e59d7eb66cf3fe",
+      "durationMs": 1792,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 0,
+      "voiceOffsetMs": 1792
+    },
+    {
+      "assetId": "packs.fatha_1_0_0.audio.extra.FTH-01-MAP-VO",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/packs/fatha_1_0_0/audio/extra/FTH-01-MAP-VO.m4a",
+      "sha256": "7a6ba43a95c55ea71d341a4a839caa840b300e70d3fa7530081c78a6c442954c",
+      "durationMs": 2091,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 136,
+      "voiceOffsetMs": 1679
+    },
+    {
+      "assetId": "packs.fatha_1_0_0.audio.extra.FTH-01-PICKUP-MA",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/packs/fatha_1_0_0/audio/extra/FTH-01-PICKUP-MA.m4a",
+      "sha256": "7477f751f6e46fe6281704c66a0b946acb466373d0fd618e00de6126bc510632",
+      "durationMs": 2454,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 144,
+      "voiceOffsetMs": 2392
+    },
+    {
+      "assetId": "packs.fatha_1_0_0.audio.extra.FTH-01-PICKUP-RA",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/packs/fatha_1_0_0/audio/extra/FTH-01-PICKUP-RA.m4a",
+      "sha256": "72b2ecfc94567de0c485be6cce89fa21db86967aa7294141241280e8a5bfbff2",
+      "durationMs": 1664,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 59,
+      "voiceOffsetMs": 1664
+    },
+    {
+      "assetId": "packs.fatha_1_0_0.audio.extra.FTH-01-PICKUP-SA",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/packs/fatha_1_0_0/audio/extra/FTH-01-PICKUP-SA.m4a",
+      "sha256": "87ac68012b74f9a79e675f5eb5d00834c45535c43e8e1b8b5556d487ddb71c48",
+      "durationMs": 2902,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 117,
+      "voiceOffsetMs": 2794
+    },
+    {
+      "assetId": "packs.fatha_1_0_0.audio.extra.FTH-01-RETRY-ALT",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/packs/fatha_1_0_0/audio/extra/FTH-01-RETRY-ALT.m4a",
+      "sha256": "4f38aeca43b0e5e68add4231a2ab47b84100839c2e65698a9a99ce84d75f502e",
+      "durationMs": 2390,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 125,
+      "voiceOffsetMs": 2260
+    },
+    {
+      "assetId": "packs.fatha_1_0_0.audio.extra.FTH-01-TRAIL-GUIDE",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/packs/fatha_1_0_0/audio/extra/FTH-01-TRAIL-GUIDE.m4a",
+      "sha256": "d3dea5c587a6347694585d590f17b3436765b4d48b88f2663261f1590399f8fa",
+      "durationMs": 5099,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 181,
+      "voiceOffsetMs": 5040
+    },
+    {
+      "assetId": "packs.fatha_1_0_0.audio.extra.FTH-01-WASL-LESSON",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/packs/fatha_1_0_0/audio/extra/FTH-01-WASL-LESSON.m4a",
+      "sha256": "99c773d32051e6f1315fd1691f5fbfcd29caeccaba76790b41b5ed00dd693373",
+      "durationMs": 5014,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 103,
+      "voiceOffsetMs": 4950
+    },
+    {
+      "assetId": "packs.fatha_1_0_0.art.thaloob.FTH-01-THALOOB-BODY-BACK",
+      "type": "art",
+      "locale": "und",
+      "path": "assets/packs/fatha_1_0_0/art/thaloob/FTH-01-THALOOB-BODY-BACK.svg",
+      "sha256": "b3b83d363a7e9816bbb890fb58690e475512a900491c2fe3c42ada75a61962b7",
+      "durationMs": null,
+      "approvalStatus": "pending_review"
+    },
+    {
+      "assetId": "packs.fatha_1_0_0.art.thaloob.FTH-01-THALOOB-BODY-FRONT",
+      "type": "art",
+      "locale": "und",
+      "path": "assets/packs/fatha_1_0_0/art/thaloob/FTH-01-THALOOB-BODY-FRONT.svg",
+      "sha256": "17ef388e004e00b64f3d111e652dd93103a570e375f639750b40274083eda7d4",
+      "durationMs": null,
+      "approvalStatus": "pending_review"
+    },
+    {
+      "assetId": "packs.fatha_1_0_0.art.thaloob.FTH-01-THALOOB-BODY-Q3-BACK",
+      "type": "art",
+      "locale": "und",
+      "path": "assets/packs/fatha_1_0_0/art/thaloob/FTH-01-THALOOB-BODY-Q3-BACK.svg",
+      "sha256": "75dc83ed7d69512d09f326df92bc43a9f552428dec918961f76009d51dfe5300",
+      "durationMs": null,
+      "approvalStatus": "pending_review"
+    },
+    {
+      "assetId": "packs.fatha_1_0_0.art.thaloob.FTH-01-THALOOB-BODY-Q3-SIDE",
+      "type": "art",
+      "locale": "und",
+      "path": "assets/packs/fatha_1_0_0/art/thaloob/FTH-01-THALOOB-BODY-Q3-SIDE.svg",
+      "sha256": "984793854e38749f17a30c44b845d925c3f0590395bc8085f5a3ebe9bbc5c00a",
+      "durationMs": null,
+      "approvalStatus": "pending_review"
+    },
+    {
+      "assetId": "packs.fatha_1_0_0.art.thaloob.FTH-01-THALOOB-BODY-SIDE",
+      "type": "art",
+      "locale": "und",
+      "path": "assets/packs/fatha_1_0_0/art/thaloob/FTH-01-THALOOB-BODY-SIDE.svg",
+      "sha256": "10f4d5ae1a877028c91c98760f6addda3b372930dac8254aeba9ab4119ffe5b2",
+      "durationMs": null,
+      "approvalStatus": "pending_review"
+    },
+    {
+      "assetId": "packs.fatha_1_0_0.art.thaloob.FTH-01-THALOOB-FACE-FRONT",
+      "type": "art",
+      "locale": "und",
+      "path": "assets/packs/fatha_1_0_0/art/thaloob/FTH-01-THALOOB-FACE-FRONT.svg",
+      "sha256": "f7a9bb4355506c2aa2d5a9dfc6872f812e1584c010068839bebbfa3f1c90c488",
+      "durationMs": null,
+      "approvalStatus": "pending_review"
+    },
+    {
+      "assetId": "packs.fatha_1_0_0.art.thaloob.FTH-01-THALOOB-FACE-Q3-BACK",
+      "type": "art",
+      "locale": "und",
+      "path": "assets/packs/fatha_1_0_0/art/thaloob/FTH-01-THALOOB-FACE-Q3-BACK.svg",
+      "sha256": "53c947290b87ca43f8796f0800265f78027f934f0191452db6ad238722bac590",
+      "durationMs": null,
+      "approvalStatus": "pending_review"
+    },
+    {
+      "assetId": "packs.fatha_1_0_0.art.thaloob.FTH-01-THALOOB-FACE-Q3-SIDE",
+      "type": "art",
+      "locale": "und",
+      "path": "assets/packs/fatha_1_0_0/art/thaloob/FTH-01-THALOOB-FACE-Q3-SIDE.svg",
+      "sha256": "7ce1114c829fa0c2987355c7284c261fc64464ad11c8f7eee2bc01a2c7e60063",
+      "durationMs": null,
+      "approvalStatus": "pending_review"
+    },
+    {
+      "assetId": "packs.fatha_1_0_0.art.thaloob.FTH-01-THALOOB-FACE-SIDE",
+      "type": "art",
+      "locale": "und",
+      "path": "assets/packs/fatha_1_0_0/art/thaloob/FTH-01-THALOOB-FACE-SIDE.svg",
+      "sha256": "d54c9f134b04ebdd79dd1b12f9eee989f986b271d37e96710768486d54d8fe96",
+      "durationMs": null,
+      "approvalStatus": "pending_review"
+    },
+    {
+      "assetId": "packs.fatha_1_0_0.art.thaloob.FTH-01-THALOOB-HANDS",
+      "type": "art",
+      "locale": "und",
+      "path": "assets/packs/fatha_1_0_0/art/thaloob/FTH-01-THALOOB-HANDS.svg",
+      "sha256": "37bcacdce18499bb3d263560ddd4c2105a33d793feebc9a6a3464cc759699d56",
+      "durationMs": null,
+      "approvalStatus": "pending_review"
+    },
+    {
+      "assetId": "packs.fatha_1_0_0.art.thaloob.FTH-01-THALOOB-PREVIEW",
+      "type": "art",
+      "locale": "und",
+      "path": "assets/packs/fatha_1_0_0/art/thaloob/FTH-01-THALOOB-PREVIEW.png",
+      "sha256": "89450dee439177cf2df720284da8f3517597876a91d4c810b37a029164d05ea9",
+      "durationMs": null,
+      "approvalStatus": "pending_review"
+    },
+    {
+      "assetId": "fonts.BalooBhaijaan2",
+      "type": "font",
+      "locale": "und",
+      "path": "assets/fonts/BalooBhaijaan2.ttf",
+      "sha256": "3e9f07fbc796c0ddcb3e6e0aa26f9c86741d9f5b7f5cb72f4ed3c06e55a19336",
+      "durationMs": null,
+      "approvalStatus": "pending_review"
+    },
+    {
+      "assetId": "fonts.Cairo",
+      "type": "font",
+      "locale": "und",
+      "path": "assets/fonts/Cairo.ttf",
+      "sha256": "667c987182391c91f4e57a2f455b1794fb5e3ee6ca4ef3383e86bb690fa9c964",
+      "durationMs": null,
+      "approvalStatus": "pending_review"
+    },
+    {
+      "assetId": "fonts.NotoKufiArabic",
+      "type": "font",
+      "locale": "und",
+      "path": "assets/fonts/NotoKufiArabic.ttf",
+      "sha256": "494f6b61469d7a02a2d63f0fc4930bb007388d8cfe551de5eb98354e100889f3",
+      "durationMs": null,
+      "approvalStatus": "pending_review"
+    },
+    {
+      "assetId": "fonts.NotoNaskhArabic",
+      "type": "font",
+      "locale": "und",
+      "path": "assets/fonts/NotoNaskhArabic.ttf",
+      "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+      "durationMs": null,
+      "approvalStatus": "pending_review"
+    },
+    {
+      "assetId": "fonts.OFL-BalooBhaijaan2",
+      "type": "licence",
+      "locale": "und",
+      "path": "assets/fonts/OFL-BalooBhaijaan2.txt",
+      "sha256": "ad09b05dc8bc678c9daf7c4c5f7ef1f55e5726127f4330b2e98e40b9dffcb860",
+      "durationMs": null,
+      "approvalStatus": "pending_review"
+    },
+    {
+      "assetId": "fonts.OFL-Cairo",
+      "type": "licence",
+      "locale": "und",
+      "path": "assets/fonts/OFL-Cairo.txt",
+      "sha256": "a4554e1799d42e1405924b61eb0e0722ae1623b1f1f07f995348f96c496362a9",
+      "durationMs": null,
+      "approvalStatus": "pending_review"
+    },
+    {
+      "assetId": "fonts.OFL-NotoKufiArabic",
+      "type": "licence",
+      "locale": "und",
+      "path": "assets/fonts/OFL-NotoKufiArabic.txt",
+      "sha256": "07fc70bfeb985cc1a87a8587d0a0c80bab11c86c9dc3fd95b6f0cb332f983e96",
+      "durationMs": null,
+      "approvalStatus": "pending_review"
+    },
+    {
+      "assetId": "fonts.OFL-NotoNaskhArabic",
+      "type": "licence",
+      "locale": "und",
+      "path": "assets/fonts/OFL-NotoNaskhArabic.txt",
+      "sha256": "a7a5a25eb188bf1cd96982030d53e23c33485c69b1044a562254226857ee13af",
+      "durationMs": null,
+      "approvalStatus": "pending_review"
+    },
+    {
+      "assetId": "fonts.OFL-ReadexPro",
+      "type": "licence",
+      "locale": "und",
+      "path": "assets/fonts/OFL-ReadexPro.txt",
+      "sha256": "b41267a3903a45955f77b44596e080480c577fb7221df59672d0bc8cd8cd4b6f",
+      "durationMs": null,
+      "approvalStatus": "pending_review"
+    },
+    {
+      "assetId": "fonts.OFL-ReemKufi",
+      "type": "licence",
+      "locale": "und",
+      "path": "assets/fonts/OFL-ReemKufi.txt",
+      "sha256": "3e1dea8822e6e4008fe0ebd2f65f88579683cfee198c0089407fa197535dbe65",
+      "durationMs": null,
+      "approvalStatus": "pending_review"
+    },
+    {
+      "assetId": "fonts.OFL-Tajawal",
+      "type": "licence",
+      "locale": "und",
+      "path": "assets/fonts/OFL-Tajawal.txt",
+      "sha256": "9b584984f9db0ee30347391a76eff9c0a6b03dc450c3c6afe3757a2cb3a4db87",
+      "durationMs": null,
+      "approvalStatus": "pending_review"
+    },
+    {
+      "assetId": "fonts.ReadexPro",
+      "type": "font",
+      "locale": "und",
+      "path": "assets/fonts/ReadexPro.ttf",
+      "sha256": "268bba7e1e8f3b14d798b3fb0e40ebaa3fc39308c9ac0020e2faf6df181cc30e",
+      "durationMs": null,
+      "approvalStatus": "pending_review"
+    },
+    {
+      "assetId": "fonts.ReemKufi",
+      "type": "font",
+      "locale": "und",
+      "path": "assets/fonts/ReemKufi.ttf",
+      "sha256": "33ead1986cd48c138c4d906c9e5a6341877268461f97623409a2014de1cd4aa4",
+      "durationMs": null,
+      "approvalStatus": "pending_review"
+    },
+    {
+      "assetId": "fonts.Tajawal",
+      "type": "font",
+      "locale": "und",
+      "path": "assets/fonts/Tajawal.ttf",
+      "sha256": "6882892da3e03527d5db2bbab3b48bde6ef2e878a43f522d1a4eebda90010a19",
+      "durationMs": null,
+      "approvalStatus": "pending_review"
+    },
+    {
+      "assetId": "ui.card_locked_dafaa",
+      "type": "art",
+      "locale": "und",
+      "path": "assets/ui/card_locked_dafaa.svg",
+      "sha256": "4bf115148e1aecd7411bb6711a443e9ebbfb4566fc0ebf9639ddc2d241fdad47",
+      "durationMs": null,
+      "approvalStatus": "pending_review"
+    },
+    {
+      "assetId": "ui.card_locked_masaka",
+      "type": "art",
+      "locale": "und",
+      "path": "assets/ui/card_locked_masaka.svg",
+      "sha256": "4515fbef215985a939eaff032b688a65b7e8e03d368295c7734d9fbfe9e445c3",
+      "durationMs": null,
+      "approvalStatus": "pending_review"
+    },
+    {
+      "assetId": "ui.card_locked_waqafa",
+      "type": "art",
+      "locale": "und",
+      "path": "assets/ui/card_locked_waqafa.svg",
+      "sha256": "4b7c15467f7bea39c1239df577933d85dd82d7c4af024aec94378899ec2d3aa0",
+      "durationMs": null,
+      "approvalStatus": "pending_review"
+    },
+    {
+      "assetId": "ui.card_rasama_art",
+      "type": "art",
+      "locale": "und",
+      "path": "assets/ui/card_rasama_art.svg",
+      "sha256": "e0f9ac9e324a9f2e44e918f024ae5a80e9a4169b7962a909a18ca4ad2cfe0448",
+      "durationMs": null,
+      "approvalStatus": "pending_review"
+    },
+    {
+      "assetId": "ui.paint_pool",
+      "type": "art",
+      "locale": "und",
+      "path": "assets/ui/paint_pool.svg",
+      "sha256": "ed73e44b242b28cab9def2afa16750801ecde58aebf200a4f378b9252fb05a35",
+      "durationMs": null,
+      "approvalStatus": "pending_review"
+    },
+    {
+      "assetId": "ui.path_cards.step_01_listen_ra",
+      "type": "art",
+      "locale": "und",
+      "path": "assets/ui/path_cards/step_01_listen_ra.png",
+      "sha256": "a10425d49c29f7c2b912b8c34b1ebfc11d1344d79dfcae779d705833e5225293",
+      "durationMs": null,
+      "approvalStatus": "pending_review"
+    },
+    {
+      "assetId": "ui.path_cards.step_02_play_ra",
+      "type": "art",
+      "locale": "und",
+      "path": "assets/ui/path_cards/step_02_play_ra.png",
+      "sha256": "b11511bd83257c2aafb805976d1f773b8dd8827d3e1c5e2ce88fb918298dbb70",
+      "durationMs": null,
+      "approvalStatus": "pending_review"
+    },
+    {
+      "assetId": "ui.path_cards.step_03_listen_sa",
+      "type": "art",
+      "locale": "und",
+      "path": "assets/ui/path_cards/step_03_listen_sa.png",
+      "sha256": "9f7ffcbe1198a4a53135955bff341726e014927dc96ad41ee1eea4f093411499",
+      "durationMs": null,
+      "approvalStatus": "pending_review"
+    },
+    {
+      "assetId": "ui.path_cards.step_04_play_sa",
+      "type": "art",
+      "locale": "und",
+      "path": "assets/ui/path_cards/step_04_play_sa.png",
+      "sha256": "5c9cfe502a6454c1ca57e9f9c47e142cb02d3e0f16fd0e13bb044c560dff71b7",
+      "durationMs": null,
+      "approvalStatus": "pending_review"
+    },
+    {
+      "assetId": "ui.path_cards.step_05_listen_ma",
+      "type": "art",
+      "locale": "und",
+      "path": "assets/ui/path_cards/step_05_listen_ma.png",
+      "sha256": "af21ba99d6656582b4c500a7db95efc0669d8da0b145076f7c4fbf535763f325",
+      "durationMs": null,
+      "approvalStatus": "pending_review"
+    },
+    {
+      "assetId": "ui.path_cards.step_06_play_ma",
+      "type": "art",
+      "locale": "und",
+      "path": "assets/ui/path_cards/step_06_play_ma.png",
+      "sha256": "10536664b637ed62ab4f9a9f3605b834b871316fe1bd359dc22f986486504100",
+      "durationMs": null,
+      "approvalStatus": "pending_review"
+    },
+    {
+      "assetId": "ui.path_cards.step_07_mix",
+      "type": "art",
+      "locale": "und",
+      "path": "assets/ui/path_cards/step_07_mix.png",
+      "sha256": "6a8f161ef1881b38513085adaebe9d8312e1030c39edcb309352816ee672bd1f",
+      "durationMs": null,
+      "approvalStatus": "pending_review"
+    },
+    {
+      "assetId": "ui.path_cards.step_08_join",
+      "type": "art",
+      "locale": "und",
+      "path": "assets/ui/path_cards/step_08_join.png",
+      "sha256": "577295afdc17f6fd65d96d42b10b033cd990ea795779e20837d0c98049a924fb",
+      "durationMs": null,
+      "approvalStatus": "pending_review"
+    },
+    {
+      "assetId": "ui.path_cards.step_09_trail",
+      "type": "art",
+      "locale": "und",
+      "path": "assets/ui/path_cards/step_09_trail.png",
+      "sha256": "c4431c4c41b32678e3943e2566efec7be093ab3f5cfb8fd7424db0acddf7eccf",
+      "durationMs": null,
+      "approvalStatus": "pending_review"
+    },
+    {
+      "assetId": "ui.path_cards.home.step_08_join_home",
+      "type": "art",
+      "locale": "und",
+      "path": "assets/ui/path_cards/home/step_08_join_home.png",
+      "sha256": "eff5155cce9cb729df9615d92eb29277f14cc1dffa77f21cb38a264044cac6e4",
+      "durationMs": null,
+      "approvalStatus": "pending_review"
+    },
+    {
+      "assetId": "ui.path_cards.home.step_09_trail_home",
+      "type": "art",
+      "locale": "und",
+      "path": "assets/ui/path_cards/home/step_09_trail_home.png",
+      "sha256": "d3cf43a7d2fb5108b547fbe533f9d2dec03b98bddb96d8cb88459a6d1e1bc975",
+      "durationMs": null,
+      "approvalStatus": "pending_review"
+    },
+    {
+      "assetId": "games.join.join_pond_bg",
+      "type": "art",
+      "locale": "und",
+      "path": "assets/games/join/join_pond_bg.jpg",
+      "sha256": "68172fa952d3fbc52316101561327bbee6b142d5facaa52756de80c463dc0e58",
+      "durationMs": null,
+      "approvalStatus": "pending_review"
+    },
+    {
+      "assetId": "games.trail.trail_canopy_left",
+      "type": "art",
+      "locale": "und",
+      "path": "assets/games/trail/trail_canopy_left.png",
+      "sha256": "e399e8689eacfb23a621586b79196b0d8ee58844c3578aac8be13437776a5d97",
+      "durationMs": null,
+      "approvalStatus": "pending_review"
+    },
+    {
+      "assetId": "games.trail.trail_canopy_right",
+      "type": "art",
+      "locale": "und",
+      "path": "assets/games/trail/trail_canopy_right.png",
+      "sha256": "fdddeed388cfd7a117b2b6633203d30dc0a24ddd326a57d4a5f1ada6ab9882c3",
+      "durationMs": null,
+      "approvalStatus": "pending_review"
+    },
+    {
+      "assetId": "games.trail.trail_glow_circle",
+      "type": "art",
+      "locale": "und",
+      "path": "assets/games/trail/trail_glow_circle.png",
+      "sha256": "6423332d8eb8906fb431d43c205513a14f4193e60f4211ab618122d37beee392",
+      "durationMs": null,
+      "approvalStatus": "pending_review"
+    },
+    {
+      "assetId": "games.trail.trail_glow_rune1",
+      "type": "art",
+      "locale": "und",
+      "path": "assets/games/trail/trail_glow_rune1.png",
+      "sha256": "6f557509625bfbf1da1e3277088dcfaccd2d908e338c54e94c53515f8d5b902c",
+      "durationMs": null,
+      "approvalStatus": "pending_review"
+    },
+    {
+      "assetId": "games.trail.trail_glow_rune2",
+      "type": "art",
+      "locale": "und",
+      "path": "assets/games/trail/trail_glow_rune2.png",
+      "sha256": "347ff1b4bf5dc343258164274aa4dfa14b33215dc12c4dd61777f4c7fc04b751",
+      "durationMs": null,
+      "approvalStatus": "pending_review"
+    },
+    {
+      "assetId": "games.trail.trail_glow_rune3",
+      "type": "art",
+      "locale": "und",
+      "path": "assets/games/trail/trail_glow_rune3.png",
+      "sha256": "a6944f2379b19392d2994dbdf4d2e96bcea169bcc16f3bd8b2619fbf9ddc77a7",
+      "durationMs": null,
+      "approvalStatus": "pending_review"
+    },
+    {
+      "assetId": "games.trail.trail_glow_rune4",
+      "type": "art",
+      "locale": "und",
+      "path": "assets/games/trail/trail_glow_rune4.png",
+      "sha256": "b20289e059bc157572e3778ab164d7063420e8098b26ef498c92156ac37c5fb4",
+      "durationMs": null,
+      "approvalStatus": "pending_review"
+    },
+    {
+      "assetId": "games.trail.trail_grass_left",
+      "type": "art",
+      "locale": "und",
+      "path": "assets/games/trail/trail_grass_left.png",
+      "sha256": "194e730ad119d7436905a4784247e1ec18d68ad59799ef70af66e1b834e1d2d1",
+      "durationMs": null,
+      "approvalStatus": "pending_review"
+    },
+    {
+      "assetId": "games.trail.trail_grass_right",
+      "type": "art",
+      "locale": "und",
+      "path": "assets/games/trail/trail_grass_right.png",
+      "sha256": "38156359becf59b492260eccd7508b1734a50fa98098013f5d4f771f52273983",
+      "durationMs": null,
+      "approvalStatus": "pending_review"
+    },
+    {
+      "assetId": "games.trail.trail_sky_mask",
+      "type": "art",
+      "locale": "und",
+      "path": "assets/games/trail/trail_sky_mask.png",
+      "sha256": "30882d4333c5c0bde880ea98ae277dd0bcb24e2e389d00d961d4cd221e448d18",
+      "durationMs": null,
+      "approvalStatus": "pending_review"
+    },
+    {
+      "assetId": "games.trail.trail_valley_bg",
+      "type": "art",
+      "locale": "und",
+      "path": "assets/games/trail/trail_valley_bg.jpg",
+      "sha256": "45cf6aac21919c5de04b402d4abd1c9d5b3d4d37c41a30051c23bdc0710dc967",
+      "durationMs": null,
+      "approvalStatus": "pending_review"
+    },
+    {
+      "assetId": "audio.ui.placeholder_ui_giggle",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/ui/placeholder_ui_giggle.wav",
+      "sha256": "788ccfc5646a93f9ea87e1760c055d9e93e5011c59c6bb67c95e09f8e7c379f8",
+      "durationMs": 100,
+      "approvalStatus": "placeholder",
+      "voiceOnsetMs": 0,
+      "voiceOffsetMs": 100
+    },
+    {
+      "assetId": "audio.ui.placeholder_ui_go",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/ui/placeholder_ui_go.wav",
+      "sha256": "788ccfc5646a93f9ea87e1760c055d9e93e5011c59c6bb67c95e09f8e7c379f8",
+      "durationMs": 100,
+      "approvalStatus": "placeholder",
+      "voiceOnsetMs": 0,
+      "voiceOffsetMs": 100
+    },
+    {
+      "assetId": "audio.ui.placeholder_ui_nope",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/ui/placeholder_ui_nope.wav",
+      "sha256": "788ccfc5646a93f9ea87e1760c055d9e93e5011c59c6bb67c95e09f8e7c379f8",
+      "durationMs": 100,
+      "approvalStatus": "placeholder",
+      "voiceOnsetMs": 0,
+      "voiceOffsetMs": 100
+    },
+    {
+      "assetId": "audio.ui.placeholder_ui_pop",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/ui/placeholder_ui_pop.wav",
+      "sha256": "788ccfc5646a93f9ea87e1760c055d9e93e5011c59c6bb67c95e09f8e7c379f8",
+      "durationMs": 100,
+      "approvalStatus": "placeholder",
+      "voiceOnsetMs": 0,
+      "voiceOffsetMs": 100
+    },
+    {
+      "assetId": "audio.ma_sfx.ma_amb_conveyor",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/ma_sfx/ma_amb_conveyor.m4a",
+      "sha256": "4d2c09b1dd4e6f103c257fa4985ec1625184a25a2cdc8767e50e27c1430c01e2",
+      "durationMs": 14305,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.ma_sfx.ma_amb_factory_room",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/ma_sfx/ma_amb_factory_room.m4a",
+      "sha256": "d9e178e25c70c933a97b4c18bf29fa583a3975c67447e5c3a66e9f1be2ce72a5",
+      "durationMs": 30000,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.ma_sfx.ma_amb_gears",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/ma_sfx/ma_amb_gears.m4a",
+      "sha256": "2f3b76d2e0ede7991bab54f9c9f901c2ef99c41d7602378a565bdc8e0064cd05",
+      "durationMs": 10591,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.ma_sfx.ma_amb_hum",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/ma_sfx/ma_amb_hum.m4a",
+      "sha256": "8dac56db6f3fb638457b54b5c1e4864b6978a36e49114f3bad2785876ada7bad",
+      "durationMs": 10316,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.ma_sfx.ma_button_click",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/ma_sfx/ma_button_click.m4a",
+      "sha256": "7be60408d83847d500176547a02ae739d3eb6cee15b47e6c84fc525bbd904244",
+      "durationMs": 500,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.ma_sfx.ma_catch_banana",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/ma_sfx/ma_catch_banana.m4a",
+      "sha256": "6ab12872913b41f481d16bf4d2f27a930308a8a5fd638ae1807836d7d6a6e434",
+      "durationMs": 960,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.ma_sfx.ma_catch_cube",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/ma_sfx/ma_catch_cube.m4a",
+      "sha256": "3f69bd6bacd44687d32cee675c995115d825129756c1cd1efb01ea517dccbd6a",
+      "durationMs": 1598,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.ma_sfx.ma_celebrate_fanfare",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/ma_sfx/ma_celebrate_fanfare.m4a",
+      "sha256": "b66f32c8f5f36805c201626d388a9603fd9a3f3344af850f06e36fb006380bee",
+      "durationMs": 1700,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.ma_sfx.ma_confetti_horn",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/ma_sfx/ma_confetti_horn.m4a",
+      "sha256": "604efed5728150b89a2262dbb2bb94397939df46854a16d0ec75062d6a78b257",
+      "durationMs": 1000,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.ma_sfx.ma_cork_pop",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/ma_sfx/ma_cork_pop.m4a",
+      "sha256": "abd5726ab2a19881895ae0a926f253fd9c9843e8fa2d12b2bec54eb35bc5d2b4",
+      "durationMs": 528,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.ma_sfx.ma_counter_fill",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/ma_sfx/ma_counter_fill.m4a",
+      "sha256": "20b0d8a4d57dee64ba465c4c0efac4af95a7d69753791a9554fa54b878716bd6",
+      "durationMs": 210,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.ma_sfx.ma_crate_open",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/ma_sfx/ma_crate_open.m4a",
+      "sha256": "928c6a919adb0e7f695766195cd024535a3cb517818d8e4eb2cfdb27e6a88201",
+      "durationMs": 182,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.ma_sfx.ma_crate_slide",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/ma_sfx/ma_crate_slide.m4a",
+      "sha256": "9dd66159d1a08fce4dc341ab68998b1d7fcea833fd4c5e18ac67d45b4e9d35ce",
+      "durationMs": 1500,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.ma_sfx.ma_fatha_land",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/ma_sfx/ma_fatha_land.m4a",
+      "sha256": "c8da13da93480e67fc80ab1e3b8c62987038b5e16286abfb6b24b8a0eaa30548",
+      "durationMs": 1270,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.ma_sfx.ma_fatha_whoosh",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/ma_sfx/ma_fatha_whoosh.m4a",
+      "sha256": "4c611a13fe5ea5444724e68c2d0500010756e98af412de8699f5951a10e69f21",
+      "durationMs": 427,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.ma_sfx.ma_gear_gate",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/ma_sfx/ma_gear_gate.m4a",
+      "sha256": "57453628163268d28c0c2dd89db294b7fb5818c3550e1efbb163998a573792c0",
+      "durationMs": 2020,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.ma_sfx.ma_item_drop",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/ma_sfx/ma_item_drop.m4a",
+      "sha256": "eb55afcd529e3bc7afdae9d301052b014ebc3ec5f4acdbad98bbb0f33e70690a",
+      "durationMs": 350,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.ma_sfx.ma_knock_metal",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/ma_sfx/ma_knock_metal.m4a",
+      "sha256": "fee9d256beafd1d80c76cc945b19a2950d890edf254115042af61e16cbeeab6c",
+      "durationMs": 400,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.ma_sfx.ma_letter_rise",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/ma_sfx/ma_letter_rise.m4a",
+      "sha256": "137604e764e39cfdf9fd4abc6d4d6ef35691c0279972c31fd0c142bd39866908",
+      "durationMs": 2400,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.ma_sfx.ma_lever_pull",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/ma_sfx/ma_lever_pull.m4a",
+      "sha256": "b60a3eef9c369d5b91909adbfdedec1d7e2449f273d3d72b62601b55c1ff7565",
+      "durationMs": 949,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.ma_sfx.ma_loop_cart_roll",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/ma_sfx/ma_loop_cart_roll.m4a",
+      "sha256": "499c8eafb4a3f10d25a59d66139586d2b1f6525ed6fd79cbcdc3f880d3ea6fcb",
+      "durationMs": 10000,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.ma_sfx.ma_loop_snore",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/ma_sfx/ma_loop_snore.m4a",
+      "sha256": "92daf68ba06ed5860056b6f108d4bc616423a0cfb54805f56348ff893f66d1f1",
+      "durationMs": 4712,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.ma_sfx.ma_machine_wake",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/ma_sfx/ma_machine_wake.m4a",
+      "sha256": "87d65c13ded3ee0f7011083b8e09873d8dfbf4a155fffb2c3dacc6d29f085e2f",
+      "durationMs": 3000,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.ma_sfx.ma_metal_clang",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/ma_sfx/ma_metal_clang.m4a",
+      "sha256": "021d1aaf3df058da814bb080e196dd153c2f9729a8329d8b7c589b8246b04f33",
+      "durationMs": 1000,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.ma_sfx.ma_miss_land",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/ma_sfx/ma_miss_land.m4a",
+      "sha256": "8bda78633c8d4d1d666c62fdfadb8392016b799acde349517179d1bc2cd94c80",
+      "durationMs": 600,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.ma_sfx.ma_press_stamp",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/ma_sfx/ma_press_stamp.m4a",
+      "sha256": "8e0e7d46e7ec6ffc20da26766af4a52b3b657c1e8f87a1f8c0bc62dd7a9af966",
+      "durationMs": 672,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.ma_sfx.ma_room_whoosh",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/ma_sfx/ma_room_whoosh.m4a",
+      "sha256": "b38d44910a58101102bc9263af7ef1a89f43feea3b7ed19a05c4268daf9bd4d7",
+      "durationMs": 900,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.ma_sfx.ma_steam_burst",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/ma_sfx/ma_steam_burst.m4a",
+      "sha256": "074b866a03d9945f14393c5c83c8dfe4666e772e4537c7afd0ca4ba8e55c6a74",
+      "durationMs": 1330,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.ma_sfx.ma_steam_hiss",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/ma_sfx/ma_steam_hiss.m4a",
+      "sha256": "9f33790e6bda60abc7db5cc3dfa1c1dd92ae0f8e17c91e3f267bbfd388c75d36",
+      "durationMs": 1437,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.ma_sfx.ma_target_appear",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/ma_sfx/ma_target_appear.m4a",
+      "sha256": "638ad3037e084c8d35d045ccab7c587cea558e6776dc6bee544edc69c5c09a3c",
+      "durationMs": 700,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.ma_sfx.ma_tiptoe_tap",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/ma_sfx/ma_tiptoe_tap.m4a",
+      "sha256": "c41dd17163fd8efc7707fc5aa2d0e7bf0f8db81b0686f89c3f3ec13c0f986fbe",
+      "durationMs": 160,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.ma_sfx.ma_wrong_cube",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/ma_sfx/ma_wrong_cube.m4a",
+      "sha256": "870984cffb3515d1d0a2321634c105587e1146a9ea3dc769f31c5694ca743e4a",
+      "durationMs": 740,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.ma_sfx.ma_wrong_fruit",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/ma_sfx/ma_wrong_fruit.m4a",
+      "sha256": "9e9fb02a1f30cb6721845d5dd179257065cd770886de28e0151e9aa4a5a3aa46",
+      "durationMs": 646,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.paint_sfx.paint_activate",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/paint_sfx/paint_activate.m4a",
+      "sha256": "f57d5acc74582d2fb26819cb042f30d8ec8d64b362120f6908533a29d398e511",
+      "durationMs": 2711,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.paint_sfx.paint_amb_magic",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/paint_sfx/paint_amb_magic.m4a",
+      "sha256": "26de63f7effd8f2f3506856f1905c776aecaeb1651fc58c0b1785bf9e9b5082f",
+      "durationMs": 15000,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.paint_sfx.paint_amb_meadow",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/paint_sfx/paint_amb_meadow.m4a",
+      "sha256": "a97f7ed81c950ae8032e425d9003ed69ca927619dfe89b3d6026712afb163aae",
+      "durationMs": 24000,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.paint_sfx.paint_brush",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/paint_sfx/paint_brush.m4a",
+      "sha256": "dcec530617168ac3b25ffd78322b18e04b9e15f76edec162f9764f27c4e6ae81",
+      "durationMs": 1200,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.paint_sfx.paint_bubbles_rise",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/paint_sfx/paint_bubbles_rise.m4a",
+      "sha256": "d5557641a1af8a1baf62e0983bacdafb265f4d587b5ae3c0949d47dec15a48be",
+      "durationMs": 2086,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.paint_sfx.paint_complete_harp",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/paint_sfx/paint_complete_harp.m4a",
+      "sha256": "23cb2a107ffdf5a9fe6519aedbedc02addbcbb344aeb1f44b9d490706e83dc9b",
+      "durationMs": 3500,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.paint_sfx.paint_correct",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/paint_sfx/paint_correct.m4a",
+      "sha256": "1b4531faaca34da9ebd4016a7883e5e96e56d91b995ec6fc21462b9a25f86bb9",
+      "durationMs": 2300,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.paint_sfx.paint_hint_twinkle",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/paint_sfx/paint_hint_twinkle.m4a",
+      "sha256": "4ff57e7de63d577d3cb17148d0bfa492f04c64a619ae004ddb8f75fc7998f17f",
+      "durationMs": 2400,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.paint_sfx.paint_loop_pot_bubbles",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/paint_sfx/paint_loop_pot_bubbles.m4a",
+      "sha256": "218f7cb6f53b63b9caeafa30153350bb6385bd1f4e0932bddf996ea2855f341e",
+      "durationMs": 4177,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.paint_sfx.paint_reveal_harp",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/paint_sfx/paint_reveal_harp.m4a",
+      "sha256": "f155d2bcb0df1744e07d90242bef64e494de4190a2c14dd2b30a77abecf7bb0f",
+      "durationMs": 4300,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.paint_sfx.paint_select_pop",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/paint_sfx/paint_select_pop.m4a",
+      "sha256": "3b6e5f72a96b63eb2a352118f22bfa6466919d2f082e60604ec0e63af7f24095",
+      "durationMs": 264,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.paint_sfx.paint_splat",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/paint_sfx/paint_splat.m4a",
+      "sha256": "134a6543cb7f0d34257e648d7552fd40feda99d37274b8be9e5baea7f47d2e98",
+      "durationMs": 527,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.paint_sfx.paint_stage_whoosh",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/paint_sfx/paint_stage_whoosh.m4a",
+      "sha256": "84681aab8536f982fa9807478a9f7f64317afdc08148a9d09cd117be38964476",
+      "durationMs": 3200,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.paint_sfx.paint_step_grass",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/paint_sfx/paint_step_grass.m4a",
+      "sha256": "1dde90f3a456db814acf66f5fe3eb7f128a0179d3c37af062a85e64b4afd2320",
+      "durationMs": 388,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.paint_sfx.paint_wrong_wobble",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/paint_sfx/paint_wrong_wobble.m4a",
+      "sha256": "eaefa7594c088d1c6a91e6cd72eef070fe8f3b55a0da647137e26edf7c1c60d1",
+      "durationMs": 1500,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.join_sfx.join_amb_birds",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/join_sfx/join_amb_birds.m4a",
+      "sha256": "3b3abcbcfbfa031016ff00a489b5c310e83eb2f52ab349eff80f1d84c0489d1c",
+      "durationMs": 30000,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.join_sfx.join_amb_stream",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/join_sfx/join_amb_stream.m4a",
+      "sha256": "3419f5a7a4a1b0013954e810f471919422a25e98fa03a994f43cf01a4d2bceac",
+      "durationMs": 25981,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.join_sfx.join_amb_waterfall",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/join_sfx/join_amb_waterfall.m4a",
+      "sha256": "24edc9638b25399e143bbc93973cd077684f73d41953b278800fac454dbd5f2b",
+      "durationMs": 24000,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.join_sfx.join_creak",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/join_sfx/join_creak.m4a",
+      "sha256": "6b56c71266988c9faf3293dbb01bbcc859579315183a103fed84c6f1beb24901",
+      "durationMs": 483,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.join_sfx.join_harp",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/join_sfx/join_harp.m4a",
+      "sha256": "1dcad72b40cddcb6e935b17625201f8f38c594feeebe4032020bdbe7f58deddf",
+      "durationMs": 3200,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.join_sfx.join_join_chime",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/join_sfx/join_join_chime.m4a",
+      "sha256": "0bcb28d85b4ae3be4f8916443544dd879b92e913620aeaf49421ed3b1ecee788",
+      "durationMs": 1006,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.join_sfx.join_loop_ink",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/join_sfx/join_loop_ink.m4a",
+      "sha256": "b8e3d3602fceaf6c06e2f3c398370dd06fd975bc6367876606a56fb664e3e73c",
+      "durationMs": 3000,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.join_sfx.join_scribble",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/join_sfx/join_scribble.m4a",
+      "sha256": "319526d4457b7f6b945f2e3609e834b2ffe8688baa8e440d6a13461b2633fa36",
+      "durationMs": 1151,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.join_sfx.join_snap",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/join_sfx/join_snap.m4a",
+      "sha256": "0a48f1926b3f5d19d346e9edef74297dab417771967633ea8da5be88eb033d5e",
+      "durationMs": 150,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.join_sfx.join_sparkle",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/join_sfx/join_sparkle.m4a",
+      "sha256": "f885f04cf871ce1f4d06e400954e5234ff66cdc706dde4b89a0675ca68b052f3",
+      "durationMs": 1200,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.join_sfx.join_splash",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/join_sfx/join_splash.m4a",
+      "sha256": "ef92cc606c50412a3bda5914a71152fe8632b3d9875a818642de9e1fcf535f5e",
+      "durationMs": 1308,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.join_sfx.join_step_plank",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/join_sfx/join_step_plank.m4a",
+      "sha256": "b4040963d78d76870a28ce6d20fa3ed3fdee37fd8d5e2f1a00291d1993bbedd0",
+      "durationMs": 300,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.join_sfx.join_tap_pop",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/join_sfx/join_tap_pop.m4a",
+      "sha256": "64c9c8f7f029e1a5a9ad7ee75616846fb28eb356aa85c681513aba33bb92fe93",
+      "durationMs": 240,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.join_sfx.join_whoosh",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/join_sfx/join_whoosh.m4a",
+      "sha256": "4fd6579f235dc097c22e26a9630bc43f607bfdaf3e243d74f3cca5d10cad04e2",
+      "durationMs": 1600,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.trail_sfx.trail_color_wash",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/trail_sfx/trail_color_wash.m4a",
+      "sha256": "6cd2ad6b4b35ec878c2e90a49ef9deafcd47ba9344765351ed287ddfcab1f86d",
+      "durationMs": 2600,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.trail_sfx.trail_note_1",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/trail_sfx/trail_note_1.m4a",
+      "sha256": "b93e121ec4f54960f528390eb21169fcd672ea5bb93764ddc54fde35ae15fb39",
+      "durationMs": 1600,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.trail_sfx.trail_note_2",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/trail_sfx/trail_note_2.m4a",
+      "sha256": "2b1432f8f0debebbfc6912ed82056d63b5561c4f812fd83c731bcb132284e6a1",
+      "durationMs": 1600,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.trail_sfx.trail_note_3",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/trail_sfx/trail_note_3.m4a",
+      "sha256": "3b17cf979365aa1a801296753dc112e9537af4cca9ee3c5a7ee71d9fdb0c4840",
+      "durationMs": 1600,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.trail_sfx.trail_word_chord",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/trail_sfx/trail_word_chord.m4a",
+      "sha256": "ea9af0aba79a631911da66590702b2fb7c8ed0d26a1b3f3e487aab2bdcd4c27c",
+      "durationMs": 2400,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.thaloub_sfx.fox_bonk",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/thaloub_sfx/fox_bonk.m4a",
+      "sha256": "2b1da70164a1768cb93d11d128493f025b09a31006beb9288abb6ac8506f9a13",
+      "durationMs": 630,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.thaloub_sfx.fox_celebrate",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/thaloub_sfx/fox_celebrate.m4a",
+      "sha256": "c8587601fddca3ac2ddab4ffa180e81cb3bd20c749c592472fce9a4a2e802bd1",
+      "durationMs": 1674,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.thaloub_sfx.fox_dizzy",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/thaloub_sfx/fox_dizzy.m4a",
+      "sha256": "a53b43ce3e2352c6b22591e979a75a362d64d889390e185824bf0873f5708e7f",
+      "durationMs": 1070,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.thaloub_sfx.fox_fall",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/thaloub_sfx/fox_fall.m4a",
+      "sha256": "05b8eb3b732a8d8215c6854ce24d28cc95ee9649bb96855f7f334d709af33d60",
+      "durationMs": 750,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.thaloub_sfx.fox_jump",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/thaloub_sfx/fox_jump.m4a",
+      "sha256": "e7398961beb4af5369e54bb24b22d5e05dd4f01b643cfb32b2e5f5cdf74f70eb",
+      "durationMs": 450,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.thaloub_sfx.fox_land_big",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/thaloub_sfx/fox_land_big.m4a",
+      "sha256": "a8e61b6b54f61655decad6dd4c6dd5475e04b8823dd4975f157d452670bb0669",
+      "durationMs": 570,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.thaloub_sfx.fox_land_soft",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/thaloub_sfx/fox_land_soft.m4a",
+      "sha256": "0b662d945bc2f07aef8b6e52c965e9c8302c7605aa6865b224e3d0b1928679ef",
+      "durationMs": 306,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.thaloub_sfx.fox_poof",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/thaloub_sfx/fox_poof.m4a",
+      "sha256": "f13d647f9fbe3b2ee056e645dcb1b96749b29bb8a2da309c6338015d0b179be5",
+      "durationMs": 919,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.thaloub_sfx.fox_sparkle",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/thaloub_sfx/fox_sparkle.m4a",
+      "sha256": "006be3178162d587ed310a80699f311fd292d58eaf13afeaac1f141ddaabe58e",
+      "durationMs": 1270,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.thaloub_sfx.fox_step",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/thaloub_sfx/fox_step.m4a",
+      "sha256": "8654162a64a41911714341943f7788d486f291a7689e24d12411c110c7bbc579",
+      "durationMs": 240,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "audio.thaloub_sfx.fox_whoosh",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/audio/thaloub_sfx/fox_whoosh.m4a",
+      "sha256": "a26f0e597b2c97edbffb41bee201937e1b84c28b50647e1f113783fb66894147",
+      "durationMs": 666,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "AdventureScreen.Adventure",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/AdventureScreen/Adventure.m4a",
+      "sha256": "6a186c7ead2fe342d968fc48a87d37972a1ac6732d397cdb0f9aae957a1fbd4d",
+      "durationMs": 3648,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 125,
+      "voiceOffsetMs": 3648
+    },
+    {
+      "assetId": "GamePlay1.BackGroundMusic",
+      "type": "music",
+      "locale": "und",
+      "path": "assets/GamePlay1/BackGroundMusic.m4a",
+      "sha256": "83b2dd25a86f418f5d790088b66418703869eecba22aa75d27429143677fc719",
+      "durationMs": 69888,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "GamePlay1.FootSteps",
+      "type": "sfx",
+      "locale": "und",
+      "path": "assets/GamePlay1/FootSteps.mp3",
+      "sha256": "5f801b03f0c959d8b7164500215fce4ba046c114ba3193764a2330db4bfb69e3",
+      "durationMs": 1992,
+      "approvalStatus": "owned"
+    },
+    {
+      "assetId": "GamePlay1.ItsYourTurn",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay1/ItsYourTurn.m4a",
+      "sha256": "c124ef7507acfa1bc004227f8c650a4465febf813d08fff8a1dc937e27a55a3d",
+      "durationMs": 1387,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 181,
+      "voiceOffsetMs": 1387
+    },
+    {
+      "assetId": "GamePlay1.JustLikeRacama",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay1/JustLikeRacama.m4a",
+      "sha256": "3775f46f7d216ecfa4c27f28fd9c21972ee36712b3c790ec26534d86f433a685",
+      "durationMs": 2112,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 191,
+      "voiceOffsetMs": 2061
+    },
+    {
+      "assetId": "GamePlay1.LetterRA",
+      "type": "phoneme",
+      "locale": "ar",
+      "path": "assets/GamePlay1/LetterRA.m4a",
+      "sha256": "de864ead348b64a642d8a5710c4d41ae5ae106810f404957a72cfca93acb5713",
+      "durationMs": 1046,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 269,
+      "voiceOffsetMs": 610
+    },
+    {
+      "assetId": "GamePlay1.SaysRA",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay1/SaysRA.m4a",
+      "sha256": "3c6b956b89f29a0f8b54ea1d3cbb25316d9d99dd06db733c18255615349c8357",
+      "durationMs": 2646,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 223,
+      "voiceOffsetMs": 2563
+    },
+    {
+      "assetId": "GamePlay1.SeeYouNextTime",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay1/SeeYouNextTime.m4a",
+      "sha256": "7ffa4f7fd6c33a0007f5d790bf7a729c39d6d52e6e0b83be78d721a79e3a17c3",
+      "durationMs": 3179,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 129,
+      "voiceOffsetMs": 3115
+    },
+    {
+      "assetId": "GamePlay1.ThisIsLetterRA",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay1/ThisIsLetterRA.m4a",
+      "sha256": "9de6813fe7d493b47cfebbba0809043d3dbfd9f7ad2ca7985000d801d57ef59c",
+      "durationMs": 1792,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 191,
+      "voiceOffsetMs": 1726
+    },
+    {
+      "assetId": "GamePlay2.JustLikeSamaka",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay2/JustLikeSamaka.m4a",
+      "sha256": "2b9c2877a5a88df95ce76d9248a87590d3047dee62e3bcfb164a7b0173697056",
+      "durationMs": 1771,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 210,
+      "voiceOffsetMs": 1691
+    },
+    {
+      "assetId": "GamePlay2.LetterSA",
+      "type": "phoneme",
+      "locale": "ar",
+      "path": "assets/GamePlay2/LetterSA.m4a",
+      "sha256": "edd9d2ab3ad575cc697e7bdcce35b1167c292759a8c7486549bc1365188d2eeb",
+      "durationMs": 1046,
+      "approvalStatus": "pending_review",
+      "voiceOnsetMs": 115,
+      "voiceOffsetMs": 640
+    },
+    {
+      "assetId": "GamePlay2.LetterSaSaysSA",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay2/LetterSaSaysSA.m4a",
+      "sha256": "7952e3194e007c6f1516ab821f38dfced0f57f05a9911ceed07a213f6c2ac021",
+      "durationMs": 2368,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 163,
+      "voiceOffsetMs": 2368
+    },
+    {
+      "assetId": "GamePlay2.ThisIsLetterSA",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay2/ThisIsLetterSA.m4a",
+      "sha256": "260666158c7e35e2ac724bef5b0af0bd6313c35357fa5a53680e81d9e1f45f9a",
+      "durationMs": 2560,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 170,
+      "voiceOffsetMs": 2478
+    },
+    {
+      "assetId": "GamePlay3.SaBalloon01_Entrance",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay3/SaBalloon01_Entrance.m4a",
+      "sha256": "cef861dc0b90ce442e02358a05f797500f57cbaef19dfcb9bc58fbc88bd12a6e",
+      "durationMs": 3243,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 0,
+      "voiceOffsetMs": 3243
+    },
+    {
+      "assetId": "GamePlay3.SaBalloon02_Instruction_FindSeen",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay3/SaBalloon02_Instruction_FindSeen.m4a",
+      "sha256": "47104472075e4277eca802d8c2d0862b0612415a3db3f17036dfda716d341b58",
+      "durationMs": 3414,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 118,
+      "voiceOffsetMs": 3332
+    },
+    {
+      "assetId": "GamePlay3.SaBalloon03_Swarm_PopForSeen",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay3/SaBalloon03_Swarm_PopForSeen.m4a",
+      "sha256": "1ce6ed30fc9d8d0737a5666f747218c978050a22477cd36a580af2a075bddce8",
+      "durationMs": 4459,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 97,
+      "voiceOffsetMs": 4347
+    },
+    {
+      "assetId": "GamePlay3.SaBalloon04_Catch_Seen_1",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay3/SaBalloon04_Catch_Seen_1.m4a",
+      "sha256": "bb811e7cd0872cfc40a1c2b33a51cc13e1e96a6af3f829dd858817cac273dd64",
+      "durationMs": 1899,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 168,
+      "voiceOffsetMs": 1813
+    },
+    {
+      "assetId": "GamePlay3.SaBalloon05_Catch_Seen_2",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay3/SaBalloon05_Catch_Seen_2.m4a",
+      "sha256": "aede92135e769e2025e9818cca3d377fcf5a8176eae9c7764b9c0e96b64e3441",
+      "durationMs": 1558,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 132,
+      "voiceOffsetMs": 1558
+    },
+    {
+      "assetId": "GamePlay3.SaBalloon06_Catch_Seen_3",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay3/SaBalloon06_Catch_Seen_3.m4a",
+      "sha256": "4a2985aef737eacb2a5cb68a7d691050f80a54e3d41420a84f34c232e769afa2",
+      "durationMs": 2987,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 231,
+      "voiceOffsetMs": 2987
+    },
+    {
+      "assetId": "GamePlay3.SaBalloon07_Hint_Seen_1",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay3/SaBalloon07_Hint_Seen_1.m4a",
+      "sha256": "f77eb22a444f77eeb5a2f7819e5140e15136449a53a0467092fa275f11755b4f",
+      "durationMs": 2006,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 174,
+      "voiceOffsetMs": 2006
+    },
+    {
+      "assetId": "GamePlay3.SaBalloon08_Hint_Seen_2",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay3/SaBalloon08_Hint_Seen_2.m4a",
+      "sha256": "9679e11c581f8689aed4c4bc25e1110d04a600c8619feba92a65e7c4dd0f6124",
+      "durationMs": 2198,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 148,
+      "voiceOffsetMs": 2093
+    },
+    {
+      "assetId": "GamePlay3.SaBalloon09_Round1_Complete",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay3/SaBalloon09_Round1_Complete.m4a",
+      "sha256": "ed08818bc2e1ff497c42aea13ef825e1e16630fc70454c128c7d55952f1afc67",
+      "durationMs": 2795,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 123,
+      "voiceOffsetMs": 2795
+    },
+    {
+      "assetId": "GamePlay3.SaBalloon10_SayIt_Seen",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay3/SaBalloon10_SayIt_Seen.m4a",
+      "sha256": "6d6dec74a5d7fa43c167a0640fd3a5c78e72ed94603bf7dcdac1d874278cbaec",
+      "durationMs": 3243,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 202,
+      "voiceOffsetMs": 3243
+    },
+    {
+      "assetId": "GamePlay3.SaBalloon11_Transition_Fly",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay3/SaBalloon11_Transition_Fly.m4a",
+      "sha256": "d8ec5d6fe93d169d6e72c24baa5728fb8621e6bac5b3d2a7fe0377341061053d",
+      "durationMs": 2219,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 94,
+      "voiceOffsetMs": 2101
+    },
+    {
+      "assetId": "GamePlay3.SaBalloon12_WordIntro_Samaka",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay3/SaBalloon12_WordIntro_Samaka.m4a",
+      "sha256": "34a37f12da86812d8934769f820dc6e3a4081ff80cd0a1392808f1c500b373d3",
+      "durationMs": 2902,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 173,
+      "voiceOffsetMs": 2768
+    },
+    {
+      "assetId": "GamePlay3.SaBalloon13_Swarm_PopForSamaka",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay3/SaBalloon13_Swarm_PopForSamaka.m4a",
+      "sha256": "46258883f4e3ed617b9c87027dada1b5d27d47312cd5f476069532f8fd86618d",
+      "durationMs": 3819,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 170,
+      "voiceOffsetMs": 3712
+    },
+    {
+      "assetId": "GamePlay3.SaBalloon14_Hint_Samaka",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay3/SaBalloon14_Hint_Samaka.m4a",
+      "sha256": "ac59916627fd4128705c6377f593be70bf659fb562159f7499fb6e1c613855c7",
+      "durationMs": 2560,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 131,
+      "voiceOffsetMs": 2479
+    },
+    {
+      "assetId": "GamePlay3.SaBalloon15_Catch_Samaka",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay3/SaBalloon15_Catch_Samaka.m4a",
+      "sha256": "2f214402f4d5df85738c9bd7bcca3095b059412cae547428f3d7a5f00e33f8b3",
+      "durationMs": 1579,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 120,
+      "voiceOffsetMs": 1579
+    },
+    {
+      "assetId": "GamePlay3.SaBalloon16_Round2_Complete",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay3/SaBalloon16_Round2_Complete.m4a",
+      "sha256": "465be6dc1e0ee3db8c057eb780228979632c86e9ab0dfda9bc91a56b846014bf",
+      "durationMs": 2432,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 155,
+      "voiceOffsetMs": 2325
+    },
+    {
+      "assetId": "GamePlay3.SaBalloon17_SayIt_Samaka",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay3/SaBalloon17_SayIt_Samaka.m4a",
+      "sha256": "e1c5a816a8a16ed683af520ae82fa867e20d3d9348fa85381d4ac4ad378a8b66",
+      "durationMs": 1899,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 193,
+      "voiceOffsetMs": 1822
+    },
+    {
+      "assetId": "GamePlay3.SaBalloon18_Celebration_Goodbye",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay3/SaBalloon18_Celebration_Goodbye.m4a",
+      "sha256": "03ead6772de61449adde2466e6c67887d1a71a71a90f4c9c9048613aa0dc9d7d",
+      "durationMs": 5227,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 144,
+      "voiceOffsetMs": 5141
+    },
+    {
+      "assetId": "GamePlay3.floraphonic-balloon-pop-2-190091",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay3/floraphonic-balloon-pop-2-190091.mp3",
+      "sha256": "244e02086ef26389fcc1327bcda442cf88965d811abb5cb77896dbf02c7503c2",
+      "durationMs": 528,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 0,
+      "voiceOffsetMs": 154
+    },
+    {
+      "assetId": "GamePlay4.MaFactory01_Welcome",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay4/MaFactory01_Welcome.m4a",
+      "sha256": "c442a9887205a821402aabd10be11a638572fa10cb78e5533e3d80d365220c55",
+      "durationMs": 2070,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 122,
+      "voiceOffsetMs": 2070
+    },
+    {
+      "assetId": "GamePlay4.MaFactory02_FindCubes",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay4/MaFactory02_FindCubes.m4a",
+      "sha256": "9ea444c9c7a9980aab191f0bfceecbed55ed1b4f957f25ab81d2c3fdd6024a1d",
+      "durationMs": 4310,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 177,
+      "voiceOffsetMs": 4198
+    },
+    {
+      "assetId": "GamePlay4.MaFactory03_HowToPush",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay4/MaFactory03_HowToPush.m4a",
+      "sha256": "81fc8fc81ea7fc619a2f33d870414d7c08b0b0579f20f38aa646345663a1b87c",
+      "durationMs": 2987,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 105,
+      "voiceOffsetMs": 2920
+    },
+    {
+      "assetId": "GamePlay4.MaFactory04_CatchCube_1",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay4/MaFactory04_CatchCube_1.m4a",
+      "sha256": "dae3f82984a29a0665b215d779d4d3743868b7759d3787b461181646b13076ca",
+      "durationMs": 1579,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 185,
+      "voiceOffsetMs": 1503
+    },
+    {
+      "assetId": "GamePlay4.MaFactory05_CatchCube_2",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay4/MaFactory05_CatchCube_2.m4a",
+      "sha256": "dae3f82984a29a0665b215d779d4d3743868b7759d3787b461181646b13076ca",
+      "durationMs": 1579,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 185,
+      "voiceOffsetMs": 1503
+    },
+    {
+      "assetId": "GamePlay4.MaFactory07_WrongCube",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay4/MaFactory07_WrongCube.m4a",
+      "sha256": "026f55e9c8ff90352ba267ba69601a50905638a84c356364e8dbfdf0353c4b8a",
+      "durationMs": 2048,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 123,
+      "voiceOffsetMs": 2048
+    },
+    {
+      "assetId": "GamePlay4.MaFactory08_HintCube",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay4/MaFactory08_HintCube.m4a",
+      "sha256": "5e535c8bd8b34a7fb60d73ca637860a30863cfb351a2b978e0cabb9e15ccb33b",
+      "durationMs": 3904,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 167,
+      "voiceOffsetMs": 3812
+    },
+    {
+      "assetId": "GamePlay4.MaFactory09_Stage1Done",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay4/MaFactory09_Stage1Done.m4a",
+      "sha256": "04fc18e29a3d41d9e529e4974abc774ae7e4fe4ea7edf9c9584b27ecd6469d2e",
+      "durationMs": 2070,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 175,
+      "voiceOffsetMs": 1993
+    },
+    {
+      "assetId": "GamePlay4.MaFactory10_NextRoom",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay4/MaFactory10_NextRoom.m4a",
+      "sha256": "3a59f09ee8e17bcfdaa4b1428f376750e8a31b3ac6ce9222a5df9de76c83290a",
+      "durationMs": 1792,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 185,
+      "voiceOffsetMs": 1612
+    },
+    {
+      "assetId": "GamePlay4.MaFactory11_FindBananas",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay4/MaFactory11_FindBananas.m4a",
+      "sha256": "b72d44b22630f86a2cc0db8d6d8b9ad33dde3228b261a86733156bffc7ce6f99",
+      "durationMs": 3563,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 69,
+      "voiceOffsetMs": 3563
+    },
+    {
+      "assetId": "GamePlay4.MaFactory12_CatchBanana_1",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay4/MaFactory12_CatchBanana_1.m4a",
+      "sha256": "c374d12d0321c110ab2c992e57d3f476c20acd0ff7ee6a5e55b309da5ca8c8b6",
+      "durationMs": 1046,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 185,
+      "voiceOffsetMs": 611
+    },
+    {
+      "assetId": "GamePlay4.MaFactory13_CatchBanana_2",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay4/MaFactory13_CatchBanana_2.m4a",
+      "sha256": "dcb8d0ebcdb404852ee0e780cacbf2c0873415de6a33d9a3bda5481541e660b5",
+      "durationMs": 1344,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 150,
+      "voiceOffsetMs": 1344
+    },
+    {
+      "assetId": "GamePlay4.MaFactory14_CatchBanana_3",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay4/MaFactory14_CatchBanana_3.m4a",
+      "sha256": "fcef6974dd514178935ae5a4e724b87e9325337f5286793203acd311f4f3d277",
+      "durationMs": 1920,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 197,
+      "voiceOffsetMs": 1732
+    },
+    {
+      "assetId": "GamePlay4.MaFactory15_WrongFruit",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay4/MaFactory15_WrongFruit.m4a",
+      "sha256": "145d066fb4a5bf22fa3c11af072071a0d9c57b17586c88314946857b7f514dcc",
+      "durationMs": 1451,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 175,
+      "voiceOffsetMs": 1451
+    },
+    {
+      "assetId": "GamePlay4.MaFactory16_HintBanana",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay4/MaFactory16_HintBanana.m4a",
+      "sha256": "576ad6122837dfe2bccfc822c5d57d762b12cc73b65dcc5fcc80aa400fa7225c",
+      "durationMs": 2326,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 131,
+      "voiceOffsetMs": 2251
+    },
+    {
+      "assetId": "GamePlay4.MaFactory17_SayIt",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay4/MaFactory17_SayIt.m4a",
+      "sha256": "c4d8a5685314daef950d00abb99710e1b51b88802e061f77e81c6be6e88c57a4",
+      "durationMs": 1408,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 123,
+      "voiceOffsetMs": 1331
+    },
+    {
+      "assetId": "GamePlay4.MaFactory18_Goodbye",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay4/MaFactory18_Goodbye.m4a",
+      "sha256": "ecd560b67e46d528d373c7c91a2c088ddfea57e748a8e9e40c2538b0672ad782",
+      "durationMs": 2987,
+      "approvalStatus": "pending_review",
+      "voiceOnsetMs": 197,
+      "voiceOffsetMs": 2928
+    },
+    {
+      "assetId": "GamePlay4.MaIntro01_Discover",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay4/MaIntro01_Discover.m4a",
+      "sha256": "5de77be9219814c5e2fde3136e37f88a076e09d9ad23c941a505f0339e32fc3f",
+      "durationMs": 3222,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 174,
+      "voiceOffsetMs": 3222
+    },
+    {
+      "assetId": "GamePlay4.MaIntro02_PressButton",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay4/MaIntro02_PressButton.m4a",
+      "sha256": "dcb1ee24a065e14e2468e255a0b8bc17b9450164691d0f90f5c7fe023b109254",
+      "durationMs": 3371,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 173,
+      "voiceOffsetMs": 3207
+    },
+    {
+      "assetId": "GamePlay4.MaIntro03_ThisIsMa",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay4/MaIntro03_ThisIsMa.m4a",
+      "sha256": "00b7b279d107ace8bca796d406de3f16ca457b7dac901b919a7945f668ccaeb1",
+      "durationMs": 1344,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 190,
+      "voiceOffsetMs": 1250
+    },
+    {
+      "assetId": "GamePlay4.MaIntro04_Ma_1",
+      "type": "phoneme",
+      "locale": "ar",
+      "path": "assets/GamePlay4/MaIntro04_Ma_1.m4a",
+      "sha256": "4508ca1ac5a40211b7bd292866953698c2e6c8d588c37c3de657c43dfa647f5e",
+      "durationMs": 1046,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 272,
+      "voiceOffsetMs": 527
+    },
+    {
+      "assetId": "GamePlay4.MaIntro05_Ma_2",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay4/MaIntro05_Ma_2.m4a",
+      "sha256": "4508ca1ac5a40211b7bd292866953698c2e6c8d588c37c3de657c43dfa647f5e",
+      "durationMs": 1046,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 272,
+      "voiceOffsetMs": 527
+    },
+    {
+      "assetId": "GamePlay4.MaIntro06_Ma_3",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay4/MaIntro06_Ma_3.m4a",
+      "sha256": "506ec3e7cc1474e373875207eff1b98fe514e8c874bc52f43d48a3cba02213c8",
+      "durationMs": 1408,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 259,
+      "voiceOffsetMs": 1184
+    },
+    {
+      "assetId": "GamePlay4.MaIntro07_Mawza",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay4/MaIntro07_Mawza.m4a",
+      "sha256": "e4dbbd35c07cc3da34975dd08acba0101aa6d8c04dbcd933ab9b9727c4f13bc2",
+      "durationMs": 2283,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 176,
+      "voiceOffsetMs": 2134
+    },
+    {
+      "assetId": "GamePlay4.MaIntro08_SayIt",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay4/MaIntro08_SayIt.m4a",
+      "sha256": "8abdbe7d3ac79b29e3300e2f362f0ea4685a81d84729cfaba94a29f53260d862",
+      "durationMs": 1942,
+      "approvalStatus": "pending_review",
+      "voiceOnsetMs": 188,
+      "voiceOffsetMs": 1840
+    },
+    {
+      "assetId": "GamePlay4.MaIntro09_ToFactory",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay4/MaIntro09_ToFactory.m4a",
+      "sha256": "f7bdb5808e4b3f32303fe658b620188a71b6e31648ae6c0a80efe587fcdb2c08",
+      "durationMs": 1792,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 199,
+      "voiceOffsetMs": 1792
+    },
+    {
+      "assetId": "GamePlay5.Paint01_Pull",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay5/Paint01_Pull.m4a",
+      "sha256": "06349eb610cc18786929fec303f5ef7d59a31c9ce0c40377f439cff25bd9da52",
+      "durationMs": 3094,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 171,
+      "voiceOffsetMs": 3020
+    },
+    {
+      "assetId": "GamePlay5.Paint02_Phew",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay5/Paint02_Phew.m4a",
+      "sha256": "2c20488376ea9ba9f4041fab6e4cb7ac37a312db27985b74f90f5e2c65caee8f",
+      "durationMs": 1920,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 175,
+      "voiceOffsetMs": 1852
+    },
+    {
+      "assetId": "GamePlay5.Paint03_Explain",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay5/Paint03_Explain.m4a",
+      "sha256": "bd5d53e06c806d5b72dc1501dfb9cce7dd1f9cc3a4279717801c09fd39e0b91a",
+      "durationMs": 4374,
+      "approvalStatus": "pending_review",
+      "voiceOnsetMs": 169,
+      "voiceOffsetMs": 4374
+    },
+    {
+      "assetId": "GamePlay5.Paint04_Meet",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay5/Paint04_Meet.m4a",
+      "sha256": "10891c469cc389292a1dcba9a84bcee056f0811f1cf20f569d6f2774971e16e3",
+      "durationMs": 1878,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 176,
+      "voiceOffsetMs": 1736
+    },
+    {
+      "assetId": "GamePlay5.Paint05_Demo",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay5/Paint05_Demo.m4a",
+      "sha256": "cc03a42e56b3e1924e6c54b405e8a99b13ea648b78018144b85777fd56fc0b8f",
+      "durationMs": 3648,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 168,
+      "voiceOffsetMs": 3571
+    },
+    {
+      "assetId": "GamePlay5.Paint06_Found",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay5/Paint06_Found.m4a",
+      "sha256": "d1fd23fb94909eab976e50b32af1c10eba814ac3f9ee24a6f92568df6e6966f6",
+      "durationMs": 1195,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 225,
+      "voiceOffsetMs": 1025
+    },
+    {
+      "assetId": "GamePlay5.Paint07_YourTurn",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay5/Paint07_YourTurn.m4a",
+      "sha256": "0e500bb5f9458683d21c801cc1948ed08b0c7f8cba0513e6193d9b5c1f923348",
+      "durationMs": 4566,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 192,
+      "voiceOffsetMs": 4495
+    },
+    {
+      "assetId": "GamePlay5.Paint08_Find_1",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay5/Paint08_Find_1.m4a",
+      "sha256": "c8535878e8157edf245223a36d0d4a3461c62b832a245f78d4942496d1816efa",
+      "durationMs": 1792,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 206,
+      "voiceOffsetMs": 1674
+    },
+    {
+      "assetId": "GamePlay5.Paint09_Find_2.",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay5/Paint09_Find_2..m4a",
+      "sha256": "16c268020783cbd0da0869812b413e70e5946152daa9f390dfb6af48c84a5c52",
+      "durationMs": 1942,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 161,
+      "voiceOffsetMs": 1942
+    },
+    {
+      "assetId": "GamePlay5.Paint10_Find_3",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay5/Paint10_Find_3.m4a",
+      "sha256": "e9a38bbaf0d35d2dd119265d05f79be8d39c0f539c7b3d46f46ea49aeb4d227f",
+      "durationMs": 1302,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 222,
+      "voiceOffsetMs": 1164
+    },
+    {
+      "assetId": "GamePlay5.Paint11_Good_1",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay5/Paint11_Good_1.m4a",
+      "sha256": "e08e5abef80ed2bcfef2fd4080feea85c375719efb8463859ea195e1a19bc5b2",
+      "durationMs": 1067,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 243,
+      "voiceOffsetMs": 986
+    },
+    {
+      "assetId": "GamePlay5.Paint12_Good_2",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay5/Paint12_Good_2.m4a",
+      "sha256": "13a8133dcf4de9d8e2c581377d5bce693749c6c19dce9f43d9a0703eae6b46b0",
+      "durationMs": 1046,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 118,
+      "voiceOffsetMs": 898
+    },
+    {
+      "assetId": "GamePlay5.Paint13_Good_3",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay5/Paint13_Good_3.m4a",
+      "sha256": "a594e9473f1f9123e58c3b1786bfa441a02e3d05d28ecfb3ac2bae6f3460248e",
+      "durationMs": 1174,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 181,
+      "voiceOffsetMs": 1026
+    },
+    {
+      "assetId": "GamePlay5.Paint14_NotThis",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay5/Paint14_NotThis.m4a",
+      "sha256": "3035aeca8f331ab0f3e24088533c808b0469652c546159d50b8f23d66827fb39",
+      "durationMs": 2880,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 151,
+      "voiceOffsetMs": 2880
+    },
+    {
+      "assetId": "GamePlay5.Paint15_OnlyOne",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay5/Paint15_OnlyOne.m4a",
+      "sha256": "ef827e212e41c476701a26835af6fca89aa44b1ee5c3941e99e5557d0b520c38",
+      "durationMs": 1942,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 215,
+      "voiceOffsetMs": 1730
+    },
+    {
+      "assetId": "GamePlay5.Paint16_Hint",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay5/Paint16_Hint.m4a",
+      "sha256": "bb1ee72bc46c6d57893ce2286c347659b0da401aa81987ac1523b14b1978007e",
+      "durationMs": 1771,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 207,
+      "voiceOffsetMs": 1664
+    },
+    {
+      "assetId": "GamePlay5.Paint17_Stage2",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay5/Paint17_Stage2.m4a",
+      "sha256": "d1c40b66c79581622b8174c392d28b2c9a5ef76e327c874bd6784c647b420305",
+      "durationMs": 2624,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 124,
+      "voiceOffsetMs": 2535
+    },
+    {
+      "assetId": "GamePlay5.Paint18_Stage3",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay5/Paint18_Stage3.m4a",
+      "sha256": "df782427fd03f2389d2aa1112d8fb3ff58920fda0b9777452a88cfc3cfb8764f",
+      "durationMs": 4971,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 180,
+      "voiceOffsetMs": 4742
+    },
+    {
+      "assetId": "GamePlay5.Paint19_Done",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay5/Paint19_Done.m4a",
+      "sha256": "d77f29f3f24e9dac18a18fd7d3fcb143b61ab17e92393a2919a57757d379be26",
+      "durationMs": 1558,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 208,
+      "voiceOffsetMs": 1360
+    },
+    {
+      "assetId": "GamePlay5.Paint20_Alive",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay5/Paint20_Alive.m4a",
+      "sha256": "208a424851699f2e048facb878654e617b94c2a5d3377333af67d76627e92c18",
+      "durationMs": 2646,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 230,
+      "voiceOffsetMs": 2646
+    },
+    {
+      "assetId": "GamePlay5.Paint21_Champion",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay5/Paint21_Champion.m4a",
+      "sha256": "87ec8ac6b7e78538ab0cedbd274c8247a38e792fa0c08b06a212ab43a700d56c",
+      "durationMs": 3179,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 182,
+      "voiceOffsetMs": 3095
+    },
+    {
+      "assetId": "GamePlay5.Paint22_Goodbye",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay5/Paint22_Goodbye.m4a",
+      "sha256": "eb79e6e208fe4dcafef86cad5371cb2cf5e3511cec9d1e596ae2a35fa694924e",
+      "durationMs": 2582,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 186,
+      "voiceOffsetMs": 2444
+    },
+    {
+      "assetId": "GamePlay6.Join01_Hurry",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay6/Join01_Hurry.m4a",
+      "sha256": "5a34e4f05925a43c0f6c5d2afe632ab925b823915baf059fc43071d465115d0c",
+      "durationMs": 2667,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 170,
+      "voiceOffsetMs": 2564
+    },
+    {
+      "assetId": "GamePlay6.Join02_Broken",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay6/Join02_Broken.m4a",
+      "sha256": "30bbfe2437befd32e05cd7e6aad7e26e94c7a11ea65b52d5b4a287c2dbe8e481",
+      "durationMs": 2134,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 151,
+      "voiceOffsetMs": 2059
+    },
+    {
+      "assetId": "GamePlay6.Join03_Qalam",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay6/Join03_Qalam.m4a",
+      "sha256": "d21b2fa71d8304a2c215042fec6e64bdd4f083fe18e5c2c8bd52681b62810ebd",
+      "durationMs": 2240,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 215,
+      "voiceOffsetMs": 2240
+    },
+    {
+      "assetId": "GamePlay6.Join04_Explain",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay6/Join04_Explain.m4a",
+      "sha256": "f79d8934326bc79beacea32775f7a935452a4b769425dd745d396d509c1b8f7b",
+      "durationMs": 4288,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 208,
+      "voiceOffsetMs": 4170
+    },
+    {
+      "assetId": "GamePlay6.Join05_DemoJoin",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay6/Join05_DemoJoin.m4a",
+      "sha256": "270cbb25808565cdc66a1bd2ff0a004860826f10c6312849a209484c2ee493b6",
+      "durationMs": 3179,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 148,
+      "voiceOffsetMs": 3088
+    },
+    {
+      "assetId": "GamePlay6.Join06_DemoJoined",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay6/Join06_DemoJoined.m4a",
+      "sha256": "ccc72a2a7a25f85c21e8c5816c4442082980008c790d9c29457f3a751ebb52c3",
+      "durationMs": 2987,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 91,
+      "voiceOffsetMs": 2987
+    },
+    {
+      "assetId": "GamePlay6.Join07_DemoTry",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay6/Join07_DemoTry.m4a",
+      "sha256": "9d7753a1f9fb7b979b8ea0c514e1c454e387fb3a857d52769869c4417de909f1",
+      "durationMs": 2432,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 191,
+      "voiceOffsetMs": 2351
+    },
+    {
+      "assetId": "GamePlay6.Join08_RaAlone",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay6/Join08_RaAlone.m4a",
+      "sha256": "5cb0ab15b953d7977d35e184699d611f4712d9d40bb43be40ab9d26fd9a0b7e7",
+      "durationMs": 4096,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 216,
+      "voiceOffsetMs": 4013
+    },
+    {
+      "assetId": "GamePlay6.Join09_YourTurn",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay6/Join09_YourTurn.m4a",
+      "sha256": "6d7e0ef096da789b500d86ca99af7aadf306f30e67333ef827c1143d737c3aa7",
+      "durationMs": 4267,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 136,
+      "voiceOffsetMs": 4267
+    },
+    {
+      "assetId": "GamePlay6.Join10_Connect",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay6/Join10_Connect.m4a",
+      "sha256": "8687e3ca839c01123b8efb8ce4aaee452795a0bf76462fe7d9d9b4ecfc24e405",
+      "durationMs": 1878,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 106,
+      "voiceOffsetMs": 1813
+    },
+    {
+      "assetId": "GamePlay6.Join11_TryIt",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay6/Join11_TryIt.m4a",
+      "sha256": "2ddd3034d2f619728628a3356bb5ac544b61ea4be581ed489e6d3606d2fedcbe",
+      "durationMs": 1920,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 59,
+      "voiceOffsetMs": 1920
+    },
+    {
+      "assetId": "GamePlay6.Join12_Choose",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay6/Join12_Choose.m4a",
+      "sha256": "25aa51b63d38846d41dc6100d8b21ca9ca16ce55898549b26b57ec0e9f96c9ac",
+      "durationMs": 2283,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 158,
+      "voiceOffsetMs": 2214
+    },
+    {
+      "assetId": "GamePlay6.Join13_Word",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay6/Join13_Word.m4a",
+      "sha256": "5d010b2397e43af908343ef5bc750b136d1912187f3b4bb28d9fe850ad3309a8",
+      "durationMs": 1984,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 179,
+      "voiceOffsetMs": 1900
+    },
+    {
+      "assetId": "GamePlay6.Join14_Joined_1",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay6/Join14_Joined_1.m4a",
+      "sha256": "a47196bff576c30243f0e79df75b42fd61fe0ed3be2ad009e1ce66e518d59a47",
+      "durationMs": 1046,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 206,
+      "voiceOffsetMs": 810
+    },
+    {
+      "assetId": "GamePlay6.Join15_Joined_2",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay6/Join15_Joined_2.m4a",
+      "sha256": "ec543c197317da391a2f1791cb1d504005c50bafc4bfc8725485d8a115b0aba9",
+      "durationMs": 2539,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 207,
+      "voiceOffsetMs": 2473
+    },
+    {
+      "assetId": "GamePlay6.Join16_RaDiscovery",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay6/Join16_RaDiscovery.m4a",
+      "sha256": "7b59f592d43fd9cb4dbe75e4b8c83c6a83ef701462334bc5c0085fc75229f126",
+      "durationMs": 3350,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 180,
+      "voiceOffsetMs": 3230
+    },
+    {
+      "assetId": "GamePlay6.Join17_NotThese",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay6/Join17_NotThese.m4a",
+      "sha256": "d870e8fe5eb5cd12a496d7c5b18303561ddc1a178da3148ffa80ce502e071555",
+      "durationMs": 3264,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 120,
+      "voiceOffsetMs": 3082
+    },
+    {
+      "assetId": "GamePlay6.Join18_Hint",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay6/Join18_Hint.m4a",
+      "sha256": "d4328b0f2d78f5cc95b3eb96b47a2a63405afa32ede703538aea8b162e621aa1",
+      "durationMs": 2368,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 144,
+      "voiceOffsetMs": 2224
+    },
+    {
+      "assetId": "GamePlay6.Join19_Rasama",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay6/Join19_Rasama.m4a",
+      "sha256": "c1533c4dbad16de8b6d663f447917575c2b6580f473c5ff6c75a99623c404798",
+      "durationMs": 1024,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 233,
+      "voiceOffsetMs": 818
+    },
+    {
+      "assetId": "GamePlay6.Join20_Bridge",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay6/Join20_Bridge.m4a",
+      "sha256": "6719be389c8267ffdd75e7465852d25b07619a4a86334d7642ea2c5ff398763a",
+      "durationMs": 2155,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 212,
+      "voiceOffsetMs": 2102
+    },
+    {
+      "assetId": "GamePlay6.Join21_Goodbye",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay6/Join21_Goodbye.m4a",
+      "sha256": "0aa9a89fb44d64d6dbec8ffb805f8fb196259dc091653e47cf6b511a84129e91",
+      "durationMs": 3926,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 188,
+      "voiceOffsetMs": 3926
+    },
+    {
+      "assetId": "GamePlay7.Trail01_Arrive",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay7/Trail01_Arrive.m4a",
+      "sha256": "5eacaa1b51191baa5636ce91931101f7b668b362fbf0d8d1b8fc8d5914f20e04",
+      "durationMs": 2774,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 208,
+      "voiceOffsetMs": 2680
+    },
+    {
+      "assetId": "GamePlay7.Trail02_Faded",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay7/Trail02_Faded.m4a",
+      "sha256": "ce1f5a83149b555528b3b28d0eb5d1bbd490636561f41bf33deb07f0d257c9bd",
+      "durationMs": 2368,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 174,
+      "voiceOffsetMs": 2232
+    },
+    {
+      "assetId": "GamePlay7.Trail03_Explain",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay7/Trail03_Explain.m4a",
+      "sha256": "bb07006c65b87d45e0cf9349d7f0bcbced94dc424db093f257cbfef78934b709",
+      "durationMs": 3435,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 225,
+      "voiceOffsetMs": 3244
+    },
+    {
+      "assetId": "GamePlay7.Trail04_Demo",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay7/Trail04_Demo.m4a",
+      "sha256": "5590b8613cf2e831ab522d0f3a11b0237a2d77c7286dec6b74a137613be90c9c",
+      "durationMs": 4800,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 165,
+      "voiceOffsetMs": 4800
+    },
+    {
+      "assetId": "GamePlay7.Trail05_Word",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay7/Trail05_Word.m4a",
+      "sha256": "5790c86d4642d6647d754495406ed72e051af874e88b91e902933215270373c2",
+      "durationMs": 1046,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 204,
+      "voiceOffsetMs": 813
+    },
+    {
+      "assetId": "GamePlay7.Trail06_YourTurn",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay7/Trail06_YourTurn.m4a",
+      "sha256": "7cf79561b97c66ffc5cd7a902d7338fbacef560c3fcddec57048bcd9146e338f",
+      "durationMs": 2944,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 172,
+      "voiceOffsetMs": 2944
+    },
+    {
+      "assetId": "GamePlay7.Trail07_ListenEach",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay7/Trail07_ListenEach.m4a",
+      "sha256": "a142e5dba2d81d8bd9ecfb700382c4937b098820f60039d5ada5046d4dc9a6ec",
+      "durationMs": 3136,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 160,
+      "voiceOffsetMs": 3009
+    },
+    {
+      "assetId": "GamePlay7.Trail08_Faster.",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay7/Trail08_Faster..m4a",
+      "sha256": "606040876d5496fd7dc465b769d0ea4844f2d01e6ce4b51079441c077bce568b",
+      "durationMs": 4139,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 128,
+      "voiceOffsetMs": 4139
+    },
+    {
+      "assetId": "GamePlay7.Trail09_Alone",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay7/Trail09_Alone.m4a",
+      "sha256": "0978d63817369f7c8612bca92dadc9ce62ce922d855ffdbefe7ddd00ec9ca93e",
+      "durationMs": 2027,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 230,
+      "voiceOffsetMs": 1960
+    },
+    {
+      "assetId": "GamePlay7.Trail10_FindWord",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay7/Trail10_FindWord.m4a",
+      "sha256": "c29ba629d7cf8b90a2b19d34f9a6bc66f2bc7cc7add5c6b76d97f4b0e9af16e5",
+      "durationMs": 4075,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 125,
+      "voiceOffsetMs": 4075
+    },
+    {
+      "assetId": "GamePlay7.Trail11_BigCanvas",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay7/Trail11_BigCanvas.m4a",
+      "sha256": "28185c08b7efe13fdb9e67513568201505b53a418849b47caca70d20f02326dc",
+      "durationMs": 3350,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 150,
+      "voiceOffsetMs": 3350
+    },
+    {
+      "assetId": "GamePlay7.Trail12_Praise_1",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay7/Trail12_Praise_1.m4a",
+      "sha256": "30886be38a85467ea08d5f18a56c67033c35e555f71c47f69ff0c56bfcc51f53",
+      "durationMs": 2816,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 133,
+      "voiceOffsetMs": 2694
+    },
+    {
+      "assetId": "GamePlay7.Trail13_Praise_2",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay7/Trail13_Praise_2.m4a",
+      "sha256": "ae8fa48c89035a01f5b8500301d4e544dce6e63a02edae5354bd38c4b3504622",
+      "durationMs": 2432,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 76,
+      "voiceOffsetMs": 2432
+    },
+    {
+      "assetId": "GamePlay7.Trail14_FromRight",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay7/Trail14_FromRight.m4a",
+      "sha256": "bac13c016000b1ff840d8689440831c4757ead71d2a131e67b66662277706572",
+      "durationMs": 2454,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 131,
+      "voiceOffsetMs": 2454
+    },
+    {
+      "assetId": "GamePlay7.Trail15_Finish",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay7/Trail15_Finish.m4a",
+      "sha256": "5c7b2e71ee5383d073a2a2cd040ab4e854a09cf65df61bc73cb67da8bd332e10",
+      "durationMs": 2006,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 193,
+      "voiceOffsetMs": 2006
+    },
+    {
+      "assetId": "GamePlay7.Trail16_NotThis",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay7/Trail16_NotThis.m4a",
+      "sha256": "fda97b340f74dbd4b1645fced0dbb9de4df78cad390d77c494e0a81765addfef",
+      "durationMs": 2091,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 167,
+      "voiceOffsetMs": 2026
+    },
+    {
+      "assetId": "GamePlay7.Trail17_Hint",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay7/Trail17_Hint.m4a",
+      "sha256": "3857ab0eef2e2895198a0f7eccf29b09d7d4635ec503d37846041c7b605b42d3",
+      "durationMs": 1814,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 0,
+      "voiceOffsetMs": 1814
+    },
+    {
+      "assetId": "GamePlay7.Trail18_Found",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay7/Trail18_Found.m4a",
+      "sha256": "14ca747787bf0eb9543e9d59290a101692bf40bb142f996e81d1513540ed90ba",
+      "durationMs": 2710,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 115,
+      "voiceOffsetMs": 2603
+    },
+    {
+      "assetId": "GamePlay7.Trail19_Painted",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay7/Trail19_Painted.m4a",
+      "sha256": "4028c7c60dbe1dca8f5a33ec1562db0b0cc5f3089ce70781ebf9ef3a8decf790",
+      "durationMs": 2603,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 80,
+      "voiceOffsetMs": 2603
+    },
+    {
+      "assetId": "GamePlay7.Trail20_Champion",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay7/Trail20_Champion.m4a",
+      "sha256": "44517e97417b79d98a853f86da0681e27c621af9a318a531f668fe817beeed62",
+      "durationMs": 3648,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 171,
+      "voiceOffsetMs": 3522
+    },
+    {
+      "assetId": "GamePlay7.Trail21_Goodbye",
+      "type": "voice",
+      "locale": "ar",
+      "path": "assets/GamePlay7/Trail21_Goodbye.m4a",
+      "sha256": "fa43177bc750531d68eeea85416692b24ec7c9d8f797318cd69523159cabbfd8",
+      "durationMs": 2816,
+      "approvalStatus": "owned",
+      "voiceOnsetMs": 149,
+      "voiceOffsetMs": 2816
+    }
+  ]
+}

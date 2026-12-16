@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Official icon tile (PDF page 1). -->
+    <color name="brand_icon_tile">#F7E8DC</color>
+    <!-- Launch window: the splash's night sky (NabilColors.pageBg2). -->
+    <color name="splash_night">#150C33</color>
+</resources>

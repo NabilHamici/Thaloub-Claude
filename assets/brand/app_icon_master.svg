@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Official Osratouna Al-Fatha app icon — docs/Osratouna_Fatha_Bible_v2.pdf, page 1.
+     Geometry and colours copied from the PDF's page-1 vector content stream.
+     Tile: rounded square, corner radius 34/105 of the side.
+     Fox: authored in a 128-unit box; that box is 0.508 of the tile side,
+     centred on the drawing centre (64,60). Bitmaps: tool/generate_brand_icons.swift. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <rect width="1024" height="1024" rx="331.58" ry="331.58" fill="#F7E8DC"/>
+  <g transform="translate(512 512) scale(4.0640) translate(-64 -60)">
+    <path fill="#BF5629" d="M20 44L30 6L58 34Z M108 44L98 6L70 34Z"/>
+    <path fill="#E07C3C" d="M64 24C96 24 112 50 112 74C112 100 92 114 64 114C36 114 16 100 16 74C16 50 32 24 64 24Z"/>
+    <path fill="#FBEFE2" d="M64 58C84 58 96 72 96 86C96 104 80 112 64 112C48 112 32 104 32 86C32 72 44 58 64 58Z"/>
+    <circle cx="48" cy="64" r="6" fill="#3A2E26"/>
+    <circle cx="80" cy="64" r="6" fill="#3A2E26"/>
+    <ellipse cx="64" cy="79" rx="6" ry="5" fill="#3A2E26"/>
+  </g>
+</svg>

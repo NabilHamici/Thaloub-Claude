@@ -1,0 +1,359 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Osratouna Home</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap">
+<style>
+/* Layout: fixed 1280x720 landscape stage scaled to fit. Thaloob column on the left (end side in RTL),
+   adventure carousel on the right, one floating CTA pill under the cards. Single deliberate look: twilight painting studio. */
+:root{
+  --night:#1B1040; --dusk:#2E1A6B; --violet:#4A2A9E; --glow:#8B5CF6;
+  --ink:#2A1B54; --paper:#FFF8EC; --gold:#FFC93C; --cta1:#FFB52E; --cta2:#FF7A18; --ctaEdge:#C4560B;
+  --ra:#7B3FE4; --sa:#13A777; --ma:#F5871F;
+  --font:'Cairo','Segoe UI','Noto Sans Arabic',system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--night);color:#fff;font-family:var(--font);overflow:hidden;
+  background:radial-gradient(120% 90% at 70% 10%,#3A2290 0%,#241353 45%,#150C33 100%)}
+#viewport{position:fixed;inset:0;display:grid;place-items:center}
+#stage{position:relative;width:1280px;height:720px;flex:none;transform-origin:center center;overflow:hidden;
+  border-radius:0;direction:rtl;background:radial-gradient(90% 80% at 72% 8%,#4B2BB4 0%,#2E1A6B 42%,#190E3D 100%)}
+button{font-family:inherit;border:0;cursor:pointer;color:inherit}
+button:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+
+/* ---------- world ---------- */
+#world{position:absolute;inset:0;pointer-events:none}
+.orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55}
+.o1{width:520px;height:520px;right:120px;top:-160px;background:#7C4DFF}
+.o2{width:420px;height:420px;left:-100px;bottom:-60px;background:#FF7A18;opacity:.28}
+.o3{width:360px;height:360px;right:-80px;bottom:60px;background:#13A777;opacity:.22}
+.star{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.7;animation:tw 3.2s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:.95;transform:scale(1.2)}}
+.ghost{position:absolute;font-weight:900;opacity:.07;color:#fff;animation:drift 14s ease-in-out infinite alternate;user-select:none}
+@keyframes drift{from{transform:translateY(0) rotate(-6deg)}to{transform:translateY(-26px) rotate(6deg)}}
+.hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:230px}
+
+/* ---------- top bar ---------- */
+#top{position:absolute;inset:22px 44px auto 44px;height:80px;display:flex;align-items:center;justify-content:space-between;z-index:5}
+.avatar{width:76px;height:76px;border-radius:50%;background:linear-gradient(160deg,#FFE9C2,#FFC27A);border:4px solid #fff;box-shadow:0 8px 20px rgba(10,5,40,.45);overflow:hidden;padding:0;transition:transform .18s}
+.avatar:active{transform:scale(.92)}
+.avatar svg{width:100%;height:100%;display:block}
+.logo{position:absolute;left:50%;top:6px;transform:translateX(-50%);text-align:center;line-height:1;pointer-events:none}
+.logo b{display:block;font-size:56px;font-weight:900;letter-spacing:0;color:#fff;
+  text-shadow:0 4px 0 #6D3FD0,0 8px 0 #4A2A9E,0 14px 24px rgba(10,5,40,.55);padding-top:2px}
+.logo i{position:absolute;right:-30px;top:2px;width:26px;height:34px;filter:drop-shadow(0 3px 0 #C4560B)}
+.chips{display:flex;gap:14px;align-items:center}
+.pill{height:62px;padding:0 22px 0 26px;border-radius:31px;display:flex;align-items:center;gap:12px;font-weight:900;font-size:30px;
+  background:linear-gradient(180deg,#FFC24A,#FF9A1F);color:#4A2300;box-shadow:0 6px 0 #C4560B,0 14px 24px rgba(10,5,40,.4);font-variant-numeric:tabular-nums}
+.pill svg{width:36px;height:36px;filter:drop-shadow(0 2px 0 #B87400)}
+.round{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);
+  border:2px solid rgba(255,255,255,.28);backdrop-filter:blur(8px);box-shadow:0 8px 20px rgba(10,5,40,.35);transition:transform .15s,background .2s}
+.round:hover{background:rgba(255,255,255,.2)}
+.round:active{transform:scale(.9)}
+.round svg{width:30px;height:30px}
+
+/* ---------- section head ---------- */
+#head{position:absolute;right:56px;top:128px;z-index:4;display:flex;align-items:baseline;gap:16px}
+#head h1{margin:0;font-size:38px;font-weight:900;text-shadow:0 3px 0 rgba(10,5,40,.35)}
+#head span{font-size:20px;font-weight:700;color:#C9B8FF}
+
+/* ---------- carousel ---------- */
+#rail{position:absolute;right:0;left:372px;top:168px;height:372px;z-index:4;overflow-x:auto;overflow-y:hidden;direction:rtl;
+  display:flex;gap:24px;padding:18px 56px 30px 40px;scroll-snap-type:x proximity;scrollbar-width:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 70px);mask-image:linear-gradient(90deg,transparent 0,#000 70px)}
+#rail::-webkit-scrollbar{display:none}
+.card{position:relative;flex:none;width:256px;height:320px;border-radius:38px;overflow:hidden;scroll-snap-align:start;padding:0;text-align:right;
+  box-shadow:0 22px 34px -10px rgba(8,4,32,.65),0 0 0 4px rgba(255,255,255,.9) inset;transition:transform .35s cubic-bezier(.2,1.4,.4,1),box-shadow .3s;background:#fff}
+.card::before{content:"";position:absolute;inset:0;border-radius:38px;box-shadow:inset 0 0 0 5px #fff;z-index:3;pointer-events:none}
+.card svg.art{position:absolute;inset:0;width:100%;height:100%;display:block}
+.card:hover{transform:translateY(-8px) scale(1.02)}
+.card:active{transform:scale(.96)}
+.tab{position:absolute;bottom:0;right:0;z-index:4;background:var(--paper);color:var(--ink);padding:10px 22px 12px 34px;
+  border-radius:30px 0 0 0;font-weight:900;font-size:34px;line-height:1.7;box-shadow:-6px -6px 14px rgba(40,20,90,.12)}
+.tag{position:absolute;top:16px;left:16px;z-index:4;background:linear-gradient(180deg,#8B5CF6,#5B2FD0);color:#fff;font-weight:900;font-size:20px;
+  padding:5px 18px 7px;border-radius:20px;box-shadow:0 4px 0 #3A1C99}
+.lock{position:absolute;top:16px;left:16px;z-index:4;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(22,10,60,.78);border:3px solid rgba(255,255,255,.55);backdrop-filter:blur(4px)}
+.lock svg{width:28px;height:28px}
+.card.locked{filter:saturate(.55) brightness(.82)}
+.card.locked .tab{background:#E4DAF7;color:#6A5A9A}
+.card.open{animation:glow 2.6s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 22px 34px -10px rgba(8,4,32,.65),0 0 0 0 rgba(255,201,60,.0),0 0 30px 2px rgba(255,201,60,.35)}
+  50%{box-shadow:0 22px 34px -10px rgba(8,4,32,.65),0 0 0 8px rgba(255,201,60,.35),0 0 60px 8px rgba(255,201,60,.55)}}
+.card.wob{animation:wob .5s}
+@keyframes wob{0%,100%{transform:rotate(0)}20%{transform:rotate(-3deg) translateX(6px)}45%{transform:rotate(3deg) translateX(-6px)}70%{transform:rotate(-1.5deg)}}
+.stars3{position:absolute;top:18px;left:0;right:0;display:flex;justify-content:center;gap:6px;z-index:4}
+.stars3 svg{width:34px;height:34px;filter:drop-shadow(0 3px 0 rgba(40,20,90,.35))}
+.stars3 svg:nth-child(2){transform:translateY(-8px)}
+
+/* ---------- CTA pill ---------- */
+#dock{position:absolute;left:372px;right:0;bottom:44px;display:flex;justify-content:center;z-index:6;padding-right:0}
+#dockpill{display:flex;align-items:center;gap:26px;padding:14px 22px;border-radius:64px;
+  background:linear-gradient(180deg,rgba(94,58,200,.85),rgba(58,30,140,.92));border:2px solid rgba(255,255,255,.18);
+  box-shadow:0 18px 40px rgba(8,4,32,.55),inset 0 2px 0 rgba(255,255,255,.18);backdrop-filter:blur(10px)}
+#cta{position:relative;height:92px;min-width:360px;padding:0 54px;border-radius:46px;font-size:44px;font-weight:900;color:#fff;
+  background:linear-gradient(180deg,var(--cta1),var(--cta2));box-shadow:0 8px 0 var(--ctaEdge),0 18px 26px rgba(120,40,0,.45),inset 0 3px 0 rgba(255,255,255,.55);
+  text-shadow:0 3px 0 rgba(150,60,0,.55);transition:transform .12s,box-shadow .12s;animation:pulse 2s ease-in-out infinite;overflow:hidden;line-height:1.7}
+#cta::after{content:"";position:absolute;top:0;bottom:0;width:90px;left:-140px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);animation:sheen 3.6s ease-in-out infinite}
+@keyframes sheen{0%,55%{left:-140px}100%{left:110%}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+#cta:active{transform:translateY(6px) scale(.98);box-shadow:0 2px 0 var(--ctaEdge),0 8px 14px rgba(120,40,0,.4),inset 0 3px 0 rgba(255,255,255,.5);animation:none}
+
+/* ---------- Thaloob ---------- */
+#pool{position:absolute;left:12px;bottom:18px;width:360px;height:120px;z-index:2;pointer-events:none}
+#thaloob{position:absolute;left:14px;bottom:30px;width:350px;height:420px;z-index:3;cursor:pointer;touch-action:manipulation}
+#fox{width:100%;height:100%;overflow:visible;display:block}
+#fox .stroke{stroke:#5B2A12;stroke-width:4;stroke-linejoin:round}
+#fox .shadow{fill:rgba(10,5,40,.35)}
+#fox .brush{display:none}
+#fox #wrap{transform-origin:150px 350px;animation:breathe 3.4s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.014,.985)}}
+#fox #tail{transform-origin:140px 300px;animation:wag 2.4s ease-in-out infinite}
+@keyframes wag{0%,100%{transform:rotate(0)}50%{transform:rotate(-7deg)}}
+#fox #earL{transform-origin:105px 100px;animation:ear 5s ease-in-out infinite}
+#fox #earR{transform-origin:195px 100px;animation:ear 5s ease-in-out 1.2s infinite}
+@keyframes ear{0%,90%,100%{transform:rotate(0)}94%{transform:rotate(-6deg)}97%{transform:rotate(3deg)}}
+#fox #eyes{transform-box:fill-box;transform-origin:50% 50%;animation:blink 4.6s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+#fox #head{transform-origin:150px 200px;transition:transform .25s}
+#fox #pupils{transition:transform .12s}
+#fox #eyesHappy,#fox #mOpen,#fox #mHmm{opacity:0}
+#fox #armB{transform-origin:200px 244px;animation:wave 1.5s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:rotate(-128deg)}50%{transform:rotate(-158deg)}}
+#fox #sparkF{animation:tw 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+#fox.giggle #wrap{animation:gig .6s ease-in-out}
+@keyframes gig{0%,100%{transform:translateY(0) rotate(0)}20%{transform:translateY(-26px) rotate(-3deg)}45%{transform:translateY(0) scale(1.04,.94)}65%{transform:translateY(-14px) rotate(3deg)}85%{transform:translateY(0)}}
+#fox.giggle #eyes{opacity:0}#fox.giggle #eyesHappy{opacity:1}
+#fox.giggle #mSmile{opacity:0}#fox.giggle #mOpen{opacity:1}
+#fox.hmm #head{transform:rotate(-7deg)}#fox.hmm #mSmile{opacity:0}#fox.hmm #mHmm{opacity:1}
+
+#say{position:absolute;left:176px;top:196px;z-index:6;max-width:230px;background:#fff;color:var(--ink);font-weight:900;font-size:32px;line-height:1.5;
+  padding:12px 28px 16px;border-radius:30px;box-shadow:0 10px 0 rgba(40,20,90,.18),0 16px 28px rgba(8,4,32,.35);
+  transform-origin:12% 100%;animation:pop .5s cubic-bezier(.2,1.6,.4,1) both;text-align:center}
+#say::after{content:"";position:absolute;bottom:-18px;left:34px;width:30px;height:30px;background:#fff;transform:rotate(45deg) skew(8deg,8deg);border-radius:0 0 8px 0}
+@keyframes pop{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+
+/* ---------- transition ---------- */
+#iris{position:absolute;inset:0;z-index:20;pointer-events:none;background:#FFB52E;clip-path:circle(0 at 50% 50%);display:grid;place-items:center}
+#iris.go{animation:iris 1.5s cubic-bezier(.6,0,.3,1) both}
+@keyframes iris{0%{clip-path:circle(0 at var(--x) var(--y))}40%,70%{clip-path:circle(1200px at var(--x) var(--y))}100%{clip-path:circle(0 at 50% 50%)}}
+#irisTxt{font-size:46px;font-weight:900;color:#4A2300;text-align:center;line-height:1.5;opacity:0}
+#iris.go #irisTxt{animation:irisT 1.5s both}
+@keyframes irisT{0%,35%{opacity:0}45%,65%{opacity:1}75%,100%{opacity:0}}
+#irisTxt small{display:block;font-size:24px;font-weight:700;opacity:.8}
+
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
+</style>
+<div id="viewport"><div id="stage">
+
+<div id="world">
+  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+  <div id="stars"></div>
+  <div class="ghost" style="right:520px;top:300px;font-size:150px;color:#7B3FE4;opacity:.12">ر</div>
+  <div class="ghost" style="right:140px;top:560px;font-size:120px;color:#13A777;opacity:.1;animation-delay:-5s">س</div>
+  <div class="ghost" style="left:420px;top:80px;font-size:130px;color:#F5871F;opacity:.1;animation-delay:-9s">م</div>
+  <svg class="hills" viewBox="0 0 1280 230" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 120 C180 40 340 70 520 110 C700 150 860 60 1060 80 C1160 90 1230 110 1280 100 V230 H0Z" fill="#26145E"/>
+    <path d="M0 170 C220 110 380 150 560 170 C760 192 940 120 1130 140 C1200 148 1250 160 1280 156 V230 H0Z" fill="#1E0F4E"/>
+    <path d="M0 205 C200 180 420 210 640 200 C860 190 1060 176 1280 196 V230 H0Z" fill="#170B3D"/>
+  </svg>
+</div>
+
+<header id="top">
+  <button class="avatar" id="avatar" aria-label="الملف الشخصي">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M14 30 L22 4 L44 22Z" fill="#F7803A" stroke="#5B2A12" stroke-width="3" stroke-linejoin="round"/><path d="M86 30 L78 4 L56 22Z" fill="#F7803A" stroke="#5B2A12" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M50 18 C84 18 94 44 92 60 C90 82 72 94 50 94 C28 94 10 82 8 60 C6 44 16 18 50 18Z" fill="#F7803A" stroke="#5B2A12" stroke-width="3"/>
+      <path d="M9 58 C24 60 36 72 50 72 C64 72 76 60 91 58 C88 82 72 94 50 94 C28 94 12 82 9 58Z" fill="#FFF6E6"/>
+      <ellipse cx="36" cy="50" rx="9" ry="11" fill="#fff" stroke="#5B2A12" stroke-width="2"/><ellipse cx="64" cy="50" rx="9" ry="11" fill="#fff" stroke="#5B2A12" stroke-width="2"/>
+      <circle cx="37" cy="52" r="6" fill="#2B1A14"/><circle cx="63" cy="52" r="6" fill="#2B1A14"/><circle cx="35" cy="49" r="2" fill="#fff"/><circle cx="61" cy="49" r="2" fill="#fff"/>
+      <path d="M44 66 Q50 62 56 66 Q54 72 50 73 Q46 72 44 66Z" fill="#2B1A14"/><path d="M42 78 Q50 86 58 78" stroke="#2B1A14" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+  </button>
+  <div class="logo"><b>أُسْرَتُنا</b></div>
+  <div class="chips">
+    <div class="pill" aria-label="النجوم"><span id="starCount">٠</span>
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2l5.6 12 13 1.6-9.6 8.9 2.6 12.9L20 30.8 8.4 37.4 11 24.5 1.4 15.6l13-1.6z" fill="#FFF3B0" stroke="#B87400" stroke-width="2.5" stroke-linejoin="round"/></svg></div>
+    <button class="round" id="parent" aria-label="للأهل"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="5"/><path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M25.2 6.8l-2.8 2.8M9.6 22.4l-2.8 2.8"/></svg></button>
+  </div>
+</header>
+
+<div id="head"><h1>مُغامَراتُ الفَتْحَة</h1><span>حَرْفٌ، ثُمَّ كَلِمَة</span></div>
+
+<div id="rail" role="list" aria-label="مغامرات الفتحة">
+
+  <i style="flex:none;width:30px" aria-hidden="true"></i>
+  <button class="card open" id="card1" role="listitem" data-open="1" aria-label="رَسَمَ، مفتوحة">
+    <span class="tag">جَديد</span>
+    <svg class="art" viewBox="0 0 256 320" aria-hidden="true">
+      <defs>
+        <linearGradient id="c1sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#52C8FF"/><stop offset=".62" stop-color="#B8EEFF"/><stop offset="1" stop-color="#FFF1C9"/></linearGradient>
+        <radialGradient id="bR" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#B38AFF"/><stop offset="1" stop-color="#6B2FD6"/></radialGradient>
+        <radialGradient id="bS" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#58E6B2"/><stop offset="1" stop-color="#0E8F62"/></radialGradient>
+        <radialGradient id="bM" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FFC27A"/><stop offset="1" stop-color="#E56F0C"/></radialGradient>
+      </defs>
+      <rect width="256" height="320" fill="url(#c1sky)"/>
+      <circle cx="214" cy="50" r="52" fill="#FFF7C2" opacity=".7"/><circle cx="214" cy="50" r="30" fill="#FFE066"/>
+      <ellipse cx="48" cy="58" rx="36" ry="13" fill="#fff" opacity=".85"/><ellipse cx="72" cy="50" rx="26" ry="14" fill="#fff" opacity=".85"/>
+      <path d="M0 238 C50 200 110 214 160 232 C200 246 230 232 256 222 V320 H0Z" fill="#5ED38F"/>
+      <path d="M0 270 C70 250 150 276 256 258 V320 H0Z" fill="#35B56E"/>
+      <!-- easel -->
+      <g stroke="#7A4A1E" stroke-width="9" stroke-linecap="round"><path d="M92 196 L66 286"/><path d="M164 196 L190 286"/><path d="M128 190 L128 292"/></g>
+      <g transform="rotate(-4 128 138)">
+        <rect x="52" y="64" width="152" height="130" rx="10" fill="#fff" stroke="#8A5A28" stroke-width="7"/>
+        <rect x="62" y="74" width="132" height="110" rx="4" fill="#E9F8FF"/>
+        <circle cx="156" cy="104" r="16" fill="#FFD84D"/>
+        <path d="M62 160 C92 128 118 150 140 142 C164 134 180 140 194 150 V184 H62Z" fill="#43C987"/>
+        <path d="M62 174 C100 160 140 182 194 168 V184 H62Z" fill="#7B3FE4" opacity=".85"/>
+        <path d="M70 112 q18 -16 36 0" stroke="#F5871F" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="1 0"/>
+      </g>
+      <!-- bubbles -->
+      <g font-family="Cairo,sans-serif" font-weight="900" font-size="46" fill="#fff" text-anchor="middle">
+        <g><circle cx="52" cy="110" r="36" fill="url(#bR)" stroke="#fff" stroke-width="4"/><ellipse cx="40" cy="95" rx="9" ry="5" fill="#fff" opacity=".55" transform="rotate(-30 40 95)"/><text x="52" y="128" style="paint-order:stroke" stroke="#4B1FA8" stroke-width="2">رَ</text></g>
+        <g><circle cx="206" cy="150" r="38" fill="url(#bS)" stroke="#fff" stroke-width="4"/><ellipse cx="193" cy="134" rx="9" ry="5" fill="#fff" opacity=".55" transform="rotate(-30 193 134)"/><text x="206" y="169" stroke="#0B6B49" stroke-width="2" style="paint-order:stroke">سَ</text></g>
+        <g><circle cx="128" cy="40" r="30" fill="url(#bM)" stroke="#fff" stroke-width="4"/><ellipse cx="118" cy="28" rx="7" ry="4" fill="#fff" opacity=".55" transform="rotate(-30 118 28)"/><text x="128" y="55" font-size="38" stroke="#B04F00" stroke-width="2" style="paint-order:stroke">مَ</text></g>
+      </g>
+      <!-- brush + splash -->
+      <g transform="rotate(-32 40 262)"><rect x="14" y="256" width="62" height="11" rx="5" fill="#9A6A32" stroke="#6B4520" stroke-width="2"/><path d="M76 255 q24 5.5 0 12z" fill="#7B3FE4" stroke="#4B1FA8" stroke-width="2"/></g>
+      <circle cx="102" cy="258" r="6" fill="#7B3FE4"/><circle cx="116" cy="270" r="4" fill="#13A777"/><circle cx="94" cy="274" r="3.5" fill="#F5871F"/>
+      <g fill="#FFE27A" stroke="#E0A800" stroke-width="1.5"><path d="M232 110l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path d="M20 186l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g>
+    </svg>
+    <span class="tab">رَسَمَ</span>
+  </button>
+
+  <div id="lockedCards" style="display:contents"></div>
+</div>
+
+<div id="pool"><svg viewBox="0 0 360 120" width="360" height="120" aria-hidden="true">
+  <defs><radialGradient id="pg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE9A8" stop-opacity=".95"/><stop offset=".6" stop-color="#FFB52E" stop-opacity=".35"/><stop offset="1" stop-color="#FFB52E" stop-opacity="0"/></radialGradient></defs>
+  <ellipse cx="180" cy="86" rx="176" ry="34" fill="url(#pg)"/>
+  <ellipse cx="180" cy="90" rx="128" ry="22" fill="#3A1C99" opacity=".7"/>
+  <ellipse cx="180" cy="88" rx="128" ry="22" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>
+  <circle cx="86" cy="92" r="8" fill="#7B3FE4"/><circle cx="262" cy="94" r="7" fill="#13A777"/><circle cx="300" cy="84" r="5" fill="#F5871F"/><circle cx="52" cy="82" r="5" fill="#13A777"/></svg></div>
+
+<div id="thaloob" role="button" tabindex="0" aria-label="ثعلوب، اضغط عليه">
+<svg id="fox" viewBox="0 0 300 360" class="st-idle">
+<defs>
+ <radialGradient id="gFur" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#FFB574"/><stop offset=".55" stop-color="#F7803A"/><stop offset="1" stop-color="#DC5F1C"/></radialGradient>
+ <linearGradient id="gCream" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFCF4"/><stop offset="1" stop-color="#FFE6C4"/></linearGradient>
+ <linearGradient id="gScarf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE066"/><stop offset="1" stop-color="#FFB800"/></linearGradient>
+</defs>
+<ellipse class="shadow" cx="150" cy="352" rx="100" ry="11"/>
+<g id="wrap">
+ <g id="tail"><path class="stroke" d="M135 312 C60 334 6 292 12 226 C16 180 56 148 86 168 C70 190 78 214 100 236 C118 254 150 262 150 290Z" fill="url(#gFur)"/>
+  <path d="M12 226 C16 182 52 150 84 167 C68 176 58 190 50 206 C36 198 20 206 12 226Z" fill="#FFF6E6"/></g>
+ <ellipse cx="112" cy="340" rx="31" ry="17" fill="#7A3A1C"/><ellipse cx="188" cy="340" rx="31" ry="17" fill="#7A3A1C"/>
+ <path class="stroke" d="M92 250 C92 214 208 214 208 250 L215 322 C215 348 85 348 85 322Z" fill="url(#gFur)"/>
+ <ellipse cx="150" cy="292" rx="40" ry="48" fill="url(#gCream)"/>
+ <g id="armB"><path class="stroke" d="M186 240 C208 240 216 264 213 302 C211 320 188 320 187 302Z" fill="url(#gFur)"/><ellipse cx="200" cy="314" rx="14" ry="11" fill="#7A3A1C"/></g>
+ <g id="armA"><path class="stroke" d="M114 240 C92 240 84 264 87 302 C89 320 112 320 113 302Z" fill="url(#gFur)"/><ellipse cx="100" cy="314" rx="14" ry="11" fill="#7A3A1C"/>
+  <g class="brush"><rect x="95" y="306" width="9" height="62" rx="4" fill="#9A6A32" stroke="#6B4520" stroke-width="2"/><path class="tip" d="M93 366 q6 22 12 0z" stroke="#6B4520" stroke-width="2"/></g></g>
+ <path d="M96 212 C122 234 178 234 204 212 L208 238 C180 256 120 256 92 238Z" fill="url(#gScarf)" stroke="#C98A00" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M168 240 l24 36 l-17 7 l-15 -32z" fill="#FFB400" stroke="#C98A00" stroke-width="3" stroke-linejoin="round"/>
+ <g id="head">
+  <g id="earL"><path class="stroke" d="M72 108 C62 62 70 36 84 22 C106 38 126 62 136 88Z" fill="url(#gFur)"/><path d="M82 96 C78 68 82 54 88 44 C100 54 112 68 118 84Z" fill="#7A3A1C"/></g>
+  <g id="earR"><path class="stroke" d="M228 108 C238 62 230 36 216 22 C194 38 174 62 164 88Z" fill="url(#gFur)"/><path d="M218 96 C222 68 218 54 212 44 C200 54 188 68 182 84Z" fill="#7A3A1C"/></g>
+  <path class="stroke" d="M58 150 L32 160 L62 178Z" fill="url(#gFur)"/><path class="stroke" d="M242 150 L268 160 L238 178Z" fill="url(#gFur)"/>
+  <path class="stroke" d="M150 60 C218 60 248 100 248 140 C248 178 232 198 214 206 C190 216 110 216 86 206 C68 198 52 178 52 140 C52 100 82 60 150 60Z" fill="url(#gFur)"/>
+  <path d="M54 150 C72 152 98 172 122 174 C134 176 150 172 150 172 C150 172 166 176 178 174 C202 172 228 152 246 150 C244 182 232 198 214 206 C190 216 110 216 86 206 C68 198 56 182 54 150Z" fill="url(#gCream)"/>
+  <ellipse cx="82" cy="178" rx="16" ry="10" fill="#FF7F8F" opacity=".4"/><ellipse cx="218" cy="178" rx="16" ry="10" fill="#FF7F8F" opacity=".4"/>
+  <g id="eyes"><ellipse cx="112" cy="140" rx="25" ry="29" fill="#fff" stroke="#5B2A12" stroke-width="2.5"/><ellipse cx="188" cy="140" rx="25" ry="29" fill="#fff" stroke="#5B2A12" stroke-width="2.5"/>
+   <g id="pupils"><circle cx="114" cy="144" r="16" fill="#2B1A14"/><circle cx="186" cy="144" r="16" fill="#2B1A14"/><circle cx="108" cy="137" r="5.5" fill="#fff"/><circle cx="180" cy="137" r="5.5" fill="#fff"/><circle cx="119" cy="150" r="2.6" fill="#fff"/><circle cx="191" cy="150" r="2.6" fill="#fff"/></g></g>
+  <g id="eyesHappy" fill="none" stroke="#2B1A14" stroke-width="7" stroke-linecap="round"><path d="M90 146 Q112 116 134 146"/><path d="M166 146 Q188 116 210 146"/></g>
+  <g id="brows" fill="none" stroke="#B94A12" stroke-width="5" stroke-linecap="round"><path d="M92 102 Q112 94 130 102"/><path d="M170 102 Q188 94 208 102"/></g>
+  <path d="M139 172 Q150 164 161 172 Q158 184 150 186 Q142 184 139 172Z" fill="#2B1A14"/><ellipse cx="146" cy="172" rx="4" ry="2" fill="#fff" opacity=".6"/>
+  <path id="mSmile" d="M128 191 Q150 210 172 191" stroke="#2B1A14" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+  <g id="mOpen"><path d="M126 190 Q150 236 174 190Z" fill="#7A1F2A" stroke="#2B1A14" stroke-width="3.5" stroke-linejoin="round"/><ellipse cx="150" cy="213" rx="13" ry="7" fill="#FF7F8F"/></g>
+  <path id="mHmm" d="M134 198 Q142 192 150 198 Q158 204 166 197" stroke="#2B1A14" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+ </g>
+ <g id="sparkF" fill="#FFE27A" stroke="#E0A800" stroke-width="2"><path d="M40 90l5 12 12 5-12 5-5 12-5-12-12-5 12-5z"/><path d="M262 70l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/></g>
+</g></svg>
+</div>
+<div id="say" aria-live="polite"><span id="saytxt">هَيّا نَلْعَبْ!</span></div>
+
+<div id="dock"><div id="dockpill">
+  <button class="round" id="sound" aria-label="الصوت" aria-pressed="true"><svg id="sndIcon" viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h5l7-6v20l-7-6H5z" fill="#fff"/><path d="M22 11c2.6 2.6 2.6 7.4 0 10"/><path d="M26 7c4.6 4.6 4.6 13.4 0 18"/></svg></button>
+  <button id="cta">هَيّا نُكْمِل</button>
+  <button class="round" id="restart" aria-label="من البداية"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16a10 10 0 1 0 3-7.2"/><path d="M5 4v6h6"/></svg></button>
+</div></div>
+
+<div id="iris" aria-hidden="true"><div id="irisTxt"></div></div>
+</div></div>
+<script>
+(function(){
+  var stage=document.getElementById('stage');
+  function fit(){var s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform='scale('+s+')'}
+  addEventListener('resize',fit);fit();
+
+  // twinkling stars
+  var st=document.getElementById('stars'),h='';
+  for(var i=0;i<42;i++){var x=Math.random()*1280,y=Math.random()*380,d=Math.random()*3.2;
+    h+='<i class="star" style="left:'+x.toFixed(0)+'px;top:'+y.toFixed(0)+'px;animation-delay:-'+d.toFixed(2)+'s;'+(i%5==0?'width:9px;height:9px;':'')+'"></i>'}
+  st.innerHTML=h;
+
+  // locked cards
+  var L=[
+    {w:'مَسَكَ',a:'#7B4DE0',b:'#3A1C99',c:'#F5871F'},
+    {w:'دَفَعَ',a:'#E0559F',b:'#7A1F6B',c:'#FFC93C'},
+    {w:'وَقَفَ',a:'#1FB7A6',b:'#0E4F6E',c:'#7B3FE4'}];
+  var lh='';
+  L.forEach(function(k,i){
+    lh+='<button class="card locked" role="listitem" data-locked="1" aria-label="'+k.w+'، مقفلة">'+
+    '<svg class="art" viewBox="0 0 256 320" aria-hidden="true"><defs><linearGradient id="lg'+i+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+k.a+'"/><stop offset="1" stop-color="'+k.b+'"/></linearGradient></defs>'+
+    '<rect width="256" height="320" fill="url(#lg'+i+')"/>'+
+    '<circle cx="60" cy="70" r="46" fill="#fff" opacity=".12"/><circle cx="210" cy="130" r="58" fill="#fff" opacity=".1"/><circle cx="120" cy="40" r="22" fill="'+k.c+'" opacity=".5"/>'+
+    '<path d="M0 240 C60 206 120 226 176 238 C216 246 240 238 256 232 V320 H0Z" fill="#000" opacity=".22"/>'+
+    '<text x="128" y="168" text-anchor="middle" font-family="Cairo,sans-serif" font-weight="900" font-size="84" fill="#fff" opacity=".28">'+k.w+'</text></svg>'+
+    '<span class="lock"><svg viewBox="0 0 32 32" fill="none"><rect x="6" y="14" width="20" height="14" rx="4" fill="#FFC93C" stroke="#fff" stroke-width="2"/><path d="M10 14v-3a6 6 0 0 1 12 0v3" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="21" r="2.2" fill="#8A5A00"/></svg></span>'+
+    '<span class="tab">'+k.w+'</span></button>';
+  });
+  document.getElementById('lockedCards').innerHTML=lh;
+
+  // audio (tiny synth pops)
+  var ac=null,on=true;
+  function tone(f,d,type,v,slide){
+    if(!on)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    var o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=type||'sine';o.frequency.setValueAtTime(f,t);
+    if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);g.gain.setValueAtTime(v||.15,t);g.gain.exponentialRampToValueAtTime(.001,t+d);
+    o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
+  function pop(){tone(520,.12,'sine',.18,980)}
+  function giggleS(){tone(700,.1,'triangle',.14,1100);setTimeout(function(){tone(880,.12,'triangle',.14,1300)},110)}
+  function nope(){tone(300,.18,'sine',.14,220)}
+  function go(){[523,659,784,1047].forEach(function(f,i){setTimeout(function(){tone(f,.16,'triangle',.16)},i*90)})}
+
+  // Thaloob
+  var fox=document.getElementById('fox'),say=document.getElementById('saytxt'),bub=document.getElementById('say'),
+      pupils=document.getElementById('pupils'),th=document.getElementById('thaloob'),tm=null;
+  function speak(t,cls,ms){
+    say.textContent=t;bub.style.animation='none';void bub.offsetWidth;bub.style.animation='';
+    fox.classList.remove('giggle','hmm');if(cls){void fox.offsetWidth;fox.classList.add(cls)}
+    clearTimeout(tm);tm=setTimeout(function(){fox.classList.remove('giggle','hmm');say.textContent='هَيّا نَلْعَبْ!';bub.style.animation='none';void bub.offsetWidth;bub.style.animation=''},ms||1800)}
+  th.addEventListener('click',function(){giggleS();speak('هِيهِي!','giggle',1400)});
+  th.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();th.click()}});
+  addEventListener('pointermove',function(e){
+    var r=th.getBoundingClientRect(),cx=r.left+r.width*.5,cy=r.top+r.height*.4,
+        dx=e.clientX-cx,dy=e.clientY-cy,d=Math.hypot(dx,dy)||1,m=Math.min(1,d/400)*7*(r.width/350);
+    pupils.style.transform='translate('+(dx/d*m).toFixed(1)+'px,'+(dy/d*m*.8).toFixed(1)+'px)'});
+
+  // cards + CTA
+  var iris=document.getElementById('iris'),it=document.getElementById('irisTxt'),busy=false;
+  function launch(el,x,y){
+    if(busy)return;busy=true;pop();go();
+    var r=el.getBoundingClientRect(),sr=stage.getBoundingClientRect(),s=sr.width/1280;
+    iris.style.setProperty('--x',((r.left+r.width/2-sr.left)/s)+'px');iris.style.setProperty('--y',((r.top+r.height/2-sr.top)/s)+'px');
+    it.innerHTML='رَسَمَ<small>(next screen: Mission opens here)</small>';
+    iris.classList.remove('go');void iris.offsetWidth;iris.classList.add('go');
+    setTimeout(function(){iris.classList.remove('go');busy=false},1550)}
+  document.getElementById('cta').addEventListener('click',function(e){launch(e.currentTarget)});
+  document.getElementById('card1').addEventListener('click',function(e){launch(e.currentTarget)});
+  document.querySelectorAll('[data-locked]').forEach(function(c){c.addEventListener('click',function(){
+    nope();c.classList.remove('wob');void c.offsetWidth;c.classList.add('wob');speak('قَريبًا!','hmm',1700);setTimeout(function(){c.classList.remove('wob')},520)})});
+  document.getElementById('sound').addEventListener('click',function(e){
+    on=!on;e.currentTarget.setAttribute('aria-pressed',on);
+    document.getElementById('sndIcon').style.opacity=on?1:.4;if(on)pop()});
+  document.getElementById('restart').addEventListener('click',function(){pop();document.getElementById('rail').scrollTo({left:0,behavior:'smooth'});speak('هَيّا نَلْعَبْ!','giggle',1200)});
+  document.getElementById('parent').addEventListener('click',function(){nope();speak('للأهل فقط','hmm',1500)});
+  document.getElementById('avatar').addEventListener('click',function(){pop();speak('أهلًا!','giggle',1300)});
+})();
+</script>
+
+</body></html>

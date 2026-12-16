@@ -1,0 +1,934 @@
+import 'dart:math' as math;
+import 'dart:ui';
+
+import 'package:flutter/painting.dart' show TextPainter, TextSpan;
+
+import '../join/join_art.dart' show JoinArt;
+import '../ma_common/ma_art.dart';
+import '../paint/paint_art.dart' show PaintArt;
+import '../paint/paint_voice.dart';
+
+/// Where everything sits (world px; height 720, width follows the screen).
+///
+/// The Reading Hill rises on the left; its summit holds the Book Tree and
+/// the great blank canvas. Thaloub stands in the meadow on the right; the
+/// word floats between them; stepping stones climb the hill (he hops up them
+/// for the finale, right to left as Arabic reads).
+class TrailLayout {
+  TrailLayout(this.w, this.h, {this.left = 0, this.right = 0});
+  final double w, h, left, right;
+
+  static const double floor = 612;
+  static const double replayR = 46;
+
+  double get usable => w - left - right;
+  double get x0 => left;
+  double fx(double f) => x0 + usable * f;
+
+  /// Thaloub's spot in the meadow.
+  double get thaloubX => fx(.86);
+
+  /// The summit (a gentle plateau) and its ground line.
+  double get summitY => 412;
+  double get summitL => fx(.02);
+  double get summitR => math.max(fx(.37), canvas.right + 176);
+
+  /// Hill surface height at x (the meadow beyond its foot).
+  double groundAt(double x) {
+    final double foot = math.max(fx(.58), summitR + 120);
+    if (x >= foot) {
+      return floor;
+    }
+    if (x >= summitR) {
+      final double u = (x - summitR) / (foot - summitR);
+      return summitY + (floor - summitY) * (u * u * (3 - 2 * u));
+    }
+    if (x >= summitL) {
+      return summitY;
+    }
+    final double u = ((summitL - x) / math.max(1, summitL - x0 + 40)).clamp(0.0, 1.0);
+    return summitY + 70 * u * u;
+  }
+
+  /// The stepping stones up the hill (top centres), 0 at its foot.
+  List<Offset> get stones => <Offset>[
+        for (int i = 0; i < 6; i++)
+          () {
+            final double foot = math.max(fx(.58), summitR + 120);
+            final double x = foot - 30 - i * (foot - 30 - summitR - 10) / 5.6;
+            return Offset(x, groundAt(x) - 4);
+          }(),
+      ];
+
+  /// Where Thaloub stands on the summit at the end (beside the canvas).
+  Offset get summitStand => Offset(canvas.right + 124, summitY);
+
+  /// The great canvas on its easel (the painting area).
+  Rect get canvas {
+    final double cw = (usable * .24).clamp(220.0, 340.0);
+    final double ch = cw * .74;
+    return Rect.fromCenter(center: Offset(x0 + 30 + cw / 2 + usable * .03, summitY - 46 - ch / 2), width: cw, height: ch);
+  }
+
+  /// The reading word (rounds 1–3).
+  Offset get wordCentre => Offset(fx(.63), 245);
+  double get wordSize => (usable * .1).clamp(108.0, 150.0);
+
+  /// Word cards for round 4 (index 0 on the right).
+  List<Offset> cards(int n) {
+    final double gap = math.min(225, usable * .16);
+    final Offset c = Offset(fx(.57), 262);
+    return <Offset>[for (int i = 0; i < n; i++) Offset(c.dx + ((n - 1) / 2 - i) * gap, c.dy)];
+  }
+
+  Size get cardSize {
+    final double cw = math.min(210, usable * .15);
+    return Size(cw, cw * .62);
+  }
+
+  Offset get replay => Offset(x0 + usable - 74, 86);
+  Offset get stars => Offset(fx(.63), 58);
+
+  /// The three standing sound stones in the meadow (رَ, سَ, مَ, right to
+  /// left).
+  List<Offset> get soundStones => <Offset>[for (int i = 0; i < 3; i++) Offset(fx(.76 - i * .06), floor - 30 - (i == 1 ? 8 : 0))];
+
+  /// The lily pond at the bottom of the meadow.
+  Rect get pond => Rect.fromCenter(center: Offset(fx(.6), h - 22), width: usable * .26, height: 64);
+}
+
+/// Letter boxes of a word laid out at [centre] (world coords), letter 0 on
+/// the right as read.
+class WordGeom {
+  WordGeom(this.letters, this.centre, this.fs) {
+    final TextPainter tp = JoinArt.word(letters, fs);
+    size = Size(tp.width, tp.height);
+    final Offset o = centre - Offset(tp.width / 2, tp.height / 2);
+    boxes = <Rect>[for (final Rect b in JoinArt.letterBoxes(letters, fs)) b.shift(o)];
+  }
+  final List<PaintLetter> letters;
+  final Offset centre;
+  final double fs;
+  late final Size size;
+  late final List<Rect> boxes;
+
+  Rect get bounds => Rect.fromCenter(center: centre, width: size.width, height: size.height);
+
+  /// The touch band around the word (generous for small fingers).
+  Rect get band => bounds.inflate(fs * .45);
+
+  /// The letter whose column contains x (−1 = none).
+  int letterAtX(double x) {
+    for (int i = 0; i < boxes.length; i++) {
+      if (x >= boxes[i].left - 6 && x <= boxes[i].right + 6) {
+        return i;
+      }
+    }
+    return -1;
+  }
+}
+
+abstract final class TrailArt {
+  static double _h(int i) {
+    final double v = math.sin(i * 127.1 + 311.7) * 43758.5453;
+    return v - v.floorToDouble();
+  }
+
+  // =========================================================== the world
+
+  static final Map<String, Picture> _cache = <String, Picture>{};
+
+  static Picture _pic(String name, TrailLayout L, void Function(Canvas c) draw) {
+    final String k = '$name|${L.w.toStringAsFixed(1)}|${L.h.toStringAsFixed(1)}|${L.left.toStringAsFixed(1)}|${L.right.toStringAsFixed(1)}';
+    final Picture? p = _cache[k];
+    if (p != null) {
+      return p;
+    }
+    if (_cache.length > 30) {
+      for (final Picture o in _cache.values) {
+        o.dispose();
+      }
+      _cache.clear();
+    }
+    final PictureRecorder r = PictureRecorder();
+    draw(Canvas(r));
+    return _cache[k] = r.endRecording();
+  }
+
+  static Offset sun(TrailLayout L) => Offset(L.fx(.47), 352);
+
+  /// The whole scene behind the gameplay. [bloom] 0 → 1: the meadow
+  /// flowers open (round 4); [lanterns] 0 → 1: the village lights up.
+  static void scene(Canvas c, TrailLayout L, double t, {double bloom = 0, double lanterns = 0, double pages = 0}) {
+    c.drawPicture(_pic('sky', L, (Canvas k) => _sky(k, L)));
+    _sunGlow(c, L, t);
+    _clouds(c, L, t);
+    c.drawPicture(_pic('ranges', L, (Canvas k) => _ranges(k, L)));
+    _village(c, L, t, lanterns);
+    _birds(c, L, t);
+    c.drawPicture(_pic('hills', L, (Canvas k) => _hills(k, L)));
+    _bookTree(c, L, t, pages);
+    c.drawPicture(_pic('meadow', L, (Canvas k) => _meadow(k, L)));
+    _pond(c, L, t);
+    _flowers(c, L, t, bloom);
+  }
+
+  static void _sky(Canvas c, TrailLayout L) {
+    c.drawRect(
+        Rect.fromLTWH(0, 0, L.w, L.h),
+        Paint()
+          ..shader = Gradient.linear(Offset.zero, const Offset(0, 430), const <Color>[Color(0xFF8C7BD8), Color(0xFFC9A4E0), Color(0xFFFFC7A6), Color(0xFFFFE3A8)], const <double>[0, .38, .75, 1]));
+    // Faint early stars in the high sky.
+    for (int i = 0; i < 26; i++) {
+      final Offset p = Offset(_h(i) * L.w, 10 + _h(i + 40) * 150);
+      c.drawCircle(p, .8 + _h(i + 80) * 1.4, Paint()..color = Color.fromRGBO(255, 255, 255, .25 + .4 * _h(i + 120)));
+    }
+  }
+
+  static void _sunGlow(Canvas c, TrailLayout L, double t) {
+    final Offset s = sun(L);
+    c.drawCircle(s, 260, Paint()..shader = Gradient.radial(s, 260, const <Color>[Color(0x88FFE7A8), Color(0x00FFE7A8)]));
+    c.save();
+    c.translate(s.dx, s.dy);
+    c.rotate(t * .025);
+    for (int i = 0; i < 10; i++) {
+      c.rotate(math.pi * 2 / 10);
+      final double a = .06 + .04 * math.sin(t * .6 + i * 1.9);
+      c.drawPath(
+          Path()
+            ..moveTo(0, 0)
+            ..lineTo(-30, -620)
+            ..lineTo(30, -620)
+            ..close(),
+          Paint()..shader = Gradient.linear(Offset.zero, const Offset(0, -620), <Color>[Color.fromRGBO(255, 240, 200, a), const Color(0x00FFF0C8)]));
+    }
+    c.restore();
+    c.drawCircle(s, 62, Paint()..color = const Color(0xFFFFE9B0));
+    c.drawCircle(s, 52, Paint()..shader = Gradient.radial(s - const Offset(10, 10), 56, const <Color>[Color(0xFFFFF7DA), Color(0xFFFFB45C)]));
+  }
+
+  static void _clouds(Canvas c, TrailLayout L, double t) {
+    for (int i = 0; i < 6; i++) {
+      final double sp = 4 + _h(i + 3) * 5;
+      final double span = L.w + 560;
+      final double x = ((_h(i + 7) * span + t * sp) % span) - 280;
+      final double y = 70 + _h(i + 11) * 170;
+      final double s = .55 + _h(i + 13) * .55;
+      c.save();
+      c.translate(x, y);
+      c.scale(s);
+      final Path b = Path()
+        ..addOval(Rect.fromCenter(center: const Offset(0, 10), width: 260, height: 50))
+        ..addOval(Rect.fromCircle(center: const Offset(-60, -6), radius: 38))
+        ..addOval(Rect.fromCircle(center: const Offset(6, -24), radius: 48))
+        ..addOval(Rect.fromCircle(center: const Offset(66, -2), radius: 32));
+      // Sunset light from below, lilac shade above.
+      c.drawPath(b, Paint()..shader = Gradient.linear(const Offset(0, -72), const Offset(0, 34), const <Color>[Color(0xE6F4E6FF), Color(0xF2FFD2B4)]));
+      c.drawPath(b.shift(const Offset(0, 6)), Paint()..color = const Color(0x22FF9A7A));
+      c.restore();
+    }
+  }
+
+  static List<Offset> _ridge(double x0, double x1, double top, double amp, int seed, double f) {
+    final List<Offset> pts = <Offset>[];
+    for (double x = x0; x <= x1 + 1; x += 6) {
+      final double a = math.pow(.5 + .5 * math.sin(x * f + seed), 1.6).toDouble();
+      final double b = math.pow(.5 + .5 * math.sin(x * f * 2.3 + seed * 1.7), 2).toDouble();
+      final double d = .5 + .5 * math.sin(x * f * 5.1 + seed * 2.9);
+      pts.add(Offset(x, top + amp * (1 - (.56 * a + .3 * b + .14 * d))));
+    }
+    return pts;
+  }
+
+  static void _range(Canvas c, TrailLayout L, double top, double amp, double base, int seed, double f, Color col, Color shade, double haze) {
+    final List<Offset> r = _ridge(-20, L.w + 20, top, amp, seed, f);
+    final Path p = Path()..moveTo(-20, base);
+    for (final Offset o in r) {
+      p.lineTo(o.dx, o.dy);
+    }
+    p
+      ..lineTo(L.w + 20, base)
+      ..close();
+    c.drawPath(p, Paint()..color = col);
+    final double sx = sun(L).dx;
+    c.save();
+    c.clipPath(p);
+    for (int i = 1; i < r.length - 1; i++) {
+      if (r[i].dy < r[i - 1].dy && r[i].dy <= r[i + 1].dy) {
+        final int d = r[i].dx < sx ? -1 : 1;
+        int j = i;
+        while (j + d > 0 && j + d < r.length - 1 && r[j + d].dy >= r[j].dy) {
+          j += d;
+        }
+        final Path s = Path()..moveTo(r[i].dx, r[i].dy);
+        for (int k = i; k != j; k += d) {
+          s.lineTo(r[k].dx, r[k].dy);
+        }
+        s
+          ..lineTo(r[j].dx, base)
+          ..lineTo(r[i].dx + (r[j].dx - r[i].dx) * .3, base)
+          ..close();
+        c.drawPath(s, Paint()..color = shade);
+      }
+    }
+    c.drawRect(Rect.fromLTRB(-20, top, L.w + 20, base), Paint()..shader = Gradient.linear(Offset(0, top + amp * .3), Offset(0, base), <Color>[const Color(0x00FFFFFF), Color.fromRGBO(255, 214, 190, haze)]));
+    c.restore();
+    final Path rim = Path()..moveTo(r.first.dx, r.first.dy);
+    for (final Offset o in r) {
+      rim.lineTo(o.dx, o.dy);
+    }
+    c.drawPath(rim, Paint()
+      ..color = const Color(0x66FFE2B8)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.5);
+  }
+
+  static void _ranges(Canvas c, TrailLayout L) {
+    _range(c, L, 220, 120, 470, 5, .0098, const Color(0xFFB49BD8), const Color(0x339068C0), .6);
+    _range(c, L, 290, 100, 480, 13, .0133, const Color(0xFF9A86CC), const Color(0x447460B0), .5);
+    c.drawRect(Rect.fromLTRB(0, 380, L.w, 480), Paint()..shader = Gradient.linear(const Offset(0, 380), const Offset(0, 480), const <Color>[Color(0x00FFFFFF), Color(0xAAFFE6D8)]));
+  }
+
+  /// A little village on the far hills; its windows and lanterns light up
+  /// when the child reads ([lit] 0 → 1).
+  static void _village(Canvas c, TrailLayout L, double t, double lit) {
+    const double base = 448;
+    for (int i = 0; i < 7; i++) {
+      final double x = L.fx(.36 + i * .065) + _h(i) * 14;
+      final double hh = 20 + _h(i + 3) * 16, ww = 22 + _h(i + 5) * 12;
+      final Rect r = Rect.fromLTWH(x - ww / 2, base - hh - (i % 2) * 6, ww, hh);
+      c.drawRect(r, Paint()..color = const Color(0xFF8C77B8));
+      c.drawPath(
+          Path()
+            ..moveTo(r.left - 4, r.top)
+            ..lineTo(r.center.dx, r.top - ww * .55)
+            ..lineTo(r.right + 4, r.top)
+            ..close(),
+          Paint()..color = const Color(0xFF6E5A9A));
+      final double g = lit * (.75 + .25 * math.sin(t * 3 + i));
+      c.drawRect(Rect.fromCenter(center: r.center + const Offset(0, 2), width: 6, height: 7), Paint()..color = Color.lerp(const Color(0xFF5E4C86), const Color(0xFFFFE08A), g)!);
+      if (lit > 0) {
+        c.drawCircle(r.center, 14, Paint()..shader = Gradient.radial(r.center, 14, <Color>[Color.fromRGBO(255, 224, 140, .4 * g), const Color(0x00FFE08C)]));
+      }
+    }
+    // Paper lanterns floating up from the village.
+    if (lit > 0) {
+      for (int i = 0; i < 7; i++) {
+        final double u = (t * .045 + i / 7) % 1;
+        final Offset p = Offset(L.fx(.38 + _h(i + 20) * .42) + math.sin(t * .7 + i) * 14, base - 20 - u * 330);
+        final double a = math.sin(u * math.pi) * lit;
+        c.drawCircle(p, 16, Paint()..shader = Gradient.radial(p, 16, <Color>[Color.fromRGBO(255, 200, 110, .45 * a), const Color(0x00FFC86E)]));
+        c.drawRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: p, width: 9, height: 12), const Radius.circular(3)), Paint()..color = Color.fromRGBO(255, 170, 90, a));
+      }
+    }
+  }
+
+  static void _birds(Canvas c, TrailLayout L, double t) {
+    final Paint p = Paint()
+      ..color = const Color(0x886A4A8A)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.2
+      ..strokeCap = StrokeCap.round;
+    final double span = L.w + 300;
+    final double x0 = L.w + 150 - ((t * 20) % span);
+    for (int i = 0; i < 4; i++) {
+      final Offset b = Offset(x0 + i * 24, 150 + i * 8 + math.sin(t * .8 + i) * 5);
+      final double f = math.sin(t * 8 + i * 2) * 5;
+      c.drawPath(
+          Path()
+            ..moveTo(b.dx - 9, b.dy - f * .4)
+            ..quadraticBezierTo(b.dx - 4, b.dy - 5 - f, b.dx, b.dy)
+            ..quadraticBezierTo(b.dx + 4, b.dy - 5 - f, b.dx + 9, b.dy - f * .4),
+          p);
+    }
+  }
+
+  /// The rolling middle hills and the Reading Hill with its book rocks and
+  /// stepping-stone path.
+  static void _hills(Canvas c, TrailLayout L) {
+    // Rolling hills behind the meadow.
+    final Path back = Path()
+      ..moveTo(-40, 540)
+      ..cubicTo(L.fx(.3), 470, L.fx(.55), 500, L.fx(.7), 470)
+      ..cubicTo(L.fx(.82), 450, L.fx(.95), 470, L.w + 40, 460)
+      ..lineTo(L.w + 40, 620)
+      ..lineTo(-40, 620)
+      ..close();
+    c.drawPath(back, Paint()..shader = Gradient.linear(const Offset(0, 450), const Offset(0, 620), const <Color>[Color(0xFF9CCB8E), Color(0xFF7DB87A)]));
+    // Round trees along the far meadow edge.
+    for (int i = 0; i < 9; i++) {
+      final double x = L.fx(.55 + i * .055);
+      _tree(c, Offset(x, 486 + _h(i) * 14), 40 + _h(i + 2) * 22, 18 + _h(i + 4) * 8, Color.lerp(const Color(0xFF5DAE78), const Color(0xFFB79BE0), _h(i + 6) * .5)!);
+    }
+    // The Reading Hill.
+    final Path hill = Path()..moveTo(-40, L.h + 10);
+    for (double x = -40; x <= L.fx(.6); x += 8) {
+      hill.lineTo(x, L.groundAt(x) + (x > L.fx(.53) ? 0 : 6));
+    }
+    hill
+      ..lineTo(L.fx(.6), L.h + 10)
+      ..close();
+    c.drawPath(hill, Paint()..shader = Gradient.linear(Offset(0, L.summitY - 10), Offset(0, L.h), const <Color>[Color(0xFF8FD27E), Color(0xFF5FAE63), Color(0xFF4B9A55)], const <double>[0, .5, 1]));
+    // Sunlit rim along the hill line.
+    final Path rim = Path()..moveTo(-40, L.groundAt(-40) + 6);
+    for (double x = -40; x <= L.fx(.53); x += 8) {
+      rim.lineTo(x, L.groundAt(x) + 6);
+    }
+    c.drawPath(rim, Paint()
+      ..color = const Color(0x88FFF2B8)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 4);
+    // Book rocks: great stacked books half-buried in the hill.
+    for (int i = 0; i < 3; i++) {
+      final double x = L.fx(.05 + i * .15);
+      final double y = L.groundAt(x) + 92 + i * 30;
+      _bookStack(c, Offset(x, y), 1.5 - i * .15, i);
+    }
+    // Stepping stones up the hill (flat, worn, a little moss).
+    for (final Offset s in L.stones) {
+      final Rect top = Rect.fromCenter(center: s + const Offset(0, 6), width: 62, height: 18);
+      c.drawRRect(RRect.fromRectAndRadius(top.shift(const Offset(0, 8)), const Radius.circular(9)), Paint()..color = const Color(0xFF8A7A66));
+      c.drawRRect(RRect.fromRectAndRadius(top, const Radius.circular(9)), Paint()..shader = Gradient.linear(top.topLeft, top.bottomRight, const <Color>[Color(0xFFEDE3CC), Color(0xFFC9B99A)]));
+      c.drawOval(Rect.fromLTWH(top.right - 22, top.top + 2, 16, 7), Paint()..color = const Color(0xAA6FB565));
+    }
+    // The easel's legs on the summit.
+    final Rect cv = L.canvas;
+    final Paint wood = Paint()
+      ..color = const Color(0xFF8A5A36)
+      ..strokeWidth = 10
+      ..strokeCap = StrokeCap.round;
+    c.drawLine(Offset(cv.left + cv.width * .2, cv.bottom - 10), Offset(cv.left + 8, L.summitY + 4), wood);
+    c.drawLine(Offset(cv.right - cv.width * .2, cv.bottom - 10), Offset(cv.right - 8, L.summitY + 4), wood);
+    c.drawLine(Offset(cv.center.dx, cv.top), Offset(cv.center.dx, L.summitY - 2), wood..strokeWidth = 8);
+    c.drawLine(Offset(cv.left - 8, cv.bottom + 4), Offset(cv.right + 8, cv.bottom + 4), wood..strokeWidth = 9);
+  }
+
+  static void _bookStack(Canvas c, Offset base, double s, int seed) {
+    const List<Color> covers = <Color>[Color(0xFF9A6BFF), Color(0xFF22D3A0), Color(0xFFFFA33F), Color(0xFFE64FA0)];
+    double y = base.dy;
+    for (int k = 0; k < 3; k++) {
+      final double w = (120 - k * 18) * s, h = 26 * s;
+      final double x = base.dx + (k.isEven ? 0 : 10) * s;
+      final Rect r = Rect.fromLTWH(x - w / 2, y - h, w, h);
+      final Color col = Color.lerp(covers[(seed + k) % 4], const Color(0xFF6F6A8A), .35)!;
+      c.drawRRect(RRect.fromRectAndRadius(r, const Radius.circular(5)), Paint()..color = col);
+      c.drawRect(Rect.fromLTWH(r.left + 8, r.top + 4, r.width - 16, r.height * .45), Paint()..color = const Color(0xFFF6EED8));
+      for (int q = 0; q < 3; q++) {
+        c.drawLine(Offset(r.left + 10, r.top + 6 + q * 3), Offset(r.right - 10, r.top + 6 + q * 3), Paint()
+          ..color = const Color(0x33806040)
+          ..strokeWidth = 1);
+      }
+      y -= h - 2;
+    }
+  }
+
+  static void _tree(Canvas c, Offset base, double h, double r, Color col) {
+    c.drawLine(base, base - Offset(0, h * .6), Paint()
+      ..color = const Color(0xFF7C5A48)
+      ..strokeWidth = math.max(3, r * .22)
+      ..strokeCap = StrokeCap.round);
+    final Offset top = base - Offset(0, h * .7);
+    final Color dark = Color.lerp(col, const Color(0xFF2E3A6A), .28)!;
+    for (final (double, double, double) b in <(double, double, double)>[(-.55, .2, .72), (.55, .22, .7), (0, -.35, .9)]) {
+      c.drawCircle(top + Offset(b.$1 * r, b.$2 * r), r * b.$3, Paint()..color = dark);
+    }
+    for (final (double, double, double) b in <(double, double, double)>[(-.45, .05, .62), (.5, .08, .6), (0, -.42, .8)]) {
+      c.drawCircle(top + Offset(b.$1 * r, b.$2 * r), r * b.$3, Paint()..color = col);
+    }
+    c.drawCircle(top + Offset(r * .3, -r * .55), r * .36, Paint()..color = Color.lerp(col, const Color(0xFFFFF2C8), .4)!);
+  }
+
+  /// The Book Tree on the summit: a great old trunk whose leaves are little
+  /// open pages, fluttering; [pages] 0 → 1 tints them in the letters'
+  /// colours.
+  static void _bookTree(Canvas c, TrailLayout L, double t, double pages) {
+    final Offset base = Offset(L.summitStand.dx + 40, L.summitY + 4);
+    const double hgt = 300;
+    final Paint bark = Paint()..color = const Color(0xFF7A5238);
+    final Path trunk = Path()
+      ..moveTo(base.dx - 26, base.dy)
+      ..quadraticBezierTo(base.dx - 6, base.dy - hgt * .5, base.dx - 18, base.dy - hgt * .78)
+      ..lineTo(base.dx + 14, base.dy - hgt * .78)
+      ..quadraticBezierTo(base.dx + 12, base.dy - hgt * .45, base.dx + 34, base.dy)
+      ..close();
+    c.drawPath(trunk, bark);
+    for (final (double, double, double) br in <(double, double, double)>[(-1, .62, 90), (1, .7, 110), (-1, .82, 70), (1, .86, 60)]) {
+      final Offset a = base - Offset(0, hgt * br.$2);
+      c.drawLine(a, a + Offset(br.$1 * br.$3, -br.$3 * .45), bark
+        ..strokeWidth = 9
+        ..strokeCap = StrokeCap.round);
+    }
+    // Canopy: soft clusters, then the page-leaves.
+    final Offset crown = base - const Offset(0, hgt * .9);
+    for (int i = 0; i < 7; i++) {
+      final double a = i / 7 * math.pi * 2;
+      c.drawCircle(crown + Offset(math.cos(a) * 82, math.sin(a) * 46), 58, Paint()..color = const Color(0xFF4F9E6E));
+    }
+    c.drawCircle(crown, 70, Paint()..color = const Color(0xFF5DB37A));
+    const List<Color> ink = <Color>[Color(0xFF9A6BFF), Color(0xFF22D3A0), Color(0xFFFFA33F)];
+    for (int i = 0; i < 34; i++) {
+      final double a = _h(i) * math.pi * 2;
+      final double d = 20 + _h(i + 50) * 120;
+      final Offset p = crown + Offset(math.cos(a) * d, math.sin(a) * d * .55);
+      final double flap = math.sin(t * 2.6 + i * 1.3);
+      c.save();
+      c.translate(p.dx, p.dy);
+      c.rotate(_h(i + 90) - .5 + flap * .12);
+      final Color col = Color.lerp(const Color(0xFFF7F1DE), ink[i % 3], pages * .55)!;
+      // Two pages of a tiny open book.
+      final double w = 9 + 2 * flap.abs();
+      c.drawPath(
+          Path()
+            ..moveTo(0, 0)
+            ..quadraticBezierTo(-w * .6, -5, -w, -2)
+            ..lineTo(-w, 8)
+            ..quadraticBezierTo(-w * .6, 5, 0, 9)
+            ..close(),
+          Paint()..color = col);
+      c.drawPath(
+          Path()
+            ..moveTo(0, 0)
+            ..quadraticBezierTo(w * .6, -5, w, -2)
+            ..lineTo(w, 8)
+            ..quadraticBezierTo(w * .6, 5, 0, 9)
+            ..close(),
+          Paint()..color = Color.lerp(col, const Color(0xFFFFFFFF), .3)!);
+      c.drawLine(Offset.zero, const Offset(0, 9), Paint()
+        ..color = const Color(0x44604020)
+        ..strokeWidth = 1);
+      c.restore();
+    }
+    // A page drifting down now and then.
+    final double u = (t * .12) % 1;
+    final Offset dp = crown + Offset(40 + u * 160 + math.sin(t * 2) * 20, u * 260);
+    c.save();
+    c.translate(dp.dx, dp.dy);
+    c.rotate(math.sin(t * 3) * .6);
+    c.drawRect(const Rect.fromLTWH(-6, -4, 12, 9), Paint()..color = Color.fromRGBO(255, 248, 230, math.sin(u * math.pi)));
+    c.restore();
+  }
+
+  /// A standing stone with its letter carved in, mossy (static part).
+  static void _menhir(Canvas c, Offset base, PaintLetter l) {
+    const double w = 62, hh = 96;
+    final Path p = Path()
+      ..moveTo(base.dx - w / 2, base.dy)
+      ..quadraticBezierTo(base.dx - w * .55, base.dy - hh * .7, base.dx - w * .2, base.dy - hh)
+      ..quadraticBezierTo(base.dx + w * .1, base.dy - hh * 1.06, base.dx + w * .42, base.dy - hh * .86)
+      ..quadraticBezierTo(base.dx + w * .6, base.dy - hh * .4, base.dx + w / 2, base.dy)
+      ..close();
+    c.drawOval(Rect.fromCenter(center: base + const Offset(6, 2), width: w * 1.4, height: 14), Paint()..color = const Color(0x33203020));
+    c.drawPath(p, Paint()..shader = Gradient.linear(base - const Offset(w / 2, hh), base + const Offset(w / 2, 0), const <Color>[Color(0xFFD9D3E6), Color(0xFF9C94B8)]));
+    c.drawOval(Rect.fromCenter(center: base - const Offset(-8, hh * .9), width: w * .7, height: 16), Paint()..color = const Color(0xCC6FB565));
+    final TextPainter tp = JoinArt.word(<PaintLetter>[l], 44, solid: const Color(0xFF6E6690));
+    tp.paint(c, base - Offset(tp.width / 2, hh * .55 + tp.height / 2));
+  }
+
+  /// The sound stones' glow, in the letter's colour, as each sound is heard.
+  static void stoneGlow(Canvas c, TrailLayout L, List<double> lit, double t) {
+    final List<Offset> st = L.soundStones;
+    for (int i = 0; i < 3; i++) {
+      if (lit[i] <= 0) {
+        continue;
+      }
+      final PaintLetter l = <PaintLetter>[PaintLetter.ra, PaintLetter.sa, PaintLetter.ma][i];
+      final Offset p = st[i] - const Offset(0, 52);
+      c.drawCircle(p, 54, Paint()..shader = Gradient.radial(p, 54, <Color>[l.color.withValues(alpha: .55 * lit[i]), l.color.withValues(alpha: 0)]));
+      final TextPainter tp = JoinArt.word(<PaintLetter>[l], 44, solid: l.color.withValues(alpha: lit[i]));
+      tp.paint(c, st[i] - Offset(tp.width / 2, 96 * .55 + tp.height / 2));
+    }
+  }
+
+  static void _pond(Canvas c, TrailLayout L, double t) {
+    final Rect r = L.pond;
+    c.drawOval(r.inflate(8), Paint()..color = const Color(0xFF4E9A5A));
+    c.drawOval(r, Paint()..shader = Gradient.linear(r.topCenter, r.bottomCenter, const <Color>[Color(0xFFB8E4F4), Color(0xFF5EB7DA)]));
+    // The sunset reflected.
+    c.drawOval(Rect.fromCenter(center: r.center - const Offset(0, 8), width: r.width * .5, height: 10), Paint()..color = const Color(0x55FFE2B0));
+    for (int i = 0; i < 3; i++) {
+      final double u = (t * .4 + i / 3) % 1;
+      c.drawOval(Rect.fromCenter(center: r.center + Offset((i - 1) * r.width * .22, 6), width: 20 + u * 50, height: 4 + u * 8), Paint()
+        ..color = Color.fromRGBO(255, 255, 255, .5 * (1 - u))
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.5);
+    }
+    for (int i = 0; i < 3; i++) {
+      final Offset p = Offset(r.left + r.width * (.2 + i * .3), r.center.dy - 4 + (i % 2) * 10 + math.sin(t + i) * 1.5);
+      c.drawArc(Rect.fromCenter(center: p, width: 34, height: 12), .5, math.pi * 2 - 1, true, Paint()..color = const Color(0xFF4DAF6C));
+      if (i != 1) {
+        c.drawCircle(p + const Offset(-4, -4), 3.5, Paint()..color = const Color(0xFFFFB0CC));
+      }
+    }
+  }
+
+  static void _meadow(Canvas c, TrailLayout L) {
+    final Path m = Path()
+      ..moveTo(L.fx(.5), TrailLayout.floor - 6)
+      ..quadraticBezierTo(L.fx(.75), TrailLayout.floor - 18, L.w + 40, TrailLayout.floor - 8)
+      ..lineTo(L.w + 40, L.h + 10)
+      ..lineTo(L.fx(.5), L.h + 10)
+      ..close();
+    c.drawPath(m, Paint()..shader = Gradient.linear(const Offset(0, TrailLayout.floor - 20), Offset(0, L.h), const <Color>[Color(0xFF86CC72), Color(0xFF56A65A)]));
+    // A worn path of light across the meadow to the hill's foot.
+    final Path path = Path()
+      ..moveTo(L.w + 20, TrailLayout.floor + 40)
+      ..quadraticBezierTo(L.fx(.75), TrailLayout.floor + 8, L.fx(.52), TrailLayout.floor + 4)
+      ..lineTo(L.fx(.52), TrailLayout.floor + 18)
+      ..quadraticBezierTo(L.fx(.75), TrailLayout.floor + 26, L.w + 20, TrailLayout.floor + 70)
+      ..close();
+    c.drawPath(path, Paint()..color = const Color(0x66F6E2B0));
+    final List<Offset> st = L.soundStones;
+    for (int i = 2; i >= 0; i--) {
+      _menhir(c, st[i], <PaintLetter>[PaintLetter.ra, PaintLetter.sa, PaintLetter.ma][i]);
+    }
+    // Grass tufts.
+    for (int i = 0; i < 26; i++) {
+      final double x = L.fx(.02 + _h(i + 200) * .96);
+      final double y = math.max(L.groundAt(x), TrailLayout.floor) + 20 + _h(i + 201) * 80;
+      if (y > L.h) {
+        continue;
+      }
+      final Paint g = Paint()..color = const Color(0xFF3F8E4C);
+      for (int k = -2; k <= 2; k++) {
+        c.drawPath(
+            Path()
+              ..moveTo(x + k * 3 - 2, y)
+              ..quadraticBezierTo(x + k * 4, y - 6, x + k * 6, y - 12 + k.abs() * 2)
+              ..quadraticBezierTo(x + k * 4 + 2, y - 5, x + k * 3 + 2, y)
+              ..close(),
+            g);
+      }
+    }
+  }
+
+  /// Flowers in the letters' colours: closed buds until the meadow wakes,
+  /// then they open ([bloom] 0 → 1) and sway.
+  static void _flowers(Canvas c, TrailLayout L, double t, double bloom) {
+    const List<Color> cols = <Color>[Color(0xFF9A6BFF), Color(0xFF22D3A0), Color(0xFFFFA33F), Color(0xFFFF8FB8)];
+    for (int i = 0; i < 22; i++) {
+      final double x = L.fx(.02 + _h(i + 300) * .96);
+      final double gy = math.max(L.groundAt(x), TrailLayout.floor - 6);
+      final double y = gy + 26 + _h(i + 301) * 70;
+      if (y > L.h - 6) {
+        continue;
+      }
+      final double sw = math.sin(t * 1.4 + i) * 3;
+      final Offset top = Offset(x + sw, y - 22);
+      c.drawLine(Offset(x, y), top, Paint()
+        ..color = const Color(0xFF3E9A4E)
+        ..strokeWidth = 2.4);
+      final Color col = cols[i % cols.length];
+      final double open = (bloom * 1.4 - _h(i + 302) * .4).clamp(0.0, 1.0);
+      if (open <= 0) {
+        c.drawOval(Rect.fromCenter(center: top, width: 7, height: 10), Paint()..color = Color.lerp(col, const Color(0xFF3E9A4E), .5)!);
+        continue;
+      }
+      for (int k = 0; k < 5; k++) {
+        final double a = k * math.pi * 2 / 5 + t * .2;
+        c.drawCircle(top + Offset(math.cos(a), math.sin(a)) * 5.5 * open, 4.2 * open + 1, Paint()..color = col);
+      }
+      c.drawCircle(top, 3, Paint()..color = const Color(0xFFFFE27A));
+    }
+  }
+
+  /// Foreground: tall grass in the corners, fireflies once the world is
+  /// awake ([fireflies] 0 → 1).
+  static void front(Canvas c, TrailLayout L, double t, {double fireflies = 0}) {
+    for (final double dir in <double>[1, -1]) {
+      final double x = dir > 0 ? L.x0 - 8 : L.x0 + L.usable + 8;
+      for (int i = 0; i < 6; i++) {
+        final double bx = x + dir * (6 + i * 14);
+        final double hgt = 80 + _h(i + (dir > 0 ? 500 : 510)) * 50;
+        final double sw = math.sin(t * 1.5 + i * .8) * 6;
+        c.drawPath(
+            Path()
+              ..moveTo(bx - 4, L.h + 8)
+              ..quadraticBezierTo(bx + sw * .4, L.h - hgt * .5, bx + sw + dir * 6, L.h - hgt)
+              ..quadraticBezierTo(bx + sw * .4 + 4, L.h - hgt * .5, bx + 4, L.h + 8)
+              ..close(),
+            Paint()..color = i.isEven ? const Color(0xFF3F8E4C) : const Color(0xFF55A85E));
+      }
+    }
+    if (fireflies <= 0) {
+      return;
+    }
+    for (int i = 0; i < 16; i++) {
+      final double ph = _h(i + 600) * 6.28;
+      final Offset base = Offset(L.fx(.05 + _h(i + 601) * .9), 380 + _h(i + 602) * 240);
+      final Offset p = base + Offset(math.sin(t * (.3 + _h(i + 603) * .3) + ph) * 50, math.sin(t * (.5 + _h(i + 604) * .3) + ph * 1.3) * 26);
+      final double b = fireflies * (.3 + .7 * math.pow(.5 + .5 * math.sin(t * 2.2 + ph * 2), 3).toDouble());
+      c.drawCircle(p, 11, Paint()..shader = Gradient.radial(p, 11, <Color>[Color.fromRGBO(255, 244, 170, .55 * b), const Color(0x00FFF4AA)]));
+      c.drawCircle(p, 2.1, Paint()..color = Color.fromRGBO(255, 252, 214, b));
+    }
+  }
+
+  /// Desaturated, dusky version of colour (the sleeping world).
+  static const ColorFilter sleeping = ColorFilter.matrix(<double>[
+    .26, .58, .10, 0, 14, //
+    .24, .60, .10, 0, 18,
+    .24, .56, .16, 0, 30,
+    0, 0, 0, 1, 0,
+  ]);
+
+  // =========================================================== the word
+
+  /// The reading word with a lit state per letter ([lit] 0 → 1 each),
+  /// [bounce] per letter, numbered dots and an arrow when [guides].
+  static void word(Canvas c, WordGeom g, double t, {List<double> lit = const <double>[0, 0, 0], List<double> bounce = const <double>[0, 0, 0], bool guides = true, double alpha = 1, double ribbon = 1}) {
+    final Rect b = g.bounds;
+    if (ribbon > 0) {
+      // A soft ribbon of light the word rests on.
+      final RRect rr = RRect.fromRectAndRadius(b.inflate(g.fs * .28), Radius.circular(g.fs * .5));
+      c.drawRRect(rr.shift(const Offset(0, 6)), Paint()..color = Color.fromRGBO(60, 30, 90, .18 * alpha * ribbon));
+      c.drawRRect(rr, Paint()..color = Color.fromRGBO(255, 252, 244, .9 * alpha * ribbon));
+      c.drawRRect(rr, Paint()
+        ..color = Color.fromRGBO(200, 170, 255, .7 * alpha * ribbon)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 3);
+    }
+    if (alpha < 1) {
+      c.saveLayer(null, Paint()..color = Color.fromRGBO(0, 0, 0, alpha));
+    }
+    // Glow behind the lit letters.
+    for (int i = 0; i < g.boxes.length; i++) {
+      if (lit[i] > 0) {
+        final Rect r = g.boxes[i];
+        c.drawCircle(r.center, r.height * .55, Paint()..shader = Gradient.radial(r.center, r.height * .6, <Color>[g.letters[i].color.withValues(alpha: .45 * lit[i]), g.letters[i].color.withValues(alpha: 0)]));
+      }
+    }
+    // Each letter dims until it has been heard (all bright when none is lit
+    // yet, so the word reads as a whole first).
+    final bool any = lit.any((double v) => v > 0);
+    c.save();
+    final double bo = bounce.fold(0, (double a, double v) => a + v);
+    if (bo > 0) {
+      // Per-letter lift: draw the word once per letter, clipped.
+      for (int i = 0; i < g.boxes.length; i++) {
+        final Rect r = g.boxes[i];
+        c.save();
+        c.clipRect(Rect.fromLTRB(r.left - 2, r.top - g.fs, r.right + 2, r.bottom + g.fs));
+        c.translate(0, -bounce[i] * g.fs * .12);
+        _letters(c, g);
+        c.restore();
+      }
+    } else {
+      _letters(c, g);
+      if (any) {
+        for (int i = 0; i < g.boxes.length; i++) {
+          if (lit[i] < 1) {
+            final Rect r = g.boxes[i];
+            c.drawRect(Rect.fromLTRB(r.left, r.top - g.fs * .5, r.right, r.bottom + 4), Paint()..color = Color.fromRGBO(255, 252, 244, .55 * (1 - lit[i])));
+          }
+        }
+      }
+    }
+    c.restore();
+    if (guides) {
+      // Numbered dots under each letter and a dashed arrow, right to left.
+      final double y = b.bottom + g.fs * .12;
+      for (int i = 0; i < g.boxes.length; i++) {
+        final Offset p = Offset(g.boxes[i].center.dx, y);
+        final PaintLetter l = g.letters[i];
+        c.drawCircle(p, 15, Paint()..color = lit[i] > .5 ? l.color : const Color(0xFFFFFFFF));
+        c.drawCircle(p, 15, Paint()
+          ..color = l.deep
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2.5);
+        final TextPainter n = MaArt.text(TextSpan(text: '${i + 1}', style: MaArt.cairo(18, lit[i] > .5 ? const Color(0xFFFFFFFF) : l.deep)));
+        n.paint(c, p - Offset(n.width / 2, n.height / 2));
+      }
+      final Paint dash = Paint()
+        ..color = const Color(0xFF9A6BFF)
+        ..strokeWidth = 4
+        ..strokeCap = StrokeCap.round;
+      final double ay = y + 30;
+      final double xr = b.right + 10, xl = b.left - 10;
+      final double off = (t * 40) % 22;
+      for (double x = xr - off; x > xl + 16; x -= 22) {
+        c.drawLine(Offset(x, ay), Offset(math.max(xl + 16, x - 11), ay), dash);
+      }
+      c.drawPath(
+          Path()
+            ..moveTo(xl, ay)
+            ..lineTo(xl + 18, ay - 10)
+            ..lineTo(xl + 18, ay + 10)
+            ..close(),
+          Paint()..color = const Color(0xFF9A6BFF));
+    }
+    if (alpha < 1) {
+      c.restore();
+    }
+  }
+
+  static void _letters(Canvas c, WordGeom g) {
+    JoinArt.lettersWord(c, g.centre, g.letters, g.fs, outline: 1.3);
+  }
+
+  /// The trail of light left by the finger.
+  static void fingerTrail(Canvas c, List<Offset> pts, double t) {
+    if (pts.length < 2) {
+      return;
+    }
+    for (int i = 1; i < pts.length; i++) {
+      final double u = i / pts.length;
+      c.drawLine(pts[i - 1], pts[i], Paint()
+        ..color = Color.fromRGBO(255, 236, 150, .7 * u)
+        ..strokeWidth = 4 + 14 * u
+        ..strokeCap = StrokeCap.round);
+    }
+    final Offset h = pts.last;
+    c.drawCircle(h, 20, Paint()..shader = Gradient.radial(h, 20, const <Color>[Color(0xCCFFF6C8), Color(0x00FFF6C8)]));
+  }
+
+  /// A word card (round 4).
+  static void card(Canvas c, Offset p, Size s, List<PaintLetter> letters, double t, {double alpha = 1, double glow = 0, double wobble = 0, double lift = 0, List<double>? lit}) {
+    if (alpha <= .01) {
+      return;
+    }
+    c.save();
+    c.translate(p.dx + math.sin(wobble * 30) * 10 * wobble, p.dy - lift);
+    if (alpha < 1) {
+      c.saveLayer(null, Paint()..color = Color.fromRGBO(0, 0, 0, alpha));
+    }
+    final Rect r = Rect.fromCenter(center: Offset.zero, width: s.width, height: s.height);
+    if (glow > 0) {
+      c.drawRRect(RRect.fromRectAndRadius(r.inflate(14 * glow), const Radius.circular(30)), Paint()..color = Color.fromRGBO(255, 236, 150, .6 * glow));
+    }
+    c.drawRRect(RRect.fromRectAndRadius(r.shift(const Offset(0, 6)), const Radius.circular(22)), Paint()..color = const Color(0x33402060));
+    c.drawRRect(RRect.fromRectAndRadius(r, const Radius.circular(22)), Paint()..shader = Gradient.linear(r.topCenter, r.bottomCenter, const <Color>[Color(0xFFFFFCF2), Color(0xFFF4E8D2)]));
+    c.drawRRect(RRect.fromRectAndRadius(r, const Radius.circular(22)), Paint()
+      ..color = const Color(0xFFB89BE8)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 3);
+    final double fs = s.height * .62;
+    JoinArt.lettersWord(c, const Offset(0, 4), letters, fs);
+    if (lit != null) {
+      final WordGeom g = WordGeom(letters, const Offset(0, 4), fs);
+      for (int i = 0; i < 3; i++) {
+        if (lit[i] > 0) {
+          final Rect b = g.boxes[i];
+          c.drawCircle(Offset(b.center.dx, r.bottom - 12), 6 * lit[i], Paint()..color = letters[i].color);
+        }
+      }
+    }
+    if (alpha < 1) {
+      c.restore();
+    }
+    c.restore();
+  }
+
+  // =========================================================== the canvas
+
+  /// The great canvas: blank, then painted progressively ([paint] 0 → 1 in
+  /// three passes: sky and sun, hills, house and the friends' things), with
+  /// the word written on it in round 5 ([word] geometry, or null).
+  static void bigCanvas(Canvas c, TrailLayout L, double t, {double paint = 0, double glow = 0}) {
+    final Rect r = L.canvas;
+    if (glow > 0) {
+      c.drawRRect(RRect.fromRectAndRadius(r.inflate(18 * glow), const Radius.circular(18)), Paint()..color = Color.fromRGBO(255, 236, 150, .55 * glow));
+    }
+    c.drawRRect(RRect.fromRectAndRadius(r.inflate(10), const Radius.circular(8)), Paint()..color = const Color(0xFF8A5A36));
+    c.drawRect(r, Paint()..color = const Color(0xFFFFFDF6));
+    if (paint > 0) {
+      c.save();
+      c.clipRect(r);
+      _painting(c, r, t, paint);
+      c.restore();
+    }
+    c.drawRect(r, Paint()
+      ..color = const Color(0x33000000)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2);
+  }
+
+  /// The finished picture of the journey: a sunny sky, hills, a river with
+  /// stepping stones (the bridge), the little house, a tree, three balloons
+  /// in the letters' colours. [u] 0 → 1 paints it in, brush-sweep by
+  /// brush-sweep, bottom-right to top-left (as a hand moves when painting
+  /// right to left).
+  static void _painting(Canvas c, Rect r, double t, double u) {
+    double part(double a, double b) => ((u - a) / (b - a)).clamp(0.0, 1.0);
+    void sweep(double k, void Function() draw) {
+      if (k <= 0) {
+        return;
+      }
+      c.save();
+      c.clipRect(Rect.fromLTRB(r.right - r.width * 1.1 * k, r.top, r.right, r.bottom));
+      draw();
+      c.restore();
+    }
+
+    final double w = r.width, h = r.height;
+    Offset P(double x, double y) => Offset(r.left + w * x, r.top + h * y);
+    sweep(part(0, .3), () {
+      c.drawRect(r, Paint()..shader = Gradient.linear(r.topCenter, r.bottomCenter, const <Color>[Color(0xFF8FD3FF), Color(0xFFDDF3FF)]));
+      c.drawCircle(P(.8, .22), h * .12, Paint()..color = const Color(0xFFFFD45A));
+      for (int i = 0; i < 8; i++) {
+        final double a = i * math.pi / 4 + t * .3;
+        c.drawLine(P(.8, .22) + Offset(math.cos(a), math.sin(a)) * h * .16, P(.8, .22) + Offset(math.cos(a), math.sin(a)) * h * .22, Paint()
+          ..color = const Color(0xFFFFC23D)
+          ..strokeWidth = 3
+          ..strokeCap = StrokeCap.round);
+      }
+    });
+    sweep(part(.3, .6), () {
+      c.drawPath(
+          Path()
+            ..moveTo(r.left, P(0, .62).dy)
+            ..quadraticBezierTo(P(.3, .42).dx, P(.3, .42).dy, P(.6, .6).dx, P(.6, .6).dy)
+            ..quadraticBezierTo(P(.85, .5).dx, P(.85, .5).dy, r.right, P(1, .58).dy)
+            ..lineTo(r.right, r.bottom)
+            ..lineTo(r.left, r.bottom)
+            ..close(),
+          Paint()..color = const Color(0xFF6CC46A));
+      // The river with its stepping stones.
+      c.drawPath(
+          Path()
+            ..moveTo(P(.42, .64).dx, P(.42, .64).dy)
+            ..quadraticBezierTo(P(.5, .8).dx, P(.5, .8).dy, P(.38, 1).dx, r.bottom)
+            ..lineTo(P(.62, 1).dx, r.bottom)
+            ..quadraticBezierTo(P(.66, .8).dx, P(.66, .8).dy, P(.5, .64).dx, P(.5, .64).dy)
+            ..close(),
+          Paint()..color = const Color(0xFF5CC3E4));
+      for (int i = 0; i < 4; i++) {
+        c.drawOval(Rect.fromCenter(center: P(.47 + i * .035, .72 + i * .07), width: w * .07, height: h * .035), Paint()..color = const Color(0xFFEFE0B4));
+      }
+    });
+    sweep(part(.6, 1), () {
+      // The house.
+      final Rect hs = Rect.fromLTWH(P(.12, .48).dx, P(.12, .48).dy, w * .2, h * .2);
+      c.drawRect(hs, Paint()..color = const Color(0xFFFFF1D6));
+      c.drawPath(
+          Path()
+            ..moveTo(hs.left - 6, hs.top)
+            ..lineTo(hs.center.dx, hs.top - h * .13)
+            ..lineTo(hs.right + 6, hs.top)
+            ..close(),
+          Paint()..color = const Color(0xFFE5533D));
+      c.drawRect(Rect.fromLTWH(hs.center.dx - w * .025, hs.bottom - h * .1, w * .05, h * .1), Paint()..color = const Color(0xFF8A5A36));
+      // A tree.
+      c.drawLine(P(.86, .7), P(.86, .52), Paint()
+        ..color = const Color(0xFF7A5238)
+        ..strokeWidth = 5);
+      c.drawCircle(P(.86, .46), h * .1, Paint()..color = const Color(0xFF3F9E55));
+      // Three balloons: رَ purple, سَ green, مَ orange.
+      final List<Color> bc = <Color>[PaintLetter.ra.color, PaintLetter.sa.color, PaintLetter.ma.color];
+      for (int i = 0; i < 3; i++) {
+        final Offset b = P(.62 - i * .1, .2 + (i % 2) * .06) + Offset(0, math.sin(t * 1.5 + i) * 3);
+        c.drawLine(b + Offset(0, h * .06), b + Offset(0, h * .2), Paint()
+          ..color = const Color(0x88444444)
+          ..strokeWidth = 1.2);
+        c.drawOval(Rect.fromCenter(center: b, width: w * .07, height: h * .12), Paint()..color = bc[i]);
+        c.drawOval(Rect.fromCenter(center: b - Offset(w * .01, h * .025), width: w * .02, height: h * .03), Paint()..color = const Color(0x88FFFFFF));
+      }
+    });
+  }
+
+  // =========================================================== HUD bits
+
+  static void stars(Canvas c, Offset p, int n, int filled, double t, {double pop = 0}) => JoinArt.stars(c, p, n, filled, t, pop: pop);
+
+  static void replay(Canvas c, Offset p, double t, {bool playing = false, double nudge = 0}) => PaintArt.replay(c, p, t, playing: playing, nudge: nudge);
+
+  static void hand(Canvas c, Offset tip, double t) => PaintArt.hand(c, tip, t);
+}

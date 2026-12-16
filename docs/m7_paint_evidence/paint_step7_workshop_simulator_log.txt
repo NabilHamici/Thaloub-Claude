@@ -1,0 +1,315 @@
+15:01:26.437 [AudioManager] adventure open → assets/AdventureScreen/Adventure.m4a
+15:01:26.467 [AudioManager] play UiSfx.uiGo → assets/audio/ui/placeholder_ui_go.wav
+15:01:26.468 [AudioManager] play UiSfx.uiPop → assets/audio/ui/placeholder_ui_pop.wav
+15:01:26.727 [Paint] drag
+15:01:26.846 [PaintSfx] loop start paint_amb_meadow vol 0.00
+15:01:26.846 [PaintSfx] loop start paint_amb_magic vol 0.00
+15:01:26.847 [PaintSfx] loop start paint_loop_pot_bubbles vol 0.00
+15:01:27.588 [PaintSfx] sfx paint_step_grass vol 0.25 t 0.52
+15:01:28.090 [PaintSfx] sfx paint_step_grass vol 0.31 t 1.04
+15:01:28.607 [PaintSfx] sfx paint_step_grass vol 0.25 t 1.56
+15:01:29.108 [PaintSfx] sfx paint_step_grass vol 0.31 t 2.07
+15:01:29.674 [PaintSfx] sfx paint_step_grass vol 0.25 t 2.64
+15:01:30.174 [PaintSfx] sfx paint_step_grass vol 0.31 t 3.14
+15:01:30.707 [PaintSfx] sfx paint_step_grass vol 0.25 t 3.66
+15:01:31.224 [PaintSfx] sfx paint_step_grass vol 0.31 t 4.17
+15:01:31.741 [PaintSfx] sfx paint_step_grass vol 0.25 t 4.69
+15:01:32.301 [PaintSfx] sfx paint_step_grass vol 0.31 t 5.24
+15:01:32.797 [PaintSfx] sfx paint_step_grass vol 0.25 t 5.74
+15:01:33.358 [PaintSfx] sfx paint_step_grass vol 0.31 t 6.27
+15:01:33.940 [PaintSfx] sfx paint_step_grass vol 0.25 t 6.79
+15:01:34.471 [PaintSfx] sfx paint_step_grass vol 0.31 t 7.31
+15:01:34.728 [Paint] line PaintVoice.pull (not recorded yet: silent 2400 ms)
+15:01:34.729 [Paint] strain
+15:01:34.891 [PaintSfx] sfx paint_step_grass vol 0.25 t 7.74
+15:01:35.191 [PaintSfx] sfx paint_step_grass vol 0.31 t 8.04
+15:01:35.624 [PaintSfx] sfx paint_brush vol 0.29 t 8.48
+15:01:36.124 [PaintSfx] sfx paint_step_grass vol 0.25 t 8.98
+15:01:36.646 [PaintSfx] sfx paint_step_grass vol 0.31 t 9.49
+15:01:37.174 [PaintSfx] sfx paint_step_grass vol 0.25 t 10.01
+15:01:37.707 [PaintSfx] sfx paint_step_grass vol 0.31 t 10.54
+15:01:38.224 [PaintSfx] sfx paint_step_grass vol 0.25 t 11.06
+15:01:38.757 [PaintSfx] sfx paint_step_grass vol 0.31 t 11.59
+15:01:39.274 [PaintSfx] sfx paint_step_grass vol 0.25 t 12.11
+15:01:39.809 [PaintSfx] sfx paint_step_grass vol 0.31 t 12.64
+15:01:40.340 [PaintSfx] sfx paint_step_grass vol 0.25 t 13.16
+15:01:40.858 [PaintSfx] sfx paint_step_grass vol 0.31 t 13.68
+15:01:40.878 [PaintSfx] sfx paint_wrong_wobble vol 0.38 t 13.69
+15:01:40.879 [Paint] slip
+15:01:41.224 [PaintSfx] sfx paint_splat vol 0.36 t 14.04
+15:01:41.425 [PaintSfx] sfx paint_step_grass vol 0.25 t 14.24
+15:01:41.724 [PaintSfx] sfx paint_step_grass vol 0.31 t 14.54
+15:01:42.474 [PaintSfx] sfx paint_brush vol 0.29 t 15.29
+15:01:42.974 [PaintSfx] sfx paint_step_grass vol 0.25 t 15.79
+15:01:43.523 [PaintSfx] sfx paint_step_grass vol 0.31 t 16.31
+15:01:44.040 [PaintSfx] sfx paint_step_grass vol 0.25 t 16.83
+15:01:44.586 [PaintSfx] sfx paint_step_grass vol 0.31 t 17.36
+15:01:45.090 [PaintSfx] sfx paint_step_grass vol 0.25 t 17.88
+15:01:45.627 [PaintSfx] sfx paint_step_grass vol 0.31 t 18.41
+15:01:46.160 [PaintSfx] sfx paint_step_grass vol 0.25 t 18.93
+15:01:46.693 [PaintSfx] sfx paint_step_grass vol 0.31 t 19.46
+15:01:47.257 [PaintSfx] sfx paint_step_grass vol 0.25 t 19.98
+15:01:47.774 [PaintSfx] sfx paint_step_grass vol 0.31 t 20.49
+15:01:48.307 [PaintSfx] sfx paint_step_grass vol 0.25 t 21.03
+15:01:48.840 [PaintSfx] sfx paint_step_grass vol 0.31 t 21.56
+15:01:49.474 [PaintSfx] sfx paint_step_grass vol 0.25 t 22.19
+15:01:49.757 [PaintSfx] sfx paint_step_grass vol 0.31 t 22.48
+15:01:49.778 [Paint] tired
+15:01:50.056 [Paint] line PaintVoice.phew (not recorded yet: silent 2400 ms)
+15:01:51.875 [PaintSfx] sfx paint_select_pop vol 0.25 t 24.59
+15:01:53.741 [Paint] explain
+15:01:53.741 [Paint] line PaintVoice.explain (not recorded yet: silent 4200 ms)
+15:01:57.956 [Paint] meet
+15:01:57.958 [PaintSfx] sfx paint_bubbles_rise vol 0.32 t 30.58
+15:01:57.958 [Paint] line PaintVoice.meet (not recorded yet: silent 2200 ms)
+15:02:00.174 [Paint] line PaintSound.ra
+15:02:01.351 [AudioManager] voice assets/GamePlay1/LetterRA.m4a finished after 1097 ms
+15:02:01.352 [Paint] line PaintSound.sa
+15:02:01.535 [AudioManager] voice assets/GamePlay2/LetterSA.m4a started 183 ms late
+15:02:02.635 [AudioManager] voice assets/GamePlay2/LetterSA.m4a finished after 1099 ms
+15:02:02.636 [Paint] line PaintSound.ma
+15:02:02.817 [AudioManager] voice assets/GamePlay4/MaIntro04_Ma_1.m4a started 181 ms late
+15:02:03.916 [AudioManager] voice assets/GamePlay4/MaIntro04_Ma_1.m4a finished after 1098 ms
+15:02:03.923 [Paint] soundsHeard
+15:02:03.924 [Paint] demo
+15:02:03.924 [Paint] line PaintVoice.demo (not recorded yet: silent 3600 ms)
+15:02:07.533 [Paint] line PaintSound.sa
+15:02:08.683 [AudioManager] voice assets/GamePlay2/LetterSA.m4a finished after 1102 ms
+15:02:10.607 [PaintSfx] sfx paint_step_grass vol 0.25 t 42.89
+15:02:10.957 [PaintSfx] sfx paint_step_grass vol 0.31 t 43.24
+15:02:11.307 [PaintSfx] sfx paint_step_grass vol 0.25 t 43.59
+15:02:11.657 [PaintSfx] sfx paint_step_grass vol 0.31 t 43.94
+15:02:12.007 [PaintSfx] sfx paint_step_grass vol 0.25 t 44.29
+15:02:12.423 [PaintSfx] sfx paint_step_grass vol 0.31 t 44.65
+15:02:12.774 [PaintSfx] sfx paint_step_grass vol 0.25 t 45.00
+15:02:13.124 [PaintSfx] sfx paint_step_grass vol 0.31 t 45.35
+15:02:13.474 [PaintSfx] sfx paint_step_grass vol 0.25 t 45.70
+15:02:13.840 [PaintSfx] sfx paint_step_grass vol 0.31 t 46.07
+15:02:14.190 [PaintSfx] sfx paint_step_grass vol 0.25 t 46.42
+15:02:14.541 [PaintSfx] sfx paint_step_grass vol 0.31 t 46.77
+15:02:14.890 [PaintSfx] sfx paint_step_grass vol 0.25 t 47.12
+15:02:15.240 [PaintSfx] sfx paint_step_grass vol 0.31 t 47.47
+15:02:15.590 [PaintSfx] sfx paint_step_grass vol 0.25 t 47.82
+15:02:15.989 [PaintSfx] sfx paint_step_grass vol 0.31 t 48.22
+15:02:16.657 [PaintSfx] sfx paint_step_grass vol 0.25 t 48.82
+15:02:16.957 [PaintSfx] sfx paint_step_grass vol 0.31 t 49.12
+15:02:17.541 [Paint] demoTap
+15:02:17.541 [PaintSfx] sfx paint_select_pop vol 0.50 t 49.70
+15:02:17.542 [PaintSfx] sfx paint_correct vol 0.45 t 49.70
+15:02:17.542 [PaintSfx] sfx paint_stage_whoosh vol 0.34 t 49.70
+15:02:17.542 [Paint] line PaintVoice.found (not recorded yet: silent 1400 ms)
+15:02:17.542 [Paint] magic
+15:02:18.673 [PaintSfx] sfx paint_activate vol 0.50 t 50.79
+15:02:18.673 [PaintSfx] sfx paint_splat vol 0.45 t 50.79
+15:02:18.673 [Paint] boardMagic
+15:02:18.890 [PaintSfx] sfx paint_hint_twinkle vol 0.30 t 51.02
+15:02:20.507 [Paint] yourTurn
+15:02:20.990 [PaintSfx] sfx paint_step_grass vol 0.25 t 53.08
+15:02:21.340 [PaintSfx] sfx paint_step_grass vol 0.31 t 53.43
+15:02:21.673 [PaintSfx] sfx paint_step_grass vol 0.25 t 53.76
+15:02:22.024 [PaintSfx] sfx paint_step_grass vol 0.31 t 54.11
+15:02:22.373 [PaintSfx] sfx paint_step_grass vol 0.25 t 54.46
+15:02:22.724 [PaintSfx] sfx paint_step_grass vol 0.31 t 54.81
+15:02:23.089 [PaintSfx] sfx paint_step_grass vol 0.25 t 55.15
+15:02:23.440 [PaintSfx] sfx paint_step_grass vol 0.31 t 55.50
+15:02:23.790 [PaintSfx] sfx paint_step_grass vol 0.25 t 55.85
+15:02:24.174 [PaintSfx] sfx paint_step_grass vol 0.31 t 56.20
+15:02:24.507 [PaintSfx] sfx paint_step_grass vol 0.25 t 56.53
+15:02:24.857 [PaintSfx] sfx paint_step_grass vol 0.31 t 56.88
+15:02:25.190 [PaintSfx] sfx paint_step_grass vol 0.25 t 57.21
+15:02:25.540 [PaintSfx] sfx paint_step_grass vol 0.31 t 57.56
+15:02:25.891 [PaintSfx] sfx paint_step_grass vol 0.25 t 57.91
+15:02:26.224 [PaintSfx] sfx paint_step_grass vol 0.31 t 58.25
+15:02:26.573 [PaintSfx] sfx paint_step_grass vol 0.25 t 58.60
+15:02:26.973 [PaintSfx] sfx paint_step_grass vol 0.31 t 58.95
+15:02:27.307 [PaintSfx] sfx paint_step_grass vol 0.25 t 59.28
+15:02:27.775 [PaintSfx] sfx paint_step_grass vol 0.31 t 59.73
+15:02:28.240 [PaintSfx] sfx paint_step_grass vol 0.25 t 60.20
+15:02:28.259 [Paint] line PaintVoice.yourTurn (not recorded yet: silent 3800 ms)
+15:02:32.074 [Paint] round
+15:02:32.074 [Paint] round0:sa
+15:02:32.075 [PaintSfx] sfx paint_bubbles_rise vol 0.32 t 64.01
+15:02:33.157 [Paint] line PaintVoice.find1 (not recorded yet: silent 2200 ms)
+15:02:35.367 [Paint] line PaintSound.sa
+15:02:36.515 [AudioManager] voice assets/GamePlay2/LetterSA.m4a finished after 1096 ms
+15:02:37.840 [Paint] autoplay: listen again
+15:02:37.841 [Paint] line PaintSound.sa
+15:02:37.842 [Paint] replay
+15:02:39.016 [AudioManager] voice assets/GamePlay2/LetterSA.m4a finished after 1109 ms
+15:02:40.206 [Paint] autoplay: tap sa
+15:02:40.207 [PaintSfx] sfx paint_select_pop vol 0.50 t 72.05
+15:02:40.207 [Paint] correct:sa
+15:02:40.207 [PaintSfx] sfx paint_correct vol 0.45 t 72.05
+15:02:40.724 [PaintSfx] sfx ma_cork_pop vol 0.32 t 72.54
+15:02:40.724 [Paint] line PaintSound.sa
+15:02:41.007 [PaintSfx] sfx ma_fatha_whoosh vol 0.17 t 72.84
+15:02:41.592 [PaintSfx] sfx paint_splat vol 0.27 t 73.39
+15:02:41.690 [PaintSfx] sfx paint_brush vol 0.25 t 73.52
+15:02:41.902 [AudioManager] voice assets/GamePlay2/LetterSA.m4a finished after 1102 ms
+15:02:41.903 [Paint] line PaintVoice.good1 (not recorded yet: silent 1200 ms)
+15:02:42.475 [Paint] painted:hills
+15:02:42.475 [Paint] flip
+15:02:42.724 [PaintSfx] sfx paint_stage_whoosh vol 0.23 t 74.55
+15:02:45.224 [Paint] round
+15:02:45.224 [Paint] round1:ra
+15:02:45.224 [PaintSfx] sfx paint_bubbles_rise vol 0.32 t 77.04
+15:02:46.306 [Paint] line PaintVoice.find2 (not recorded yet: silent 2200 ms)
+15:02:48.515 [Paint] line PaintSound.ra
+15:02:49.666 [AudioManager] voice assets/GamePlay1/LetterRA.m4a finished after 1098 ms
+15:02:50.957 [Paint] autoplay: tap ma (wrong)
+15:02:50.957 [PaintSfx] sfx paint_select_pop vol 0.50 t 82.77
+15:02:50.958 [Paint] wrong:ma
+15:02:50.958 [PaintSfx] sfx paint_wrong_wobble vol 0.32 t 82.77
+15:02:50.958 [Paint] line PaintSound.ma
+15:02:52.201 [AudioManager] voice assets/GamePlay4/MaIntro04_Ma_1.m4a finished after 1117 ms
+15:02:52.202 [Paint] line PaintVoice.wrong (not recorded yet: silent 2400 ms)
+15:02:54.606 [Paint] line PaintSound.ra
+15:02:55.766 [AudioManager] voice assets/GamePlay1/LetterRA.m4a finished after 1100 ms
+15:02:56.990 [Paint] autoplay: tap ra
+15:02:56.991 [PaintSfx] sfx paint_select_pop vol 0.50 t 88.72
+15:02:56.991 [Paint] correct:ra
+15:02:56.991 [PaintSfx] sfx paint_correct vol 0.45 t 88.72
+15:02:57.473 [PaintSfx] sfx ma_cork_pop vol 0.32 t 89.20
+15:02:57.474 [Paint] line PaintSound.ra
+15:02:57.757 [PaintSfx] sfx ma_fatha_whoosh vol 0.17 t 89.50
+15:02:58.396 [PaintSfx] sfx paint_splat vol 0.27 t 90.04
+15:02:58.456 [PaintSfx] sfx paint_brush vol 0.25 t 90.17
+15:02:58.721 [AudioManager] voice assets/GamePlay1/LetterRA.m4a finished after 1131 ms
+15:02:58.721 [Paint] line PaintVoice.good2 (not recorded yet: silent 1200 ms)
+15:02:59.241 [Paint] painted:mountains
+15:02:59.241 [Paint] flip
+15:02:59.498 [PaintSfx] sfx paint_stage_whoosh vol 0.23 t 91.20
+15:03:01.990 [Paint] stage
+15:03:01.990 [PaintSfx] sfx paint_stage_whoosh vol 0.38 t 93.69
+15:03:01.991 [Paint] line PaintVoice.stage2 (not recorded yet: silent 2000 ms)
+15:03:04.073 [Paint] round
+15:03:04.073 [Paint] round2:ma
+15:03:04.074 [PaintSfx] sfx paint_bubbles_rise vol 0.32 t 95.70
+15:03:05.307 [Paint] line PaintVoice.find3 (not recorded yet: silent 1600 ms)
+15:03:06.912 [Paint] line PaintSound.ma
+15:03:08.080 [AudioManager] voice assets/GamePlay4/MaIntro04_Ma_1.m4a finished after 1124 ms
+15:03:15.174 [Paint] hint1
+15:03:15.174 [PaintSfx] sfx paint_hint_twinkle vol 0.30 t 106.74
+15:03:15.174 [Paint] line PaintVoice.hint (not recorded yet: silent 1800 ms)
+15:03:16.980 [Paint] line PaintSound.ma
+15:03:18.123 [AudioManager] voice assets/GamePlay4/MaIntro04_Ma_1.m4a finished after 1097 ms
+15:03:19.340 [Paint] autoplay: tap ma
+15:03:19.340 [PaintSfx] sfx paint_select_pop vol 0.50 t 110.87
+15:03:19.341 [Paint] correct:ma
+15:03:19.341 [PaintSfx] sfx paint_correct vol 0.45 t 110.87
+15:03:19.823 [PaintSfx] sfx ma_cork_pop vol 0.32 t 111.35
+15:03:19.824 [Paint] line PaintSound.ma
+15:03:20.107 [PaintSfx] sfx ma_fatha_whoosh vol 0.17 t 111.65
+15:03:20.677 [PaintSfx] sfx paint_splat vol 0.27 t 112.20
+15:03:20.790 [PaintSfx] sfx paint_brush vol 0.25 t 112.34
+15:03:21.015 [AudioManager] voice assets/GamePlay4/MaIntro04_Ma_1.m4a finished after 1111 ms
+15:03:21.016 [Paint] line PaintVoice.good3 (not recorded yet: silent 1200 ms)
+15:03:21.574 [Paint] painted:sun
+15:03:21.574 [Paint] flip
+15:03:21.823 [PaintSfx] sfx paint_stage_whoosh vol 0.23 t 113.37
+15:03:24.407 [Paint] round
+15:03:24.407 [Paint] round3:sa
+15:03:24.407 [PaintSfx] sfx paint_bubbles_rise vol 0.32 t 115.85
+15:03:25.674 [Paint] line PaintVoice.find1 (not recorded yet: silent 2200 ms)
+15:03:27.910 [Paint] line PaintSound.sa
+15:03:29.051 [AudioManager] voice assets/GamePlay2/LetterSA.m4a finished after 1098 ms
+15:03:30.273 [Paint] autoplay: tap sa
+15:03:30.274 [PaintSfx] sfx paint_select_pop vol 0.50 t 121.67
+15:03:30.274 [Paint] correct:sa
+15:03:30.274 [PaintSfx] sfx paint_correct vol 0.45 t 121.67
+15:03:30.773 [PaintSfx] sfx ma_cork_pop vol 0.32 t 122.17
+15:03:30.774 [Paint] line PaintSound.sa
+15:03:31.057 [PaintSfx] sfx ma_fatha_whoosh vol 0.17 t 122.47
+15:03:31.623 [PaintSfx] sfx paint_splat vol 0.27 t 123.02
+15:03:31.740 [PaintSfx] sfx paint_brush vol 0.25 t 123.15
+15:03:31.983 [AudioManager] voice assets/GamePlay2/LetterSA.m4a finished after 1114 ms
+15:03:31.983 [Paint] line PaintVoice.good1 (not recorded yet: silent 1200 ms)
+15:03:32.557 [Paint] painted:tree
+15:03:32.557 [Paint] flip
+15:03:32.757 [PaintSfx] sfx paint_stage_whoosh vol 0.23 t 124.15
+15:03:35.273 [Paint] stage
+15:03:35.274 [PaintSfx] sfx paint_stage_whoosh vol 0.38 t 126.65
+15:03:35.274 [Paint] line PaintVoice.stage3 (not recorded yet: silent 3400 ms)
+15:03:38.690 [Paint] round
+15:03:38.690 [Paint] round4:ra
+15:03:38.690 [PaintSfx] sfx paint_bubbles_rise vol 0.32 t 130.07
+15:03:39.957 [Paint] line PaintVoice.find2 (not recorded yet: silent 2200 ms)
+15:03:42.165 [Paint] line PaintSound.ra
+15:03:43.318 [AudioManager] voice assets/GamePlay1/LetterRA.m4a finished after 1100 ms
+15:03:44.507 [Paint] autoplay: tap sa (wrong)
+15:03:44.507 [PaintSfx] sfx paint_select_pop vol 0.50 t 135.89
+15:03:44.507 [Paint] wrong:sa
+15:03:44.507 [PaintSfx] sfx paint_wrong_wobble vol 0.32 t 135.89
+15:03:44.507 [Paint] line PaintSound.sa
+15:03:45.741 [AudioManager] voice assets/GamePlay2/LetterSA.m4a finished after 1119 ms
+15:03:45.742 [Paint] line PaintVoice.wrong (not recorded yet: silent 2400 ms)
+15:03:48.147 [Paint] line PaintSound.ra
+15:03:49.298 [AudioManager] voice assets/GamePlay1/LetterRA.m4a finished after 1108 ms
+15:03:50.523 [Paint] autoplay: tap sa (wrong)
+15:03:50.523 [PaintSfx] sfx paint_select_pop vol 0.50 t 141.85
+15:03:50.523 [Paint] wrong:sa
+15:03:50.524 [PaintSfx] sfx paint_wrong_wobble vol 0.32 t 141.85
+15:03:50.524 [Paint] line PaintSound.sa
+15:03:50.524 [Paint] simplified
+15:03:51.733 [AudioManager] voice assets/GamePlay2/LetterSA.m4a finished after 1110 ms
+15:03:51.734 [Paint] line PaintVoice.onlyOne (not recorded yet: silent 1800 ms)
+15:03:53.536 [Paint] line PaintSound.ra
+15:03:54.682 [AudioManager] voice assets/GamePlay1/LetterRA.m4a finished after 1099 ms
+15:03:55.873 [Paint] autoplay: tap ra
+15:03:55.874 [PaintSfx] sfx paint_select_pop vol 0.50 t 147.14
+15:03:55.874 [Paint] correct:ra
+15:03:55.874 [PaintSfx] sfx paint_correct vol 0.45 t 147.14
+15:03:56.373 [PaintSfx] sfx ma_cork_pop vol 0.32 t 147.62
+15:03:56.374 [Paint] line PaintSound.ra
+15:03:56.640 [PaintSfx] sfx ma_fatha_whoosh vol 0.17 t 147.92
+15:03:57.209 [PaintSfx] sfx paint_splat vol 0.27 t 148.47
+15:03:57.323 [PaintSfx] sfx paint_brush vol 0.25 t 148.60
+15:03:57.583 [AudioManager] voice assets/GamePlay1/LetterRA.m4a finished after 1116 ms
+15:03:57.583 [Paint] line PaintVoice.good2 (not recorded yet: silent 1200 ms)
+15:03:58.107 [Paint] painted:flowers
+15:03:58.107 [Paint] flip
+15:03:58.343 [PaintSfx] sfx paint_stage_whoosh vol 0.23 t 149.62
+15:04:00.907 [Paint] round
+15:04:00.907 [Paint] round5:ma
+15:04:00.907 [PaintSfx] sfx paint_bubbles_rise vol 0.32 t 152.12
+15:04:02.174 [Paint] line PaintVoice.find3 (not recorded yet: silent 1600 ms)
+15:04:03.779 [Paint] line PaintSound.ma
+15:04:04.918 [AudioManager] voice assets/GamePlay4/MaIntro04_Ma_1.m4a finished after 1095 ms
+15:04:06.124 [Paint] autoplay: tap ma
+15:04:06.125 [PaintSfx] sfx paint_select_pop vol 0.50 t 157.30
+15:04:06.125 [Paint] correct:ma
+15:04:06.125 [PaintSfx] sfx paint_correct vol 0.45 t 157.30
+15:04:06.624 [PaintSfx] sfx ma_cork_pop vol 0.32 t 157.80
+15:04:06.624 [Paint] line PaintSound.ma
+15:04:06.906 [PaintSfx] sfx ma_fatha_whoosh vol 0.17 t 158.10
+15:04:07.473 [PaintSfx] sfx paint_splat vol 0.27 t 158.65
+15:04:07.590 [PaintSfx] sfx paint_brush vol 0.25 t 158.79
+15:04:07.819 [AudioManager] voice assets/GamePlay4/MaIntro04_Ma_1.m4a finished after 1115 ms
+15:04:07.819 [Paint] line PaintVoice.good3 (not recorded yet: silent 1200 ms)
+15:04:08.374 [Paint] painted:kite
+15:04:08.374 [Paint] flip
+15:04:08.608 [PaintSfx] sfx paint_stage_whoosh vol 0.23 t 159.80
+15:04:11.139 [Paint] finale
+15:04:11.140 [PaintSfx] sfx paint_complete_harp vol 0.40 t 162.30
+15:04:11.140 [Paint] line PaintVoice.done (not recorded yet: silent 1800 ms)
+15:04:14.774 [Paint] alive
+15:04:14.774 [PaintSfx] sfx paint_reveal_harp vol 0.45 t 165.94
+15:04:14.774 [Paint] line PaintVoice.alive (not recorded yet: silent 2000 ms)
+15:04:16.791 [Paint] line PaintVoice.champion (not recorded yet: silent 3200 ms)
+15:04:16.791 [PaintSfx] sfx paint_bubbles_rise vol 0.26 t 167.95
+15:04:19.997 [Paint] line PaintSound.ra
+15:04:21.149 [AudioManager] voice assets/GamePlay1/LetterRA.m4a finished after 1108 ms
+15:04:21.149 [Paint] line PaintSound.sa
+15:04:22.306 [AudioManager] voice assets/GamePlay2/LetterSA.m4a finished after 1097 ms
+15:04:22.306 [Paint] line PaintSound.ma
+15:04:23.467 [AudioManager] voice assets/GamePlay4/MaIntro04_Ma_1.m4a finished after 1099 ms
+15:04:23.490 [Paint] bye
+15:04:23.491 [PaintSfx] sfx ma_celebrate_fanfare vol 0.27 t 174.47
+15:04:23.491 [Paint] line PaintVoice.goodbye (not recorded yet: silent 2800 ms)
+15:04:23.707 [PaintSfx] sfx ma_cork_pop vol 0.40 t 174.72
+15:04:23.923 [PaintSfx] sfx ma_confetti_horn vol 0.32 t 174.94
+15:04:28.991 [PaintSfx] loop fade-out ambMeadow
+15:04:28.991 [PaintSfx] loop fade-out ambMagic
+15:04:28.992 [PaintSfx] loop fade-out potBubbles
+15:04:29.790 [Paint] done
+15:04:30.111 [AudioManager] play UiSfx.uiPop → assets/audio/ui/placeholder_ui_pop.wav

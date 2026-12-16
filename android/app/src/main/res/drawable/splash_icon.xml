@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+ system splash icon (288dp canvas, 192dp visible circle):
+     the official rounded tile at 160dp, the same size Flutter's splash starts
+     from, so the hand-off has no jump. Corner radius 34/105 of the side. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="288dp" android:height="288dp"
+    android:viewportWidth="288" android:viewportHeight="288">
+  <path android:fillColor="#F7E8DC"
+      android:pathData="M115.81,64L172.19,64A51.81,51.81 0,0 1,224 115.81L224,172.19A51.81,51.81 0,0 1,172.19 224L115.81,224A51.81,51.81 0,0 1,64 172.19L64,115.81A51.81,51.81 0,0 1,115.81 64Z"/>
+  <group android:scaleX="0.635" android:scaleY="0.635"
+      android:translateX="103.36" android:translateY="105.9">
+    <path android:fillColor="#BF5629" android:pathData="M20,44L30,6L58,34Z M108,44L98,6L70,34Z"/>
+    <path android:fillColor="#E07C3C" android:pathData="M64,24C96,24 112,50 112,74C112,100 92,114 64,114C36,114 16,100 16,74C16,50 32,24 64,24Z"/>
+    <path android:fillColor="#FBEFE2" android:pathData="M64,58C84,58 96,72 96,86C96,104 80,112 64,112C48,112 32,104 32,86C32,72 44,58 64,58Z"/>
+    <path android:fillColor="#3A2E26" android:pathData="M42,64a6,6 0,1 0,12 0a6,6 0,1 0,-12 0Z M74,64a6,6 0,1 0,12 0a6,6 0,1 0,-12 0Z M58,79a6,5 0,1 0,12 0a6,5 0,1 0,-12 0Z"/>
+  </group>
+</vector>

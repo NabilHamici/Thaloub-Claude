@@ -1,53 +1,42 @@
-# Design system (M0.2)
+# Design system (M0.2 → Task 2 premium)
 
-Tokens live in `lib/app/theme/`. Widgets in `lib/app/widgets/`. Screens must not hard-code colours, sizes, or fonts.
+Tokens: `lib/app/theme/`. Widgets: `lib/app/widgets/`. Screens must not hard-code colours, sizes, or fonts.
+
+**SoT:** `docs/reference/home_premium.html`
 
 ## Colour tokens (`AppColors`)
 
 | Token | Value | Role |
 |---|---|---|
-| `letterRa` | `#7B3FE4` | Letter ر |
-| `letterSin` | `#13A777` | Letter س |
-| `letterMim` | `#F5871F` | Letter م |
-| `ctaStart` → `ctaEnd` | `#FFB52E` → `#FF7A18` | Primary CTA fill |
-| `ctaEdge` | `#C4560B` | CTA bottom edge / press shelf |
-| `ink` | `#2A1B54` | Body text |
-| `paper` | `#FFF8EC` | Card surfaces |
-| `glass` | white @ ~82% | HUD chips / glass buttons |
-| `purpleDeep` → `purpleMid` | `#2B1B6B` → `#5B2FB8` | Purple environment |
-| Sky / hills / trees | HTML preview palette | `SceneBackground` forest |
+| `letterRa` / `letterSin` / `letterMim` | `#9A6BFF` / `#22D3A0` / `#FFA33F` | Letter gems + path |
+| `gold` | `#FFD36B` | Eyebrows |
+| `ctaHighlight` → `ctaEnd` | `#FFC247` → `#FF7A18` | Primary CTA |
+| `glassFill` / `glassBorder` | white @ 15%→4.5% / 18% | Frosted panels |
+| `stageTop` → `stageBottom` | `#170D4C` → `#09051F` | Aurora stage |
+| Hills / rim / disc / halo | HTML hill + pedestal palette | `SceneBackground` + hero |
 
 ## Typography (`AppTypography`)
 
 - Family: **Cairo**
 - Display / buttons: weight **800–900**, `height` **1.8**
-- Body / labels: weight **600**, `height` **1.55**
-
-## Spacing / radii / motion
-
-- Touch: secondary **56**, primary **72**; CTA press travel **5** dp
-- Card radius **32** (28–36 range)
-- Entrance **400–700** ms (`easeOutBack`); ambient loop **12** s; CTA pulse **1.8** s
+- Body / labels: weight **600–700**, `height` **1.55**
+- Also: `eyebrow`, `homeTitle`, `wordHero`, `meta`
 
 ## Components
 
 | Widget | Notes |
 |---|---|
-| `PrimaryButton` | Orange pill, edge shadow, press-down, optional glow pulse |
-| `GlassIconButton` | Round glass, min 56 |
-| `StarChip` | Gold star + count; debug long-press → gallery |
-| `BadgePill` | e.g. «جديد» |
-| `ContentCard` | Rounded card, soft shadow, inner highlight, white label tab |
-| `SceneBackground` | Sky, sun breath, clouds, hills, trees, windmill, butterflies, flowers; one `AnimationController`; `RepaintBoundary`; respects reduce-motion |
-| `PathTrail` | 9 data-driven stops (3 clip / 6 game); done / current / locked |
-| `ThaloobPlaceholder` | Cropped front pose from `FTH-01-THALOOB-PREVIEW.png`; bob + blink transforms |
+| `SceneBackground` | Aurora blobs, stars, fireflies, rimmed hills; one clock; RepaintBoundaries |
+| `GlassCard` | Frosted panel + gradient border + top highlight; `useBlur` fallback |
+| `GlassIconButton` | Round glass HUD |
+| `StarChip` | Glass pill + gold star coin |
+| `GemLetter` | Glossy floating letter orb |
+| `PrimaryButton` | Orange pill, sweep, pulse, press shelf |
+| `PathTrail` | Glass bar, RTL 9 stops, captions, lock + current ring |
+| `Eyebrow` | Gold label + hairlines |
+| `DesignStage` | 1280×720 fit |
+| `ContentCard` / `BadgePill` | Kept for gallery / older surfaces |
 
-## Reduce motion
+## Thaloob
 
-- Platform: `MediaQuery.disableAnimationsOf`
-- Gallery: debug Switch override
-- Ambient layers freeze; entrances jump to end; CTA/path pulse off
-
-## Visual reference
-
-Forest look matched to Desktop `Thaloob Paint Bubbles.html` (not copied into the repo). Purple environment tokens are available for later shells.
+Home talks only to `ThaloobController`. Current renderer: `CodeThaloobController` + `ThaloobView` (layered FRONT SVG). See `docs/rive_animator_brief.md`.

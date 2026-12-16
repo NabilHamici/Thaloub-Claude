@@ -16,20 +16,57 @@ dependencies:
   flame: 1.38.2
   rive: 0.14.11
   flutter_riverpod: 3.5.0
+  flutter_svg: 2.2.3
+  webview_flutter: 4.13.0
+  audioplayers: 6.5.0
+  # Local-first persistence (Stage 1, PDF §8.5 p24): SQLite with migrations.
+  sqflite: 2.4.7
+  path_provider: 2.1.6
+  # Pack document and asset checksums (PDF CONTENT-01, p26).
+  crypto: 3.0.8
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  # On-device checks (restart persistence on the iOS simulator / devices).
+  integration_test:
+    sdk: flutter
   flutter_lints: 6.0.0
+  # Host-side SQLite for unit tests of the local store.
+  sqflite_common_ffi: 2.4.8
 
 flutter:
   uses-material-design: true
 
   assets:
+    - assets/content/
     - assets/packs/fatha_1_0_0/audio/
     - assets/packs/fatha_1_0_0/audio/extra/
     - assets/packs/fatha_1_0_0/art/thaloob/
+    - assets/dev/thaloob_spike/
+    - assets/dev/thaloob_spike/front/
+    - assets/dev/thaloob_spike/side/
     - assets/fonts/
+    - assets/ui/
+    - assets/ui/path_cards/
+    - assets/ui/path_cards/home/
+    - assets/games/
+    - assets/games/join/
+    - assets/games/trail/
+    - assets/audio/ui/
+    - assets/audio/ma_sfx/
+    - assets/audio/paint_sfx/
+    - assets/audio/join_sfx/
+    - assets/audio/trail_sfx/
+    - assets/audio/thaloub_sfx/
+    - assets/AdventureScreen/
+    - assets/GamePlay1/
+    - assets/GamePlay2/
+    - assets/GamePlay3/
+    - assets/GamePlay4/
+    - assets/GamePlay5/
+    - assets/GamePlay6/
+    - assets/GamePlay7/
 
   fonts:
     - family: Cairo

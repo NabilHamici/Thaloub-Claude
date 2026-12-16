@@ -1,5 +1,9 @@
 export 'badge_pill.dart';
 export 'content_card.dart';
+export 'design_stage.dart';
+export 'eyebrow.dart';
+export 'gem_letter.dart';
+export 'glass_card.dart';
 export 'glass_icon_button.dart';
 export 'path_trail.dart';
 export 'primary_button.dart';

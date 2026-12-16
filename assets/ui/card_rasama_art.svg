@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 320" aria-hidden="true">
+  <defs>
+    <linearGradient id="c1sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#52C8FF"/>
+      <stop offset=".62" stop-color="#B8EEFF"/>
+      <stop offset="1" stop-color="#FFF1C9"/>
+    </linearGradient>
+    <radialGradient id="bR" cx=".35" cy=".3" r=".85">
+      <stop offset="0" stop-color="#B38AFF"/>
+      <stop offset="1" stop-color="#6B2FD6"/>
+    </radialGradient>
+    <radialGradient id="bS" cx=".35" cy=".3" r=".85">
+      <stop offset="0" stop-color="#58E6B2"/>
+      <stop offset="1" stop-color="#0E8F62"/>
+    </radialGradient>
+    <radialGradient id="bM" cx=".35" cy=".3" r=".85">
+      <stop offset="0" stop-color="#FFC27A"/>
+      <stop offset="1" stop-color="#E56F0C"/>
+    </radialGradient>
+  </defs>
+  <rect width="256" height="320" fill="url(#c1sky)"/>
+  <circle cx="214" cy="50" r="52" fill="#FFF7C2" opacity=".7"/>
+  <circle cx="214" cy="50" r="30" fill="#FFE066"/>
+  <ellipse cx="48" cy="58" rx="36" ry="13" fill="#fff" opacity=".85"/>
+  <ellipse cx="72" cy="50" rx="26" ry="14" fill="#fff" opacity=".85"/>
+  <path d="M0 238 C50 200 110 214 160 232 C200 246 230 232 256 222 V320 H0Z" fill="#5ED38F"/>
+  <path d="M0 270 C70 250 150 276 256 258 V320 H0Z" fill="#35B56E"/>
+  <g stroke="#7A4A1E" stroke-width="9" stroke-linecap="round">
+    <path d="M92 196 L66 286"/>
+    <path d="M164 196 L190 286"/>
+    <path d="M128 190 L128 292"/>
+  </g>
+  <g transform="rotate(-4 128 138)">
+    <rect x="52" y="64" width="152" height="130" rx="10" fill="#fff" stroke="#8A5A28" stroke-width="7"/>
+    <rect x="62" y="74" width="132" height="110" rx="4" fill="#E9F8FF"/>
+    <circle cx="156" cy="104" r="16" fill="#FFD84D"/>
+    <path d="M62 160 C92 128 118 150 140 142 C164 134 180 140 194 150 V184 H62Z" fill="#43C987"/>
+    <path d="M62 174 C100 160 140 182 194 168 V184 H62Z" fill="#7B3FE4" opacity=".85"/>
+    <path d="M70 112 q18 -16 36 0" stroke="#F5871F" stroke-width="7" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- letter bubble circles only  letters rendered in Flutter Text -->
+  <g>
+    <circle cx="52" cy="110" r="36" fill="url(#bR)" stroke="#fff" stroke-width="4"/>
+    <ellipse cx="40" cy="95" rx="9" ry="5" fill="#fff" opacity=".55" transform="rotate(-30 40 95)"/>
+  </g>
+  <g>
+    <circle cx="206" cy="150" r="38" fill="url(#bS)" stroke="#fff" stroke-width="4"/>
+    <ellipse cx="193" cy="134" rx="9" ry="5" fill="#fff" opacity=".55" transform="rotate(-30 193 134)"/>
+  </g>
+  <g>
+    <circle cx="128" cy="40" r="30" fill="url(#bM)" stroke="#fff" stroke-width="4"/>
+    <ellipse cx="118" cy="28" rx="7" ry="4" fill="#fff" opacity=".55" transform="rotate(-30 118 28)"/>
+  </g>
+  <g transform="rotate(-32 40 262)">
+    <rect x="14" y="256" width="62" height="11" rx="5" fill="#9A6A32" stroke="#6B4520" stroke-width="2"/>
+    <path d="M76 255 q24 5.5 0 12z" fill="#7B3FE4" stroke="#4B1FA8" stroke-width="2"/>
+  </g>
+  <circle cx="102" cy="258" r="6" fill="#7B3FE4"/>
+  <circle cx="116" cy="270" r="4" fill="#13A777"/>
+  <circle cx="94" cy="274" r="3.5" fill="#F5871F"/>
+  <g fill="#FFE27A" stroke="#E0A800" stroke-width="1.5">
+    <path d="M232 110l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/>
+    <path d="M20 186l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/>
+  </g>
+</svg>

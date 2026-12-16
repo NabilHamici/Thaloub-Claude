@@ -1,0 +1,1334 @@
+import 'dart:async';
+import 'dart:math' as math;
+
+import 'package:flame/components.dart';
+import 'package:flame/events.dart';
+import 'package:flame/game.dart';
+import 'package:flutter/foundation.dart' show debugPrint, visibleForTesting;
+import 'package:flutter/painting.dart';
+import 'package:flutter/widgets.dart' show AppLifecycleState, BuildContext, EdgeInsets, MediaQuery;
+
+import '../../app/theme/app_colors.dart';
+import '../../character/thaloub_actor/thaloub_actor_component.dart';
+import '../common/design_camera.dart';
+import '../common/voice_line_director.dart';
+import '../paint/paint_voice.dart';
+import '../sa_balloons/sa_balloons.dart' show BalloonFx;
+import 'trail_art.dart';
+import 'trail_sfx.dart';
+import 'trail_voice.dart';
+
+enum TrailPhase {
+  idle,
+
+  // —— Intro ——
+  /// Thaloub walks into the grey meadow and notices the colours are asleep.
+  arrive,
+
+  /// "If we read the word… the colours wake up!" — the word appears.
+  explain,
+
+  /// He reads it himself: paw under the word, right to left, each sound.
+  demo,
+
+  /// "Your turn!"
+  yourTurn,
+
+  // —— Game ——
+  round,
+
+  /// Between round 4 and 5: he hops up the stones to the summit.
+  climb,
+
+  // —— Finale ——
+  painted,
+  celebrate,
+  bye,
+  done,
+}
+
+/// The kind of each of the five rounds.
+enum TrailRoundKind {
+  /// Slide (or tap the letters in order) and hear every sound; numbered
+  /// guides and an arrow.
+  listen,
+
+  /// The same, quickly, so the sounds join into the word.
+  faster,
+
+  /// No guides: read it alone.
+  alone,
+
+  /// Three word cards made of the same three sounds: find رَسَمَ (slide a
+  /// card to hear it, tap it to choose).
+  find,
+
+  /// The word on the great canvas: reading it paints the picture.
+  canvas,
+}
+
+/// A word card of round 4.
+class TrailCard {
+  TrailCard(this.letters, this.home);
+  final List<PaintLetter> letters;
+  Offset home;
+  double alpha = 1, wobble = 0, glow = 0, lift = 0;
+  bool gone = false;
+  final List<double> lit = <double>[0, 0, 0];
+  bool get isWord => letters[0] == PaintLetter.ra && letters[1] == PaintLetter.sa && letters[2] == PaintLetter.ma;
+}
+
+/// Path step 9 — «مَسارُ الصَّوتِ وَالقِراءَة»: the last step. Slide a finger
+/// along رَسَمَ from right to left, hear رَ … سَ … مَ, faster until the
+/// sounds join, then read the word alone, find it among others, and read it
+/// on the great canvas — which paints itself. Every reading wakes part of
+/// the grey world back to colour.
+class TrailGame extends FlameGame with TapCallbacks, DragCallbacks {
+  TrailGame({this.onComplete, this.onHome, this.reduceMotion = false});
+
+  final void Function()? onComplete;
+  final void Function()? onHome;
+  final bool reduceMotion;
+
+  static bool get autoplay => const String.fromEnvironment('TRAIL_AUTOPLAY') == '1';
+  bool autoPlay = autoplay;
+
+  static const double kWorldU = 1.85;
+  static const double hintAfter = 7;
+  static const int simplifyAfter = 2;
+
+  /// Round 2: a reading slower than this (first to last sound) asks for a
+  /// quicker one (twice at most).
+  static const double fastEnough = 1.8;
+
+  static const PaintLetter ra = PaintLetter.ra, sa = PaintLetter.sa, ma = PaintLetter.ma;
+  static const List<PaintLetter> rasama = <PaintLetter>[ra, sa, ma];
+
+  static const List<TrailRoundKind> rounds = <TrailRoundKind>[TrailRoundKind.listen, TrailRoundKind.faster, TrailRoundKind.alone, TrailRoundKind.find, TrailRoundKind.canvas];
+
+  /// Round 4's cards: the word and two others made of the same sounds.
+  static const List<List<PaintLetter>> cardWords = <List<PaintLetter>>[
+    <PaintLetter>[ra, sa, ma],
+    <PaintLetter>[sa, ma, ra],
+    <PaintLetter>[ma, ra, sa],
+  ];
+
+  static const List<String> cheers = <String>['joinTwirl', 'paintFlip', 'joinDance', 'joinCartwheel'];
+
+  /// Voiced span (seconds) of each letter recording, for blending.
+  static const Map<PaintLetter, (double, double)> voiced = <PaintLetter, (double, double)>{
+    PaintLetter.ra: (.27, .61),
+    PaintLetter.sa: (.11, .64),
+    PaintLetter.ma: (.27, .53),
+  };
+
+  final ThaloubActorComponent thaloob = ThaloubActorComponent(worldU: kWorldU, groundY: TrailLayout.floor);
+  final VoiceLineDirector<VoiceLine> voice = VoiceLineDirector<VoiceLine>(tag: 'Trail');
+  final TrailMixer sound = TrailMixer();
+  final BalloonFx fx = BalloonFx();
+  final math.Random _rnd = math.Random(9);
+
+  TrailPhase phase = TrailPhase.idle;
+  double t = 0, phaseT = 0;
+  bool started = false, finishing = false;
+
+  double worldWidth = 1280, worldHeight = 720;
+  Vector2 logicalCanvas = Vector2(1280, 720);
+  EdgeInsets safeInsets = EdgeInsets.zero;
+  TrailLayout layout = TrailLayout(1280, 720);
+
+  final List<void Function()> _next = <void Function()>[];
+  final List<(double, void Function())> _timers = <(double, void Function())>[];
+  void _later(double secs, void Function() f) => _timers.add((t + secs, f));
+  int _pendingVoice = 0;
+
+  // —— World ——
+  /// Colour coming back: (centre, final radius, start time).
+  final List<(Offset, double, double)> reveals = <(Offset, double, double)>[];
+  double lanterns = 0, bloom = 0, pages = 0, fireflies = 0, wordAlpha = 0, canvasGlow = 0, paintDone = 0, paintTarget = 0, fade = 0;
+
+  // —— Reading ——
+  final List<double> lit = <double>[0, 0, 0];
+  final List<double> bounce = <double>[0, 0, 0];
+  int nextL = 0;
+  final List<double> hitAt = <double>[0, 0, 0];
+  bool dragging = false, wrongWay = false;
+  int _firstHit = -1;
+  final List<Offset> trail = <Offset>[];
+  int? _cardDrag;
+  final List<TrailCard> cards = <TrailCard>[];
+
+  // —— Round state ——
+  int round = -1;
+  int stars = 0;
+  double starPop = 0;
+  bool canTap = false, locked = false, _asked = false, roundDone = false;
+  double _lockT = 0, idleT = 0, hintT = 0;
+  int wrongs = 0, hints = 0, slowTries = 0, _cheer = 0;
+  int _finaleStep = 0;
+  double _fireT = 0;
+
+  final Set<TrailVoice> _interrupted = <TrailVoice>{};
+
+  @visibleForTesting
+  final List<String> beats = <String>[];
+  @visibleForTesting
+  int replays = 0, totalWrongs = 0, totalHints = 0, readings = 0, blends = 0, letterSounds = 0;
+
+  @override
+  Color backgroundColor() => const Color(0xFFB9A4D8);
+
+  // ------------------------------------------------------------ setup
+
+  @override
+  Future<void> onLoad() async {
+    if (hasLayout) {
+      logicalCanvas = canvasSize.clone();
+      applyRunnerCamera(this, canvasSize);
+    } else {
+      applyRunnerCamera(this, logicalCanvas);
+    }
+    _syncWorld();
+    fx.reduce = reduceMotion;
+    await world.add(_Back(this)..priority = -20);
+    await world.add(thaloob..priority = 0);
+    await world.add(_Front(this)..priority = 10);
+    await world.add(_Hud(this)..priority = 20);
+  }
+
+  @override
+  void onGameResize(Vector2 size) {
+    super.onGameResize(size);
+    logicalCanvas = size.clone();
+    applyRunnerCamera(this, size);
+    _syncWorld();
+  }
+
+  void _syncWorld() {
+    final double z = camera.viewfinder.zoom;
+    if (z > 0 && logicalCanvas.x > 1 && logicalCanvas.y > 1) {
+      worldWidth = logicalCanvas.x / z;
+      worldHeight = logicalCanvas.y / z;
+    }
+    final EdgeInsets s = safeWorld;
+    layout = TrailLayout(worldWidth, worldHeight, left: s.left, right: s.right);
+    final List<Offset> cp = layout.cards(cards.length);
+    for (int i = 0; i < cards.length; i++) {
+      cards[i].home = cp[i];
+    }
+  }
+
+  EdgeInsets get safeWorld {
+    final double z = camera.viewfinder.zoom;
+    if (z <= 0) {
+      return EdgeInsets.zero;
+    }
+    return EdgeInsets.only(left: safeInsets.left / z, right: safeInsets.right / z, top: safeInsets.top / z, bottom: safeInsets.bottom / z);
+  }
+
+  void syncSafeInsets(BuildContext context) {
+    final EdgeInsets e = MediaQuery.paddingOf(context);
+    if (e != safeInsets) {
+      safeInsets = e;
+      _syncWorld();
+    }
+  }
+
+  double get hudBtnRadius {
+    final double z = camera.viewfinder.zoom;
+    return z <= 0 ? 31 : (24 / z).clamp(31.0, 48.0);
+  }
+
+  void _beat(String b) {
+    beats.add(b);
+    debugPrint('[Trail] $b');
+  }
+
+  void _setPhase(TrailPhase p) {
+    phase = p;
+    phaseT = 0;
+    _beat(p.name);
+  }
+
+  bool heard(TrailVoice v) => voice.spoke(v) || _interrupted.contains(v);
+
+  /// Nothing said, queued, about to be said, or being blended.
+  bool get quiet => voice.idle && _pendingVoice == 0 && t >= _blendUntil;
+  double _blendUntil = 0;
+
+  TrailRoundKind? get kind => round >= 0 && round < rounds.length ? rounds[round] : null;
+
+  /// The word being read right now (rounds 1–3 and the demo: in the
+  /// middle; round 5: on the canvas).
+  WordGeom get word {
+    if (kind == TrailRoundKind.canvas || phase == TrailPhase.painted || phase == TrailPhase.celebrate || phase == TrailPhase.bye) {
+      final Rect c = layout.canvas;
+      return WordGeom(rasama, c.center + Offset(0, c.height * .02), c.height * .5);
+    }
+    return WordGeom(rasama, layout.wordCentre, layout.wordSize);
+  }
+
+  bool get guides => kind == TrailRoundKind.listen || kind == TrailRoundKind.faster || phase == TrailPhase.demo;
+
+  // ------------------------------------------------------------ lifecycle
+
+  void start() {
+    if (started) {
+      return;
+    }
+    started = true;
+    t = 0;
+    voice.reset();
+    final FoxActor a = thaloob.actor;
+    a.reset();
+    thaloob.fx.clear();
+    final double startX = worldWidth - safeWorld.right + 140;
+    thaloob.place(startX, view: 'side', facingDir: -1);
+    thaloob.homeWorldX = layout.thaloubX;
+    a.onCue = _onCue;
+    a.loco.onPlant = (String foot) => sound.play(TrailSfx.stepGrass, gain: foot == 'L' ? 1.1 : .9);
+    sound.bed(TrailSfx.ambMeadow, gain: .7, fade: 2);
+    sound.bed(TrailSfx.ambBirds, gain: .6, fade: 3);
+    _marks();
+    _setPhase(TrailPhase.arrive);
+    voice.say(TrailVoice.arrive);
+    thaloob.play('trailArrive');
+  }
+
+  void cancelForExit() {
+    voice.stop();
+    sound.dispose();
+  }
+
+  @override
+  void onRemove() {
+    cancelForExit();
+    super.onRemove();
+  }
+
+  @override
+  void lifecycleStateChange(AppLifecycleState state) {
+    super.lifecycleStateChange(state);
+    if (state == AppLifecycleState.paused || state == AppLifecycleState.hidden) {
+      for (final TrailVoice v in TrailVoice.values) {
+        if (v.once && voice.requested(v) && !voice.spoke(v)) {
+          _interrupted.add(v);
+        }
+      }
+      voice.stop();
+      sound.pause();
+      _endStroke(cancel: true);
+    } else if (state == AppLifecycleState.resumed) {
+      sound.resume();
+    } else if (state == AppLifecycleState.detached) {
+      cancelForExit();
+    }
+  }
+
+  // ------------------------------------------------------------ cues
+
+  void _onCue(String c) {
+    switch (c) {
+      case 'notice':
+        _beat('notice');
+        voice.say(TrailVoice.faded);
+      case 'arrived':
+        _beat('arrived');
+      case 'r0':
+      case 'r1':
+      case 'r2':
+        _hit(int.parse(c.substring(1)), demo: true);
+      case 'read':
+        if (phase == TrailPhase.demo) {
+          _later(.3, () {
+            blend(rasama);
+            _pendingVoice++;
+            _later(1.3, () {
+              _pendingVoice--;
+              voice.say(TrailVoice.word);
+            });
+          });
+          _beat('demoRead');
+        }
+      case 'hop':
+        sound.play(TrailSfx.step, gain: 1.2);
+      case 'across':
+        _beat('summit');
+        _next.add(() {
+          thaloob.actor.turn('front');
+          _startRound(4);
+        });
+      case 'tada':
+        _beat('tada');
+        sound.play(TrailSfx.fanfare);
+        sound.later(.4, TrailSfx.confetti);
+        _fireT = 0;
+        _finaleStep = 2;
+        voice.say(TrailVoice.champion);
+        voice.say(TrailVoice.goodbye);
+        _next.add(() => thaloob.play('goodbye'));
+      default:
+        break;
+    }
+  }
+
+  // ------------------------------------------------------------ sound
+
+  /// Plays [letters] as one word from the letter recordings: each starts
+  /// where the previous one's voice ends (+[gap] s) — the sounds join.
+  void blend(List<PaintLetter> letters, {double gap = .05, double at = 0}) {
+    blends++;
+    double when = at;
+    for (int i = 0; i < letters.length; i++) {
+      final PaintLetter l = letters[i];
+      final (double s0, double s1) = voiced[l]!;
+      sound.file(l.sound.path, secs: math.max(0, when - s0));
+      when = math.max(0, when - s0) + s1 + gap;
+    }
+    sound.later(when + .05, TrailSfx.chord, gain: .8);
+    _blendUntil = math.max(_blendUntil, t + when + .5);
+    _beat('blend:${letters.map((PaintLetter l) => l.name).join()}');
+  }
+
+  /// A letter heard as the finger reaches it.
+  void _letterSound(PaintLetter l, int i) {
+    letterSounds++;
+    sound.file(l.sound.path);
+    sound.play(<TrailSfx>[TrailSfx.note1, TrailSfx.note2, TrailSfx.note3][i], gain: .7);
+  }
+
+  // ------------------------------------------------------------ input
+
+  Offset _w(Vector2 p) {
+    final Vector2 v = camera.globalToLocal(p);
+    return Offset(v.x, v.y);
+  }
+
+  bool _isHome(Offset w) {
+    final EdgeInsets inset = safeWorld;
+    final double r = hudBtnRadius;
+    return (w - Offset(inset.left + r + 13, inset.top + r + 13)).distance <= r + 8;
+  }
+
+  @override
+  void onTapDown(TapDownEvent event) {
+    if (started && _isHome(_w(event.canvasPosition))) {
+      finishing = true;
+      _beat('home');
+      cancelForExit();
+      onHome?.call();
+    }
+  }
+
+  @override
+  void onTapUp(TapUpEvent event) {
+    if (started && !finishing) {
+      tapAt(_w(event.canvasPosition));
+    }
+  }
+
+  @override
+  void onDragStart(DragStartEvent event) {
+    super.onDragStart(event);
+    if (started && !finishing) {
+      dragStart(_w(event.canvasPosition));
+    }
+  }
+
+  @override
+  void onDragUpdate(DragUpdateEvent event) {
+    super.onDragUpdate(event);
+    if (dragging) {
+      dragMove(_w(event.canvasEndPosition));
+    }
+  }
+
+  @override
+  void onDragEnd(DragEndEvent event) {
+    super.onDragEnd(event);
+    dragEnd();
+  }
+
+  @override
+  void onDragCancel(DragCancelEvent event) {
+    super.onDragCancel(event);
+    _endStroke(cancel: true);
+  }
+
+  bool get accepting => phase == TrailPhase.round && canTap && !locked && !roundDone;
+
+  /// The child takes over: whatever Thaloub was saying stops.
+  int _askTok = 0;
+
+  void _takeOver() {
+    _askTok++;
+    idleT = 0;
+    hintT = 0;
+    if (voice.busy) {
+      final VoiceLine? v = voice.now;
+      if (v is TrailVoice && v.once) {
+        _interrupted.add(v);
+      }
+      voice.stop();
+    }
+    voice.skipQueued();
+  }
+
+  void tapAt(Offset w) {
+    if (phase != TrailPhase.round) {
+      return;
+    }
+    if ((w - layout.replay).distance <= TrailLayout.replayR + 12) {
+      replay();
+      return;
+    }
+    if (!accepting) {
+      return;
+    }
+    if (kind == TrailRoundKind.find) {
+      final int c = _cardAt(w);
+      if (c >= 0) {
+        _choose(c);
+      }
+      return;
+    }
+    final WordGeom g = word;
+    if (!g.band.contains(w)) {
+      return;
+    }
+    final int i = g.letterAtX(w.dx);
+    if (i < 0) {
+      return;
+    }
+    _takeOver();
+    _beat('tap:$i');
+    if (i == nextL) {
+      _hit(i);
+      if (nextL == 3) {
+        _read();
+      }
+    } else {
+      // Out of order: it still says its sound (exploring is fine).
+      bounce[i] = 1;
+      _letterSound(rasama[i], i);
+    }
+  }
+
+  void replay() {
+    if (phase != TrailPhase.round || roundDone || locked) {
+      return;
+    }
+    replays++;
+    idleT = 0;
+    voice.skipQueued();
+    _ask(again: true);
+    _beat('replay');
+  }
+
+  int _cardAt(Offset w) {
+    final Size s = layout.cardSize;
+    for (int i = 0; i < cards.length; i++) {
+      if (!cards[i].gone && Rect.fromCenter(center: cards[i].home, width: s.width, height: s.height).inflate(10).contains(w)) {
+        return i;
+      }
+    }
+    return -1;
+  }
+
+  void dragStart(Offset w) {
+    if (!accepting) {
+      return;
+    }
+    if (kind == TrailRoundKind.find) {
+      final int c = _cardAt(w);
+      if (c < 0) {
+        return;
+      }
+      _cardDrag = c;
+      for (int k = 0; k < 3; k++) {
+        cards[c].lit[k] = 0;
+      }
+    } else if (!word.band.contains(w)) {
+      return;
+    }
+    _takeOver();
+    dragging = true;
+    wrongWay = false;
+    _firstHit = -1;
+    trail
+      ..clear()
+      ..add(w);
+    if (kind != TrailRoundKind.find) {
+      _resetLetters();
+    }
+    _beat('stroke');
+    dragMove(w);
+  }
+
+  void dragMove(Offset w) {
+    if (!dragging) {
+      return;
+    }
+    final Offset prev = trail.isEmpty ? w : trail.last;
+    trail.add(w);
+    if (trail.length > 24) {
+      trail.removeAt(0);
+    }
+    if (_cardDrag != null) {
+      _cardMove(_cardDrag!, prev, w);
+      return;
+    }
+    final WordGeom g = word;
+    if (!g.band.inflate(30).contains(w)) {
+      return;
+    }
+    final int i = g.letterAtX(w.dx);
+    if (i < 0) {
+      return;
+    }
+    if (_firstHit < 0) {
+      _firstHit = i;
+    }
+    if (_firstHit > 0 && w.dx > prev.dx + 4) {
+      // Started on the left and moving right: the wrong way.
+      wrongWay = true;
+    }
+    if (wrongWay) {
+      if (bounce[i] < .2) {
+        bounce[i] = 1;
+      }
+      return;
+    }
+    // Reaching a letter sounds it (and any skipped by a quick swipe).
+    while (nextL <= i && nextL < 3) {
+      _hit(nextL);
+    }
+  }
+
+  void _cardMove(int c, Offset prev, Offset w) {
+    final TrailCard card = cards[c];
+    final Size s = layout.cardSize;
+    final WordGeom g = WordGeom(card.letters, card.home + const Offset(0, 4), s.height * .62);
+    final int i = g.letterAtX(w.dx);
+    if (i < 0 || card.lit[i] > 0) {
+      return;
+    }
+    // Sounds as the finger crosses it, right to left.
+    for (int k = 0; k <= i; k++) {
+      if (card.lit[k] == 0) {
+        card.lit[k] = 1;
+        _letterSound(card.letters[k], k);
+      }
+    }
+  }
+
+  void dragEnd() => _endStroke();
+
+  void _endStroke({bool cancel = false}) {
+    if (!dragging) {
+      return;
+    }
+    dragging = false;
+    final int? c = _cardDrag;
+    _cardDrag = null;
+    if (cancel || c != null) {
+      if (c != null && cards[c].lit.every((double v) => v > 0)) {
+        _beat('cardRead:$c');
+      }
+      return;
+    }
+    if (!accepting) {
+      return;
+    }
+    if (nextL == 3) {
+      _read();
+    } else if (wrongWay) {
+      _beat('wrongWay');
+      _resetLetters();
+      voice.say(TrailVoice.fromRight);
+      hintT = 2.4;
+      sound.play(TrailSfx.wobble, gain: .7);
+      thaloob.play('balloonPoint', 'target');
+    } else if (nextL > 0) {
+      _beat('incomplete:$nextL');
+      voice.say(TrailVoice.finish);
+      sound.play(TrailSfx.hint, gain: .6);
+      final int keep = nextL;
+      _later(2.6, () {
+        if (nextL == keep && !dragging && !roundDone) {
+          _resetLetters();
+        }
+      });
+    }
+  }
+
+  void _resetLetters() {
+    nextL = 0;
+    for (int i = 0; i < 3; i++) {
+      lit[i] = 0;
+    }
+  }
+
+  void _hit(int i, {bool demo = false}) {
+    if (i >= 3) {
+      return;
+    }
+    lit[i] = 1;
+    bounce[i] = 1;
+    hitAt[i] = t;
+    nextL = i + 1;
+    final Rect b = word.boxes[i];
+    fx.sparkle(b.center, 12, color: rasama[i].color);
+    _letterSound(rasama[i], i);
+    if (kind == TrailRoundKind.canvas && !demo) {
+      // Reading the canvas word paints it, a third per sound.
+      paintTarget = (i + 1) / 3 * .9;
+      sound.play(TrailSfx.brush, gain: .9);
+    }
+    _beat('hit:$i');
+  }
+
+  /// All three sounds were heard, in order: the word is read.
+  void _read() {
+    final double pace = hitAt[2] - hitAt[0];
+    final TrailRoundKind k = kind!;
+    if (k == TrailRoundKind.faster && pace > fastEnough && slowTries < 2) {
+      slowTries++;
+      _beat('slow:${pace.toStringAsFixed(1)}');
+      locked = true;
+      _lockT = 1.2;
+      _later(.4, () => blend(rasama, gap: .35));
+      _pendingVoice++;
+      _later(2.6, () {
+        _pendingVoice--;
+        voice.say(TrailVoice.faster);
+        _resetLetters();
+      });
+      return;
+    }
+    readings++;
+    roundDone = true;
+    canTap = false;
+    _beat('read:${pace.toStringAsFixed(1)}');
+    // Hear it read back as one word, then the praise.
+    _later(.35, () => blend(rasama, gap: k == TrailRoundKind.listen ? .2 : .04));
+    _pendingVoice++;
+    _later(1.9, () {
+      _pendingVoice--;
+      voice.say(TrailVoice.word);
+      voice.say(round.isEven ? TrailVoice.praise1 : TrailVoice.praise2);
+    });
+    final String cheer = cheers[_cheer++ % cheers.length];
+    if (k != TrailRoundKind.canvas) {
+      _next.add(() => thaloob.play(cheer));
+    }
+    _reveal(round);
+  }
+
+  void _choose(int c) {
+    final TrailCard card = cards[c];
+    _takeOver();
+    if (card.isWord) {
+      _beat('found:$c');
+      roundDone = true;
+      canTap = false;
+      readings++;
+      card.glow = 1;
+      card.lift = 1;
+      for (final TrailCard o in cards) {
+        if (o != card) {
+          o.gone = true;
+        }
+      }
+      sound.play(TrailSfx.harp);
+      _later(.4, () => blend(rasama, gap: .04));
+      _pendingVoice++;
+      _later(2.0, () {
+        _pendingVoice--;
+        voice.say(TrailVoice.found);
+      });
+      _next.add(() => thaloob.play(cheers[_cheer++ % cheers.length]));
+      _reveal(round);
+    } else {
+      wrongs++;
+      totalWrongs++;
+      _beat('wrongCard:$c');
+      card.wobble = 1;
+      locked = true;
+      _lockT = 1.6;
+      sound.play(TrailSfx.wobble);
+      // It reads itself, so the child hears why it isn't رَسَمَ.
+      _later(.2, () => blend(card.letters, gap: .12));
+      _pendingVoice++;
+      _later(1.9, () {
+        _pendingVoice--;
+        voice.say(TrailVoice.notThis);
+      });
+      if (wrongs >= simplifyAfter) {
+        for (final TrailCard o in cards) {
+          if (!o.isWord && !o.gone) {
+            o.gone = true;
+            _beat('simplified');
+            break;
+          }
+        }
+      }
+      _next.add(() => thaloob.play('joinOops'));
+    }
+  }
+
+  /// Colour washes back over part of the world.
+  void _reveal(int r) {
+    final TrailLayout L = layout;
+    final double big = L.w * 1.6;
+    final (Offset, double) spot = switch (r) {
+      0 => (TrailArt.sun(L), L.w * .55),
+      1 => (Offset(L.fx(.6), 440), L.w * .5),
+      2 => (Offset(L.fx(.05), 260), L.w * .55),
+      3 => (Offset(L.fx(.8), 690), L.w * .65),
+      _ => (L.canvas.center, big),
+    };
+    reveals.add((spot.$1, spot.$2, t + .5));
+    sound.later(.5, TrailSfx.wash);
+    _beat('reveal:$r');
+  }
+
+  // ------------------------------------------------------------ update
+
+  @override
+  void update(double dt) {
+    super.update(dt);
+    if (!started) {
+      return;
+    }
+    dt = dt.clamp(0.0, .05);
+    t += dt;
+    phaseT += dt;
+    if (_next.isNotEmpty) {
+      final List<void Function()> run = List<void Function()>.of(_next);
+      _next.clear();
+      for (final void Function() f in run) {
+        f();
+      }
+    }
+    if (_timers.isNotEmpty) {
+      final List<(double, void Function())> due = _timers.where(((double, void Function()) e) => e.$1 <= t).toList();
+      _timers.removeWhere(((double, void Function()) e) => e.$1 <= t);
+      for (final (double, void Function()) e in due) {
+        e.$2();
+      }
+    }
+    if (!finishing) {
+      _direct(dt);
+    }
+    _animate(dt);
+    _marks();
+    sound.frame(dt, speaking: voice.speaking, hush: phase == TrailPhase.round && canTap && quiet);
+    final VoiceLine? line = voice.now;
+    thaloob.actor.mouth = null;
+    thaloob.speaking = voice.speaking && line is TrailVoice;
+    thaloob.advance(dt);
+    fx.update(dt);
+  }
+
+  void _marks() {
+    final TrailLayout L = layout;
+    thaloob.mark('sky', Offset(L.fx(.6), 120));
+    thaloob.mark('canvas', L.canvas.center);
+    final WordGeom g = word;
+    for (int i = 0; i < 3; i++) {
+      thaloob.mark('w$i', Offset(g.boxes[i].center.dx, g.bounds.bottom + 20));
+    }
+    thaloob.mark('target', kind == TrailRoundKind.find ? (_cardOf(true)?.home ?? L.wordCentre) : g.centre);
+    final List<Offset> st = L.stones;
+    for (int i = 0; i < 6; i++) {
+      thaloob.mark('slab$i', st[i]);
+    }
+    thaloob.mark('far', L.summitStand);
+    thaloob.mark('region', L.canvas.center);
+  }
+
+  TrailCard? _cardOf(bool word) {
+    for (final TrailCard c in cards) {
+      if (c.isWord == word && !c.gone) {
+        return c;
+      }
+    }
+    return null;
+  }
+
+  /// How much of the world has its colour back (0 … 1, for tests/logs).
+  double get colour => reveals.isEmpty ? 0 : (reveals.length / 5).clamp(0.0, 1.0);
+
+  void _animate(double dt) {
+    for (int i = 0; i < 3; i++) {
+      bounce[i] = math.max(0, bounce[i] - dt * 2.5);
+    }
+    starPop = math.max(0, starPop - dt * 2.5);
+    hintT = math.max(0, hintT - dt);
+    canvasGlow = math.max(0, canvasGlow - dt * .6);
+    if (_lockT > 0) {
+      _lockT -= dt;
+      if (_lockT <= 0) {
+        locked = false;
+      }
+    }
+    final bool showWord = (phase.index >= TrailPhase.explain.index && phase.index <= TrailPhase.round.index && kind != TrailRoundKind.find && kind != TrailRoundKind.canvas) || phase == TrailPhase.demo;
+    wordAlpha = showWord ? math.min(1, wordAlpha + dt * 2) : math.max(0, wordAlpha - dt * 2);
+    for (final TrailCard c in cards) {
+      c.wobble = math.max(0, c.wobble - dt * 1.4);
+      c.glow = c.isWord && hintT > 0 ? math.sin(t * 7).abs() : math.max(c.isWord && wrongs >= simplifyAfter ? .4 : 0, c.glow - dt);
+      c.alpha = c.gone ? math.max(0, c.alpha - dt * 2) : math.min(1, c.alpha + dt * 2);
+      c.lift = math.max(0, c.lift - dt * .3);
+      for (int k = 0; k < 3; k++) {
+        if (_cardDrag == null) {
+          c.lit[k] = math.max(0, c.lit[k] - dt * .5);
+        }
+      }
+    }
+    if (paintDone < paintTarget) {
+      paintDone = math.min(paintTarget, paintDone + dt / 1.2);
+    }
+    // World effects follow the reveals.
+    if (reveals.length >= 2) {
+      lanterns = math.min(1, lanterns + dt / 2);
+    }
+    if (reveals.length >= 3) {
+      pages = math.min(1, pages + dt / 2);
+    }
+    if (reveals.length >= 4) {
+      bloom = math.min(1, bloom + dt / 2.5);
+    }
+    if (reveals.length >= 5) {
+      fireflies = math.min(1, fireflies + dt / 2);
+    }
+    if (phase == TrailPhase.bye && fade > 0) {
+      fade = math.min(1, fade + dt / .8);
+    }
+  }
+
+  /// Radius of reveal [i] now.
+  double revealRadius(int i) {
+    final (Offset _, double r, double s) = reveals[i];
+    final double u = ((t - s) / 1.8).clamp(0.0, 1.0);
+    return r * (1 - math.pow(1 - u, 3)).toDouble();
+  }
+
+  // ------------------------------------------------------------ direction
+
+  void _direct(double dt) {
+    final FoxActor a = thaloob.actor;
+    switch (phase) {
+      case TrailPhase.idle:
+      case TrailPhase.done:
+        return;
+      case TrailPhase.arrive:
+        if (a.cues.contains('arrived') && heard(TrailVoice.faded) && quiet && !a.busy) {
+          _setPhase(TrailPhase.explain);
+          canvasGlow = 1;
+          sound.play(TrailSfx.sparkle);
+          voice.say(TrailVoice.explain);
+          thaloob.mark('letter', layout.wordCentre);
+          thaloob.play('explain');
+        }
+      case TrailPhase.explain:
+        if (heard(TrailVoice.explain) && quiet && phaseT > 1.2) {
+          _setPhase(TrailPhase.demo);
+          _resetLetters();
+          voice.say(TrailVoice.demo);
+        }
+      case TrailPhase.demo:
+        if (!a.cues.contains('read') && heard(TrailVoice.demo) && quiet && a.name != 'trailRead') {
+          thaloob.play('trailRead', .95);
+        }
+        if (a.cues.contains('read') && heard(TrailVoice.word) && quiet && !a.busy && phaseT > 2) {
+          _setPhase(TrailPhase.yourTurn);
+          _resetLetters();
+          voice.say(TrailVoice.yourTurn);
+          thaloob.play('yourTurn');
+        }
+      case TrailPhase.yourTurn:
+        if (heard(TrailVoice.yourTurn) && quiet && !a.busy) {
+          _startRound(0);
+        }
+      case TrailPhase.round:
+        _directRound(dt);
+      case TrailPhase.climb:
+        if (_climbStep == 0 && !a.busy && !a.loco.on && phaseT > .5) {
+          _climbStep = 1;
+          thaloob.play('joinCross');
+        }
+      case TrailPhase.painted:
+        if (paintDone >= 1 && heard(TrailVoice.painted) && quiet && !a.busy && _finaleStep == 0) {
+          _finaleStep = 1;
+          _setPhase(TrailPhase.celebrate);
+          thaloob.play('joinFinale');
+        }
+      case TrailPhase.celebrate:
+        _fireworks(dt);
+        if (_finaleStep == 2 && heard(TrailVoice.goodbye) && quiet && !a.busy) {
+          _finaleStep = 3;
+          _setPhase(TrailPhase.bye);
+        }
+      case TrailPhase.bye:
+        _fireworks(dt);
+        if (phaseT > .8) {
+          if (fade == 0) {
+            fade = .01;
+            sound.stopAll();
+          }
+          if (fade >= 1 && !finishing) {
+            finishing = true;
+            _setPhase(TrailPhase.done);
+            Future<void>.delayed(const Duration(milliseconds: 300), () => onComplete?.call());
+          }
+        }
+    }
+  }
+
+  void _fireworks(double dt) {
+    if (_finaleStep < 2 || _fireT > 4) {
+      return;
+    }
+    final double before = _fireT;
+    _fireT += dt;
+    if ((before / .4).floor() != (_fireT / .4).floor()) {
+      final List<Color> cols = <Color>[ra.color, sa.color, ma.color, AppColors.letterMagic];
+      final Color col = cols[_rnd.nextInt(cols.length)];
+      final Offset p = Offset(layout.fx(.15 + _rnd.nextDouble() * .7), 90 + _rnd.nextDouble() * 160);
+      fx.ring(p, 10, 130, col);
+      fx.sparkle(p, 24, color: col, speed: 330);
+      sound.play(TrailSfx.sparkle, gain: .6);
+    }
+    if ((before / 1.1).floor() != (_fireT / 1.1).floor()) {
+      fx.confetti(Offset(layout.fx(.2 + _rnd.nextDouble() * .6), -20), 26);
+    }
+  }
+
+  void _startRound(int r) {
+    round = r;
+    wrongs = 0;
+    hints = 0;
+    idleT = 0;
+    hintT = 0;
+    slowTries = 0;
+    canTap = false;
+    locked = false;
+    _asked = false;
+    roundDone = false;
+    _resetLetters();
+    _setPhase(TrailPhase.round);
+    _beat('round$r:${rounds[r].name}');
+    if (rounds[r] == TrailRoundKind.find) {
+      _dealCards();
+    } else {
+      cards.clear();
+    }
+    if (rounds[r] == TrailRoundKind.canvas) {
+      canvasGlow = 1;
+    } else {
+      thaloob.actor.mood = 'attentive';
+      thaloob.homeWorldX = layout.thaloubX;
+      thaloob.mark('letter', layout.wordCentre);
+      thaloob.play('explain');
+    }
+  }
+
+  void _dealCards() {
+    final List<List<PaintLetter>> order = List<List<PaintLetter>>.of(cardWords);
+    // The word is never in the middle slot first time (no easy guess by
+    // position), and the order is fixed per game for fair replays.
+    order.shuffle(_rnd);
+    if (order[1][0] == ra && order[1][1] == sa) {
+      final List<PaintLetter> m = order.removeAt(1);
+      order.insert(0, m);
+    }
+    final List<Offset> cp = layout.cards(3);
+    cards
+      ..clear()
+      ..addAll(<TrailCard>[for (int i = 0; i < 3; i++) TrailCard(order[i], cp[i])..alpha = 0]);
+    sound.play(TrailSfx.whoosh);
+  }
+
+  void _ask({bool again = false}) {
+    final TrailRoundKind k = kind!;
+    final TrailVoice prompt = switch (k) {
+      TrailRoundKind.listen => TrailVoice.listenEach,
+      TrailRoundKind.faster => TrailVoice.faster,
+      TrailRoundKind.alone => TrailVoice.alone,
+      TrailRoundKind.find => TrailVoice.findWord,
+      TrailRoundKind.canvas => TrailVoice.bigCanvas,
+    };
+    voice.say(prompt);
+    if (k == TrailRoundKind.find) {
+      // The word to find, heard as one word.
+      _pendingVoice++;
+      final int tok = _askTok;
+      _later(prompt.duration.inMilliseconds / 1000 + .3, () {
+        _pendingVoice--;
+        // Not if the child has already acted meanwhile.
+        if (tok == _askTok) {
+          blend(rasama, gap: .05);
+        }
+      });
+    } else if (again) {
+      // Listen again: each sound, slowly.
+      for (final PaintLetter l in rasama) {
+        voice.say(l.sound);
+      }
+    }
+  }
+
+  void _directRound(double dt) {
+    final FoxActor a = thaloob.actor;
+    if (!_asked && !a.loco.on && (kind != TrailRoundKind.find || cards.every((TrailCard c) => c.alpha > .9))) {
+      _asked = true;
+      canTap = true;
+      _ask();
+    }
+    // Hint after a quiet spell: a hand shows the way.
+    if (canTap && !locked && !roundDone && quiet && !dragging) {
+      idleT += dt;
+      if (idleT >= hintAfter) {
+        idleT = 0;
+        hints++;
+        totalHints++;
+        hintT = 3.6;
+        _beat('hint$hints');
+        sound.play(TrailSfx.hint);
+        voice.say(TrailVoice.hint);
+        if (kind != TrailRoundKind.canvas) {
+          thaloob.play('balloonPoint', 'target');
+        }
+      }
+    }
+    if (autoPlay) {
+      _autoAct(dt);
+    }
+    if (roundDone && quiet && !a.busy && !dragging) {
+      final double since = _doneT += dt;
+      if (since < 1.2) {
+        return;
+      }
+      _doneT = 0;
+      stars = round + 1;
+      starPop = 1;
+      sound.play(TrailSfx.sparkle);
+      if (round == 3) {
+        // To the summit: the last reading is on the great canvas.
+        cards.clear();
+        _setPhase(TrailPhase.climb);
+        _climbStep = 0;
+        // Walk to the foot of the hill (he waves up at the canvas there),
+        // then hop up the stones.
+        thaloob.homeWorldX = layout.stones.first.dx + 80;
+        thaloob.play('hello');
+        _beat('climb');
+      } else if (round == 4) {
+        paintTarget = 1;
+        _setPhase(TrailPhase.painted);
+        sound.play(TrailSfx.complete);
+        voice.say(TrailVoice.painted);
+        thaloob.play('paintDab');
+      } else {
+        _startRound(round + 1);
+      }
+    }
+  }
+
+  double _doneT = 0;
+  int _climbStep = 0;
+
+  // ------------------------------------------------------------ autopilot
+
+  double _autoT = 0;
+  (Offset, Offset, double, double)? _autoSlide;
+  int _autoStep = 0;
+
+  /// Simulator verification only, through the same input paths as a
+  /// child: round 1 listens again, then taps the letters in order; round 2
+  /// first slides too slowly, then quickly; round 3 waits for the hint,
+  /// slides the wrong way once, then right; round 4 picks a wrong card once,
+  /// then the word; round 5 slides across the canvas.
+  void _autoAct(double dt) {
+    if (_autoSlide != null) {
+      final (Offset a, Offset b, double d, double u) = _autoSlide!;
+      final double nu = u + dt / d;
+      dragMove(Offset.lerp(a, b, nu.clamp(0.0, 1.0))!);
+      if (nu >= 1) {
+        _autoSlide = null;
+        dragEnd();
+      } else {
+        _autoSlide = (a, b, d, nu);
+      }
+      return;
+    }
+    if (!accepting || !quiet || thaloob.actor.busy) {
+      _autoT = 0;
+      return;
+    }
+    _autoT += dt;
+    if (_autoT < 1.2) {
+      return;
+    }
+    _autoT = 0;
+    final WordGeom g = word;
+    void slide(double secs, {bool reverse = false}) {
+      final Offset r = Offset(g.bounds.right + 10, g.centre.dy), l = Offset(g.bounds.left - 10, g.centre.dy);
+      debugPrint('[Trail] autoplay: slide ${secs}s${reverse ? ' (wrong way)' : ''}');
+      dragStart(reverse ? l : r);
+      _autoSlide = (reverse ? l : r, reverse ? r : l, secs, 0);
+    }
+
+    switch (kind!) {
+      case TrailRoundKind.listen:
+        if (replays == 0) {
+          tapAt(layout.replay);
+        } else {
+          debugPrint('[Trail] autoplay: tap letter $nextL');
+          tapAt(g.boxes[nextL].center);
+        }
+      case TrailRoundKind.faster:
+        slide(slowTries == 0 ? 3.8 : .9);
+      case TrailRoundKind.alone:
+        if (hints == 0) {
+          return;
+        }
+        slide(1.0, reverse: _autoStep == 0);
+        _autoStep++;
+      case TrailRoundKind.find:
+        final TrailCard? w = wrongs == 0 ? _cardOf(false) : _cardOf(true);
+        if (w != null) {
+          debugPrint('[Trail] autoplay: tap card ${w.isWord ? 'رَسَمَ' : '(other)'}');
+          tapAt(w.home);
+        }
+      case TrailRoundKind.canvas:
+        slide(1.4);
+    }
+  }
+
+  @visibleForTesting
+  void paintStage(Canvas canvas) {
+    _Back(this).render(canvas);
+    thaloob.render(canvas);
+    _Front(this).render(canvas);
+    _Hud(this).render(canvas);
+  }
+}
+
+class _Back extends Component {
+  _Back(this.g);
+  final TrailGame g;
+
+  @override
+  void render(Canvas canvas) {
+    final TrailLayout L = g.layout;
+    final Rect all = Rect.fromLTWH(0, 0, L.w, L.h);
+    void draw(Canvas c) {
+      TrailArt.scene(c, L, g.t, bloom: g.bloom, lanterns: g.lanterns, pages: g.pages);
+    }
+
+    if (g.reveals.isEmpty) {
+      canvas.saveLayer(all, Paint()..colorFilter = TrailArt.sleeping);
+      draw(canvas);
+      canvas.restore();
+    } else {
+      draw(canvas);
+      // The part still asleep: everything outside the colour waves.
+      final Path woke = Path();
+      for (int i = 0; i < g.reveals.length; i++) {
+        woke.addOval(Rect.fromCircle(center: g.reveals[i].$1, radius: g.revealRadius(i)));
+      }
+      final Path asleep = Path.combine(PathOperation.difference, Path()..addRect(all), woke);
+      canvas.save();
+      canvas.clipPath(asleep);
+      canvas.saveLayer(all, Paint()..colorFilter = TrailArt.sleeping);
+      draw(canvas);
+      canvas.restore();
+      canvas.restore();
+      // The glowing front of each wave.
+      for (int i = 0; i < g.reveals.length; i++) {
+        final double r = g.revealRadius(i);
+        final double u = r / g.reveals[i].$2;
+        if (u > .02 && u < .99) {
+          canvas.drawCircle(g.reveals[i].$1, r, Paint()
+            ..color = Color.fromRGBO(255, 240, 180, .6 * (1 - u))
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 10);
+        }
+      }
+    }
+    TrailArt.stoneGlow(canvas, L, g.lit, g.t);
+    TrailArt.bigCanvas(canvas, L, g.t, paint: g.paintDone, glow: g.canvasGlow);
+  }
+}
+
+class _Front extends Component {
+  _Front(this.g);
+  final TrailGame g;
+
+  @override
+  void render(Canvas canvas) {
+    final TrailLayout L = g.layout;
+    // The reading word (middle) or the word on the canvas.
+    if (g.wordAlpha > 0) {
+      TrailArt.word(canvas, g.word, g.t, lit: g.lit, bounce: g.bounce, guides: g.guides, alpha: g.wordAlpha);
+    }
+    if (g.kind == TrailRoundKind.canvas && g.phase == TrailPhase.round) {
+      TrailArt.word(canvas, g.word, g.t, lit: g.lit, bounce: g.bounce, guides: false, ribbon: 0);
+    }
+    for (final TrailCard c in g.cards) {
+      TrailArt.card(canvas, c.home, L.cardSize, c.letters, g.t, alpha: c.alpha, glow: c.glow, wobble: c.wobble, lift: c.lift * 20, lit: c.lit);
+    }
+    if (g.dragging) {
+      TrailArt.fingerTrail(canvas, g.trail, g.t);
+    }
+    g.fx.render(canvas);
+    TrailArt.front(canvas, L, g.t, fireflies: g.fireflies);
+  }
+}
+
+class _Hud extends Component {
+  _Hud(this.g);
+  final TrailGame g;
+
+  @override
+  void render(Canvas canvas) {
+    final TrailLayout L = g.layout;
+    if (g.phase.index >= TrailPhase.yourTurn.index && g.phase.index < TrailPhase.bye.index) {
+      TrailArt.stars(canvas, L.stars, TrailGame.rounds.length, g.stars, g.t, pop: g.starPop);
+    }
+    if (g.phase == TrailPhase.round) {
+      TrailArt.replay(canvas, L.replay, g.t, playing: g.voice.now is PaintSound, nudge: g.hints > 0 && g.voice.idle ? 1 : 0);
+      if (g.hintT > 0) {
+        if (g.kind == TrailRoundKind.find) {
+          final TrailCard? w = g._cardOf(true);
+          if (w != null && g.hints >= 2) {
+            TrailArt.hand(canvas, w.home + const Offset(0, 30), g.t);
+          }
+        } else {
+          // The finger slides along the word, right to left.
+          final WordGeom w = g.word;
+          final double u = ((g.t % 1.8) / 1.4).clamp(0.0, 1.0);
+          final Offset p = Offset(w.bounds.right + 10 - (w.bounds.width + 20) * u, w.bounds.bottom - 6);
+          TrailArt.hand(canvas, p, g.t);
+        }
+      }
+    }
+    if (g.fade > 0) {
+      canvas.drawRect(Rect.fromLTWH(0, 0, L.w, L.h), Paint()..color = Color.fromRGBO(255, 255, 255, g.fade));
+    }
+    final EdgeInsets inset = g.safeWorld;
+    final double r = g.hudBtnRadius;
+    final Offset hc = Offset(inset.left + r + 13, inset.top + r + 13);
+    canvas.drawCircle(hc, r, Paint()..color = AppColors.letterRaDeep);
+    final Path home = Path()
+      ..moveTo(hc.dx, hc.dy - r * .35)
+      ..lineTo(hc.dx - r * .38, hc.dy - r * .05)
+      ..lineTo(hc.dx - r * .38, hc.dy + r * .35)
+      ..lineTo(hc.dx + r * .38, hc.dy + r * .35)
+      ..lineTo(hc.dx + r * .38, hc.dy - r * .05)
+      ..close();
+    canvas.drawPath(home, Paint()..color = const Color(0xFFFFFFFF));
+  }
+}

@@ -75,4 +75,38 @@ abstract final class AppTypography {
     height: bodyHeight,
     color: AppColors.ink,
   );
+
+  /// Gold eyebrow (HTML `.eyebrow`).
+  static const TextStyle eyebrow = TextStyle(
+    fontFamily: family,
+    fontWeight: FontWeight.w700,
+    fontSize: 17,
+    height: bodyHeight,
+    color: AppColors.gold,
+    letterSpacing: 0.6,
+  );
+
+  static const TextStyle homeTitle = TextStyle(
+    fontFamily: family,
+    fontWeight: FontWeight.w900,
+    fontSize: 40,
+    height: 1.4,
+    color: AppColors.white,
+  );
+
+  static const TextStyle wordHero = TextStyle(
+    fontFamily: family,
+    fontWeight: FontWeight.w900,
+    fontSize: 96,
+    height: 1.45,
+    color: AppColors.white,
+  );
+
+  static const TextStyle meta = TextStyle(
+    fontFamily: family,
+    fontWeight: FontWeight.w600,
+    fontSize: 18,
+    height: bodyHeight,
+    color: AppColors.inkMuted,
+  );
 }
